@@ -28,6 +28,6 @@ An app of CoreApps family.CoreTerminal is a terminal emulator.
 * See the "HelpUs" page in Help app for more problems.
 
 ### Feedback
-* We need your feedback to improve the CoreBox.Send us your feedback through email or github [issues](https://github.com/rahmanshaber/corebox/issues "Title") .
+* We need your feedback to improve the CoreBox.Send us your feedback through email or GitLab [issues](https://gitlab.com/groups/cubocore/-/issues) .
 * rahmanshaber@gmail.com
 * s96mini.cube@yahoo.com
