@@ -49,7 +49,7 @@ int main(int argc, char *argv[])
     startSetup();
 
     // Set application info
-    app.setOrganizationName("CoreBox");
+    app.setOrganizationName("CuboCore");
     app.setApplicationName("CoreTerminal");
     app.setWindowIcon(QIcon(":/icons/coreterminal.svg"));
 
