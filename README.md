@@ -1,5 +1,5 @@
 # CoreTerminal
-An app of CoreApps family.CoreTerminal is a terminal emulator.
+An app of CoreApps family.CoreTerminal is a terminal emulator.Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
 
 <img src="coreterminal.png" width="500">
 
