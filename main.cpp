@@ -18,6 +18,7 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 
 #include <QApplication>
 #include <QFont>
+#include <QDir>
 #include <QStyleFactory>
 #include <QCommandLineParser>
 

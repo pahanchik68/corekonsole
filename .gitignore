@@ -1,0 +1,5 @@
+lib*.so*
+.qmake.stash
+Makefile
+*.pro.user
+update
