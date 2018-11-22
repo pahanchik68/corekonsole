@@ -7,7 +7,14 @@ An app of CoreApps family.CoreTerminal is a terminal emulator.Based on [qtermwid
 
 ### Changes in latest release
 
-### Build
+### Build from the source
+* Download or install all the dependences.
+* Download the sources in a folder by opening terminal there and type the command.
+   - Git: `git clone https://gitlab.com/cubocore/coreterminal`
+* Enter `coreterminal` folder.
+* Open the terminal there and type: `qmake && make`
+* To install, as root type: `sudo make install`
+* Enter the password,app will be installed in system.
 
 ### Dependencies:
 * qt5
@@ -18,6 +25,7 @@ An app of CoreApps family.CoreTerminal is a terminal emulator.Based on [qtermwid
 * Manjaro xfce (Arch).
 * Ubuntu 18.04 LTS.
 * Qt toolkit vrsion 5.9 lts and 5.11.1 .
+* In X Window System.
 
 ### Known Bugs
 
