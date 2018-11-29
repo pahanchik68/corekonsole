@@ -58,6 +58,12 @@ int main(int argc, char *argv[])
     parser.addHelpOption();
     parser.addVersionOption();
 
+    QList< QCommandLineOption > options;
+
+    options << QCommandLineOption( QStringList( ) << "working-directory", "Set working directory." );
+
+    parser.addOptions(options);
+
     const QString files = "[FILE1, FILE2,...]";
     parser.addPositionalArgument("files", files, files);
 
@@ -71,9 +77,13 @@ int main(int argc, char *argv[])
       paths.push_back(info.absoluteFilePath());
     }
 
-    if (paths.count()) {
-        coreterminal *cterm = new coreterminal(paths.count() ? paths.at(0) : "", "");
-        cterm->show();
+    if (parser.isSet("working-directory")) {
+        if (paths.count()) {
+            coreterminal *cterm = new coreterminal(paths.count() ? paths.at(0) : "", "");
+            cterm->show();
+        } else {
+            qDebug() << "Path not set.";
+        }
     } else {
         coreterminal *cterm = new coreterminal(QDir::homePath(), "");
         cterm->show();
