@@ -29,7 +29,7 @@ coreterminal::coreterminal(QWidget *parent) : QTermWidget(0, parent)
     this->resize(x, y);
 
     // Terminal Opacity
-    setTerminalOpacity(.95);
+    setTerminalOpacity(1.00);
 
     /* Set the enivronment variable TERM as xterm */
     QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
@@ -94,7 +94,7 @@ coreterminal::coreterminal(const QString &workDir, QWidget *parent) : QTermWidge
     this->resize(x, y);
 
     // Terminal Opacity
-    setTerminalOpacity(.95);
+    setTerminalOpacity(1.00);
 
     /* Set the enivronment variable TERM as xterm */
     QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
@@ -157,8 +157,8 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     this->resize(x, y);
 
     // Terminal Opacity
-    setTerminalOpacity(.95);
-    setWindowOpacity(.95);
+    setTerminalOpacity(1.00);
+    setWindowOpacity(1.00);
 
     /* Set the enivronment variable TERM as xterm */
     QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
