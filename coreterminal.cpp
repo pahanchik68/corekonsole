@@ -16,6 +16,7 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 
 #include "coreterminal.h"
 #include <QDir>
+#include <cprime/settingsmanage.h>
 
 coreterminal::coreterminal(QWidget *parent) : QTermWidget(0, parent)
 {
@@ -222,6 +223,9 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     startShellProgram();
 
     connect(this, &coreterminal::finished, this, &coreterminal::close);
+
+    SettingsManage sm;
+    setTerminalFont(sm.getTerminalFont());
 
     QShortcut *shortcut;
 
