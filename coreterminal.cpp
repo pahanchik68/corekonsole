@@ -225,7 +225,7 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     connect(this, &coreterminal::finished, this, &coreterminal::close);
 
     SettingsManage sm;
-    setTerminalFont(sm.getTerminalFont());
+    setTerminalFont(QFont(sm.getFontStyle(), 10));
 
     QShortcut *shortcut;
 
