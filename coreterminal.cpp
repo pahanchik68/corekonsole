@@ -222,6 +222,9 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
 
     startShellProgram();
 
+    connect(this, &coreterminal::titleChanged, [=]() {
+        setWindowTitle(currentWorkingDirectory() + " - CoreTerminal");
+    });
     connect(this, &coreterminal::finished, this, &coreterminal::close);
 
     SettingsManage sm;
