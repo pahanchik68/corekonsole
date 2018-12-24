@@ -175,7 +175,12 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
         Transparent.colorscheme
         WhiteOnBlack.schema
      */
-    setColorScheme("Linux");
+    SettingsManage sm;
+    if (sm.getStyleMode()) {
+        setColorScheme("BlackOnWhite");
+    } else {
+        setColorScheme("DarkPastels");
+    }
     setKeyBindings("linux");
     setScrollBarPosition(QTermWidget::ScrollBarRight);
     setStyleSheet("QScrollBar:vertical {"
@@ -227,7 +232,6 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     });
     connect(this, &coreterminal::finished, this, &coreterminal::close);
 
-    SettingsManage sm;
     setTerminalFont(QFont(sm.getFontStyle(), 10));
 
     QShortcut *shortcut;
