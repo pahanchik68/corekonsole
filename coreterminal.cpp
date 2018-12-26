@@ -137,4 +137,3 @@ void coreterminal::closeEvent(QCloseEvent *cEvent)
     emit finished();
     cEvent->accept();
 }
-
