@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Open terminal here
+Comment=CoreTerminal is a terminal emulator from CoreApps.
+Exec=coreterminal --working-directory %F
+Icon=/usr/share/coreapps/icons/coreterminal.svg
+Type=Application
+Categories=System;Qt;Utility;TerminalEmulator;
+Terminal=false
+StartupNotify=true

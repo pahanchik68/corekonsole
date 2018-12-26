@@ -52,7 +52,7 @@ unix {
         target.path = $$BINDIR
 
         desktop.path = $$PREFIX/share/applications/
-        desktop.files = "coreterminal.desktop"
+        desktop.files = "*.desktop"
 
         icons.path = $$PREFIX/share/coreapps/icons/
         icons.files = icons/coreterminal.svg
