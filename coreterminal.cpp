@@ -232,7 +232,7 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     });
     connect(this, &coreterminal::finished, this, &coreterminal::close);
 
-    setTerminalFont(QFont(sm.getFontStyle(), 10));
+    //setTerminalFont(QFont(sm.getFontStyle(), 10));
 
     QShortcut *shortcut;
 
