@@ -18,137 +18,6 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 #include <QDir>
 #include <cprime/settingsmanage.h>
 
-coreterminal::coreterminal(QWidget *parent) : QTermWidget(0, parent)
-{
-    setWindowTitle("CoreTerminal");
-    setWindowIcon(QIcon(":/icons/coreterminal.svg"));
-
-    // set window size
-    int x = static_cast<int>(CPrime::InfoFunc::screenSize().width()  * .8);
-    int y = static_cast<int>(CPrime::InfoFunc::screenSize().height()  * .7);
-    this->resize(x, y);
-
-    // Terminal Opacity
-    setTerminalOpacity(1.00);
-
-    /* Set the enivronment variable TERM as xterm */
-    QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-    procEnv.insert("TERM", "xterm-256color");
-    setEnvironment(procEnv.toStringList());
-
-    // Available Color Schemes
-    /*  BlackOnLightYellow.schema
-        BlackOnRandomLight.colorscheme
-        BlackOnWhite.schema
-        DarkPastels.colorscheme
-        GreenOnBlack.colorscheme
-        Linux.colorscheme
-        Transparent.colorscheme
-        WhiteOnBlack.schema
-     */
-    setColorScheme("Linux");
-    setKeyBindings("linux");
-    setScrollBarPosition(QTermWidget::ScrollBarRight);
-    setStyleSheet("QScrollBar:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% );"
-                  "max-width: 8px;"
-                  "border-radius: 4px;"
-                  "padding: 1px; }"
-                  "QScrollBar::handle:vertical {"
-                  "background-color: silver;"
-                  "max-width: 6px;"
-                  "border-radius: 3px; }"
-                  "QScrollBar::sub-page:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% ); }"
-                  "QScrollBar::add-page:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% ); }"
-                  "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {"
-                  "width: 0px; height: 0px; }"
-                  );
-
-    // Set font
-    //setTerminalFont();
-
-    //How many lines going to be in one window.
-    setHistorySize(100000);
-
-    setShellProgram("/bin/bash");
-
-    setMotionAfterPasting(2);
-    setFlowControlEnabled(true);
-    setFlowControlWarningEnabled(true);
-
-    startShellProgram();
-    watcher->addPath(QString("/proc/%1/").arg(getShellPID()));
-    oldCWD = QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget();
-    connect(watcher, SIGNAL(directoryChanged(const QString&)), this, SLOT(handleFSWSignals(QString)));
-
-    setFocus(); 
-}
-
-coreterminal::coreterminal(const QString &workDir, QWidget *parent) : QTermWidget(0, parent)
-{
-    // set window size
-    int x = static_cast<int>(CPrime::InfoFunc::screenSize().width()  * .8);
-    int y = static_cast<int>(CPrime::InfoFunc::screenSize().height()  * .7);
-    this->resize(x, y);
-
-    // Terminal Opacity
-    setTerminalOpacity(1.00);
-
-    /* Set the enivronment variable TERM as xterm */
-    QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-    procEnv.insert("TERM", "xterm-256color");
-    setEnvironment(procEnv.toStringList());
-
-    // Available Color Schemes
-    /*  BlackOnLightYellow.schema
-        BlackOnRandomLight.colorscheme
-        BlackOnWhite.schema
-        DarkPastels.colorscheme
-        GreenOnBlack.colorscheme
-        Linux.colorscheme
-        Transparent.colorscheme
-        WhiteOnBlack.schema
-     */
-    setColorScheme("Linux");
-    setScrollBarPosition(QTermWidget::ScrollBarRight);
-    setStyleSheet("QScrollBar:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% );"
-                  "max-width: 8px;"
-                  "border-radius: 4px;"
-                  "padding: 1px; }"
-                  "QScrollBar::handle:vertical {"
-                  "background-color: silver;"
-                  "max-width: 6px;"
-                  "border-radius: 3px; }"
-                  "QScrollBar::sub-page:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% ); }"
-                  "QScrollBar::add-page:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% ); }"
-                  "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {"
-                  "width: 0px; height: 0px; }"
-                  );
-
-    // Set font
-    //setTerminalFont();
-
-    //How many lines going to be in one window.
-    setHistorySize(100000);
-
-    setWorkingDirectory(workDir);
-
-    setShellProgram("/bin/bash");
-
-    setMotionAfterPasting(2);
-    setFlowControlEnabled(true);
-    setFlowControlWarningEnabled(true);
-
-    startShellProgram();
-
-    setFocus();
-}
-
 coreterminal::coreterminal(const QString &workDir, const QString &command, QWidget *parent) : QTermWidget(0, parent)
 {
     // set window size
@@ -181,7 +50,7 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     } else {
         setColorScheme("DarkPastels");
     }
-    setKeyBindings("linux");
+//    setKeyBindings("linux");
     setScrollBarPosition(QTermWidget::ScrollBarRight);
     setStyleSheet("QScrollBar:vertical {"
                   "background-color: rgba( 0, 0, 0, 72% );"
@@ -228,7 +97,8 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     startShellProgram();
 
     connect(this, &coreterminal::titleChanged, [=]() {
-        setWindowTitle(currentWorkingDirectory() + " - CoreTerminal");
+        QString path = QFileInfo(currentWorkingDirectory()).isRoot() ? "/" : QFileInfo(currentWorkingDirectory()).baseName();
+        setWindowTitle(path + " - CoreTerminal");
     });
     connect(this, &coreterminal::finished, this, &coreterminal::close);
 
