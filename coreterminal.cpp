@@ -50,7 +50,7 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     } else {
         setColorScheme("DarkPastels");
     }
-//    setKeyBindings("linux");
+    setKeyBindings("linux");
     setScrollBarPosition(QTermWidget::ScrollBarRight);
     setStyleSheet("QScrollBar:vertical {"
                   "background-color: rgba( 0, 0, 0, 72% );"
