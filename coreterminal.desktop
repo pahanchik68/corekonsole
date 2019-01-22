@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=CoreTerminal
-Comment=CoreTerminal is a terminal emulator from CoreApps.
+Comment=A terminal emulator from the CoreApps family.
 Exec=coreterminal
 Icon=/usr/share/coreapps/icons/coreterminal.svg
 Type=Application
