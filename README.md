@@ -1,9 +1,12 @@
 # CoreTerminal
-An app of CoreApps family.CoreTerminal is a terminal emulator.Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
+A terminal emulator from the CoreApps family. Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
 
 <img src="coreterminal.png" width="500">
 
 ### Download
+You can download latest release.
+* [Source](https://gitlab.com/cubocore/coreterminal/tags)
+* [ArchPackages](https://gitlab.com/cubocore/wiki/tree/master/ArchPackages)
 
 ### Dependencies:
 * qt5
