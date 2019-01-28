@@ -4,33 +4,28 @@
 #
 #-------------------------------------------------
 
-QT       += core gui widgets
+QT      += core gui widgets
 
-TARGET = coreterminal
+TARGET   = coreterminal
 TEMPLATE = app
 
-# library for theme and qtermWidget
+VERSION  = 2.4.0
+
+# Library section
 unix:!macx: LIBS += -lcprime
 unix:!macx: LIBS += -lqtermwidget5
-
-SOURCES += \
-    main.cpp \
-    coreterminal.cpp
-
-HEADERS += \
-    coreterminal.h
-
-RESOURCES += \
-    icons.qrc
 
 # Disable warnings, enable threading support and c++11
 CONFIG += thread silent build_all c++11
 
 # Disable Debug on Release
-# CONFIG(release):DEFINES += QT_NO_DEBUG_OUTPUT
+CONFIG(release):DEFINES += QT_NO_DEBUG_OUTPUT
 
-# Build location
+# Definetion section
+DEFINES += QT_DEPRECATED_WARNINGS
+DEFINES += "HAVE_POSIX_OPENPT"
 
+# Build section
 BUILD_PREFIX = $$(CA_BUILD_DIR)
 
 isEmpty( BUILD_PREFIX ) {
@@ -41,7 +36,6 @@ MOC_DIR       = $$BUILD_PREFIX/moc-qt5
 OBJECTS_DIR   = $$BUILD_PREFIX/obj-qt5
 RCC_DIR	      = $$BUILD_PREFIX/qrc-qt5
 UI_DIR        = $$BUILD_PREFIX/uic-qt5
-
 
 unix {
         isEmpty(PREFIX) {
@@ -60,5 +54,13 @@ unix {
         INSTALLS += target icons desktop
 }
 
-DEFINES += QT_DEPRECATED_WARNINGS
-DEFINES += "HAVE_POSIX_OPENPT"
+
+SOURCES += \
+    main.cpp \
+    coreterminal.cpp
+
+HEADERS += \
+    coreterminal.h
+
+RESOURCES += \
+    icons.qrc
