@@ -16,7 +16,7 @@ unix:!macx: LIBS += -lcprime
 unix:!macx: LIBS += -lqtermwidget5
 
 # Disable warnings, enable threading support and c++11
-CONFIG += thread silent build_all c++11
+CONFIG  += thread silent build_all c++11
 
 # Disable Debug on Release
 CONFIG(release):DEFINES += QT_NO_DEBUG_OUTPUT
