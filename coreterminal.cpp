@@ -16,15 +16,10 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 
 #include "coreterminal.h"
 #include <QDir>
-#include <cprime/settingsmanage.h>
+
 
 coreterminal::coreterminal(const QString &workDir, const QString &command, QWidget *parent) : QTermWidget(0, parent)
 {
-    // set window size
-    int x = static_cast<int>(CPrime::InfoFunc::screenSize().width()  * .8);
-    int y = static_cast<int>(CPrime::InfoFunc::screenSize().height()  * .7);
-    this->resize(x, y);
-
     // Terminal Opacity
     setTerminalOpacity(1.00);
     setWindowOpacity(1.00);
@@ -34,43 +29,9 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     procEnv.insert("TERM", "xterm-256color");
     setEnvironment(procEnv.toStringList());
 
-    // Available Color Schemes
-    /*  BlackOnLightYellow.schema
-        BlackOnRandomLight.colorscheme
-        BlackOnWhite.schema
-        DarkPastels.colorscheme
-        GreenOnBlack.colorscheme
-        Linux.colorscheme
-        Transparent.colorscheme
-        WhiteOnBlack.schema
-     */
-    SettingsManage sm;
-    if (sm.getStyleMode()) {
-        setColorScheme("BlackOnWhite");
-    } else {
-        setColorScheme("DarkPastels");
-    }
-    setKeyBindings("linux");
-    setScrollBarPosition(QTermWidget::ScrollBarRight);
-    setStyleSheet("QScrollBar:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% );"
-                  "max-width: 8px;"
-                  "border-radius: 4px;"
-                  "padding: 1px; }"
-                  "QScrollBar::handle:vertical {"
-                  "background-color: silver;"
-                  "max-width: 6px;"
-                  "border-radius: 3px; }"
-                  "QScrollBar::sub-page:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% ); }"
-                  "QScrollBar::add-page:vertical {"
-                  "background-color: rgba( 0, 0, 0, 72% ); }"
-                  "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {"
-                  "width: 0px; height: 0px; }"
-                  );
-
-    // Set font
-    //setTerminalFont();
+    loadSettings();
+    startSetup();
+    shotcuts();
 
     //How many lines going to be in one window.
     setHistorySize(100000);
@@ -102,9 +63,51 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     });
     connect(this, &coreterminal::finished, this, &coreterminal::close);
 
-    // Fix needed: it causes layout problem in htop
-//    setTerminalFont(QFont(sm.getFontStyle(), 10));
 
+    setFocusPolicy(Qt::StrongFocus);
+    setFocus();
+}
+
+/**
+ * @brief Setup ui elements
+ */
+void coreterminal::startSetup()
+{
+    // set window size
+    if(touch)this->setWindowState(Qt::WindowMaximized);
+    else this->resize(800,500);
+
+    // Available Color Schemes
+    /*  BlackOnLightYellow.schema
+        BlackOnRandomLight.colorscheme
+        BlackOnWhite.schema
+        DarkPastels.colorscheme
+        GreenOnBlack.colorscheme
+        Linux.colorscheme
+        Transparent.colorscheme
+        WhiteOnBlack.schema
+     */
+    if (sm.getStyleMode()) {
+        setColorScheme("BlackOnWhite");
+    } else {
+        setColorScheme("DarkPastels");
+    }
+
+    setKeyBindings("linux");
+    setScrollBarPosition(QTermWidget::ScrollBarRight);
+}
+
+/**
+ * @brief Loads application settings
+ */
+void coreterminal::loadSettings()
+{
+    //touch mode
+    touch = sm.getTouchMode();
+}
+
+void coreterminal::shotcuts()
+{
     QShortcut *shortcut;
 
     shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_C), this);
@@ -112,8 +115,6 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_V), this);
     connect(shortcut, &QShortcut::activated, this, &coreterminal::pasteClipboard);
 
-    setFocusPolicy(Qt::StrongFocus);
-    setFocus();
 }
 
 QString coreterminal::currentWorkingDirectory()

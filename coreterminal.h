@@ -36,30 +36,36 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 
 #include <cprime/infofunc.h>
 #include <cprime/themefunc.h>
+#include <cprime/settingsmanage.h>
 
 
 class coreterminal : public QTermWidget
 {
     Q_OBJECT
 
-    public :
-        coreterminal(QWidget *parent =nullptr);
-        coreterminal(const QString &workDir, QWidget *parent = nullptr);
-        coreterminal(const QString &workDir, const QString &command, QWidget *parent = nullptr);
-        QString currentWorkingDirectory();
+public :
+    coreterminal(QWidget *parent =nullptr);
+    coreterminal(const QString &workDir, QWidget *parent = nullptr);
+    coreterminal(const QString &workDir, const QString &command, QWidget *parent = nullptr);
+    QString currentWorkingDirectory();
 
-    private:
-        QString oldCWD;
+private slots:
+    void handleFSWSignals(QString);
 
-    private slots:
-        void handleFSWSignals(QString);
+protected:
+    void closeEvent(QCloseEvent *cEvent);
 
-    protected:
-        void closeEvent(QCloseEvent *cEvent);
+Q_SIGNALS:
+    void chDir(QString);
 
-    Q_SIGNALS:
-        void chDir(QString);
+private:
+    SettingsManage sm;
+    bool touch;
+    QString oldCWD;
 
+    void startSetup();
+    void loadSettings();
+    void shotcuts();
 };
 
 static QFileSystemWatcher *watcher = new QFileSystemWatcher();
