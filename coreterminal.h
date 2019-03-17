@@ -38,6 +38,7 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 #include <cprime/themefunc.h>
 #include <cprime/settingsmanage.h>
 
+class QMenu;
 
 class coreterminal : public QTermWidget
 {
@@ -51,6 +52,7 @@ public :
 
 private slots:
     void handleFSWSignals(QString);
+    void contextMenuRequested(const QPoint &pos);
 
 protected:
     void closeEvent(QCloseEvent *cEvent);
@@ -62,6 +64,7 @@ private:
     SettingsManage sm;
     bool touch;
     QString oldCWD;
+    QMenu *menu;
 
     void startSetup();
     void loadSettings();

@@ -16,6 +16,7 @@ along with this program; if not, see {http://www.gnu.org/licenses/}. */
 
 #include "coreterminal.h"
 #include <QDir>
+#include <QMenu>
 
 
 coreterminal::coreterminal(const QString &workDir, const QString &command, QWidget *parent) : QTermWidget(0, parent)
@@ -56,6 +57,31 @@ coreterminal::coreterminal(const QString &workDir, const QString &command, QWidg
     setFlowControlWarningEnabled(true);
 
     startShellProgram();
+
+    this->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(this, &coreterminal::customContextMenuRequested, this, &coreterminal::contextMenuRequested);
+    // Context menu
+    menu = new QMenu;
+    QAction *copyAct = new QAction(/* Set icon */"Copy");
+    QAction *pasteAct = new QAction(/* Set icon */"Paste");
+    QAction *cutAct = new QAction(/* Set icon */"Cut");
+
+    menu->addAction(copyAct);
+    menu->addAction(pasteAct);
+    menu->addAction(cutAct);
+
+    connect(copyAct, &QAction::triggered, [this]() {
+        this->copyClipboard();
+    });
+
+    connect(pasteAct, &QAction::triggered, [this]() {
+        this->pasteClipboard();
+    });
+
+    connect(cutAct, &QAction::triggered, [this]() {
+        this->copyClipboard();
+    });
+    //=============
 
     connect(this, &coreterminal::titleChanged, [=]() {
         QString path = QFileInfo(currentWorkingDirectory()).isRoot() ? "/" : QFileInfo(currentWorkingDirectory()).baseName();
@@ -130,6 +156,12 @@ void coreterminal::handleFSWSignals(QString)
 
     oldCWD = QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget();
     emit chDir(oldCWD);
+}
+
+void coreterminal::contextMenuRequested(const QPoint &pos)
+{
+    qDebug() << pos;
+    menu->exec(this->mapToGlobal(pos));
 }
 
 void coreterminal::closeEvent(QCloseEvent *cEvent)
