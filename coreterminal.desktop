@@ -4,6 +4,6 @@ Comment=A terminal emulator from the CoreApps family.
 Exec=coreterminal
 Icon=/usr/share/coreapps/icons/coreterminal.svg
 Type=Application
-Categories=System;Qt;Utility;TerminalEmulator;
+Categories=Qt;Utility;System;TerminalEmulator;
 Terminal=false
 StartupNotify=true
