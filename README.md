@@ -22,6 +22,4 @@ Please see the Wiki page for this info.[Wiki page](https://gitlab.com/cubocore/w
 * Help Us
 
 ### Feedback
-* We need your feedback to improve the CoreBox.Send us your feedback through email or GitLab [issues](https://gitlab.com/groups/cubocore/-/issues) .
-* rahmanshaber@gmail.com
-* s96mini.cube@yahoo.com
+* We need your feedback to improve the CoreBox.Send us your feedback through GitLab [issues](https://gitlab.com/groups/cubocore/-/issues).
