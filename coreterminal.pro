@@ -9,7 +9,7 @@ QT      += core gui widgets
 TARGET   = coreterminal
 TEMPLATE = app
 
-VERSION  = 2.4.0
+VERSION  = 2.5.0
 
 # Library section
 unix:!macx: LIBS += -lcprime
@@ -17,9 +17,6 @@ unix:!macx: LIBS += -lqtermwidget5
 
 # Disable warnings, enable threading support and c++11
 CONFIG  += thread silent build_all c++11
-
-# Disable Debug on Release
-CONFIG(release):DEFINES += QT_NO_DEBUG_OUTPUT
 
 # Definetion section
 DEFINES += QT_DEPRECATED_WARNINGS
