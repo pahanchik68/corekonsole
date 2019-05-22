@@ -220,14 +220,6 @@ void CoreTerminal::setWindowProperties() {
 	setMinimumSize( 800, 600 );
 
 	setStyleSheet( getStyleSheet( "CoreTerminal" ) );
-
-	/* No Title Bar */
-	if ( settings.value( "Borderless" ).toBool() )
-		setWindowFlags( Qt::Window | Qt::FramelessWindowHint );
-
-	/* Transparency */
-	if ( settings.value( "EnableTransparency" ).toBool() )
-		setAttribute( Qt::WA_TranslucentBackground );
 };
 
 void CoreTerminal::showHide() {
@@ -246,11 +238,7 @@ void CoreTerminal::showSettings() {
 	CTSettingsDialog *settingsDlg = new CTSettingsDialog();
 	settingsDlg->exec();
 
-	if ( settings.value( "Borderless" ).toBool() )
-		setWindowFlags( Qt::Window | Qt::FramelessWindowHint );
-
-	else
-		setWindowFlags( Qt::Window );
+	setWindowFlags( Qt::Window );
 
 	show();
 };

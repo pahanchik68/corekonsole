@@ -44,6 +44,14 @@ TtyTabWidget::TtyTabWidget( QWidget *parent, bool mode ) : QTabWidget( parent ) 
 	connect( this, SIGNAL( tabCloseRequested( int ) ), this, SLOT( closeTab( int ) ) );
 
 	setTabPosition( QTabWidget::North );
+
+	/* New tab button */
+	QToolButton *newTabBtn = new QToolButton();
+	newTabBtn->setIcon( QIcon::fromTheme( "tab-new" ) );
+	newTabBtn->setAutoRaise( true );
+
+	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
+	setCornerWidget( newTabBtn, Qt::TopRightCorner );
 };
 
 int TtyTabWidget::newTerminal() {

@@ -31,9 +31,6 @@
 
 CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 
-	if ( settings.value( "EnableTransparency" ).toBool() )
-		setTerminalOpacity( settings.value( "Opacity" ).toReal() );
-
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
@@ -45,6 +42,8 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 
 	setColorScheme( settings.value( "ColorScheme" ).toString() );
+	setKeyBindings( "linux" );
+
 	setScrollBarPosition( QTermWidget::ScrollBarRight );
 	setStyleSheet( getStyleSheet( "QTermWidget" ) );
 
@@ -67,9 +66,6 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 
 CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, parent ) {
 
-	if ( settings.value( "EnableTransparency" ).toBool() )
-		setTerminalOpacity( settings.value( "Opacity" ).toReal() );
-
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
@@ -81,6 +77,8 @@ CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, pare
 	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 
 	setColorScheme( settings.value( "ColorScheme" ).toString() );
+	setKeyBindings( "linux" );
+
 	setScrollBarPosition( QTermWidget::ScrollBarRight );
 	setStyleSheet( getStyleSheet( "QTermWidget" ) );
 
@@ -101,9 +99,6 @@ CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, pare
 
 CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWidget( 0, parent ) {
 
-	if ( settings.value( "EnableTransparency" ).toBool() )
-		setTerminalOpacity( settings.value( "Opacity" ).toReal() );
-
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
@@ -115,6 +110,8 @@ CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWi
 	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 
 	setColorScheme( settings.value( "ColorScheme" ).toString() );
+	setKeyBindings( "linux" );
+
 	setScrollBarPosition( QTermWidget::ScrollBarRight );
 	setStyleSheet( getStyleSheet( "QTermWidget" ) );
 
@@ -145,12 +142,6 @@ QString CTermWidget::currentWorkingDirectory() {
 };
 
 void CTermWidget::reloadSettings() {
-
-	if ( settings.value( "EnableTransparency" ).toBool() )
-		setTerminalOpacity( settings.value( "Opacity" ).toReal() );
-
-	else
-		setTerminalOpacity( 1 );
 
 	setColorScheme( settings.value( "ColorScheme" ).toString() );
 	setTerminalFont( settings.value( "Font" ).value<QFont>() );
