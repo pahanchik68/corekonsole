@@ -1,32 +1,46 @@
-#-------------------------------------------------
-#
-# Project created by QtCreator 2018-08-20T09:12:54
-#
-#-------------------------------------------------
-
-QT      += core gui widgets
-
 TARGET   = coreterminal
 TEMPLATE = app
 
-VERSION  = 2.5.0
+QT      += core gui widgets
+
+VERSION  = 2.6.0
 
 # Library section
 unix:!macx: LIBS += -lcprime
 unix:!macx: LIBS += -lqtermwidget5
 
 # Disable warnings, enable threading support and c++11
-CONFIG  += thread silent build_all c++11
+CONFIG  += thread silent build_all
+
+# C++11
+QMAKE_CXXFLAGS += -std=c++11
 
 # Definetion section
 DEFINES += QT_DEPRECATED_WARNINGS
 DEFINES += "HAVE_POSIX_OPENPT"
 
+SOURCES += coreterminal.cpp
+SOURCES += ctermwidget.cpp
+SOURCES += ctsettingsdialog.cpp
+SOURCES += main.cpp
+SOURCES += cttools.cpp
+SOURCES += ttytabwidget.cpp
+SOURCES += coreterminal.hpp
+
+HEADERS += coreterminal.hpp
+HEADERS += ctermwidget.hpp
+HEADERS += ctsettingsdialog.hpp
+HEADERS += global.hpp
+HEADERS += cttools.hpp
+HEADERS += ttytabwidget.hpp
+
+RESOURCES += icons.qrc
+
 # Build section
 BUILD_PREFIX = $$(CA_BUILD_DIR)
 
 isEmpty( BUILD_PREFIX ) {
-        BUILD_PREFIX = ./build
+	BUILD_PREFIX = ./build
 }
 
 MOC_DIR       = $$BUILD_PREFIX/moc-qt5
@@ -50,14 +64,3 @@ unix {
 
         INSTALLS += target icons desktop
 }
-
-
-SOURCES += \
-    main.cpp \
-    coreterminal.cpp
-
-HEADERS += \
-    coreterminal.h
-
-RESOURCES += \
-    icons.qrc

@@ -1,173 +1,274 @@
 /*
-CoreTerminal is a terminal emulator.
+	*
+	* This file is a part of CoreFM.
+	* CoreFM is a file manager for CuboCore Application Suite
+	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
+	*
 
-CoreBox is free software; you can redistribute it and/or
-modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation; version 2
-of the License.
+	*
+	* This program is free software; you can redistribute it and/or modify
+	* it under the terms of the GNU General Public License as published by
+	* the Free Software Foundation; either version 2 of the License, or
+	* (at your option) any later version.
+	*
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+	*
+	* This program is distributed in the hope that it will be useful,
+	* but WITHOUT ANY WARRANTY; without even the implied warranty of
+	* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	* GNU General Public License for more details.
+	*
 
-You should have received a copy of the GNU General Public License
-along with this program; if not, see {http://www.gnu.org/licenses/}. */
+	*
+	* You should have received a copy of the GNU General Public License
+	* along with this program; if not, write to the Free Software
+	* Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+	* MA 02110-1301, USA.
+	*
+*/
 
-#include "coreterminal.h"
-#include <QDir>
-#include <QMenu>
+#include "coreterminal.hpp"
+#include "ctermwidget.hpp"
+#include "ctsettingsdialog.hpp"
 
+CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
 
-coreterminal::coreterminal(const QString &workDir, const QString &command, QWidget *parent) : QTermWidget(0, parent)
-{
-    // Terminal Opacity
-    setTerminalOpacity(1.00);
-    setWindowOpacity(1.00);
+	createGUI();
+	setupActions();
+	setWindowProperties();
+};
 
-    /* Set the enivronment variable TERM as xterm */
-    QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-    procEnv.insert("TERM", "xterm-256color");
-    setEnvironment(procEnv.toStringList());
+CoreTerminal::~CoreTerminal() {
 
-    loadSettings();
-    startSetup();
-    shotcuts();
+	for( int i = 0; i < TabWidget->count(); i++ ) {
+		CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
+		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
+	}
+};
 
-    //How many lines going to be in one window.
-    setHistorySize(100000);
+void CoreTerminal::createGUI() {
 
-    if (workDir.count() && QFileInfo(workDir).isDir()) {
-        setWorkingDirectory(workDir);
-    } else if (workDir.count() && QFileInfo(workDir).isFile()) {
-        setWorkingDirectory(QFileInfo(workDir).path());
-    } else {
-        setWorkingDirectory(currentWorkingDirectory());
-    }
+	/* Out tab widget */
+	TabWidget = new TtyTabWidget( this, false );
 
+	/* Base Layout */
+	QHBoxLayout *lyt = new QHBoxLayout();
+	lyt->setSpacing( 0 );
+	lyt->setContentsMargins( QMargins( 3, 5, 3, 3 ) );
+	lyt->addWidget( TabWidget );
 
-    QStringList shArgs = QStringList() << "-il" << "-c" << command;			//.split( QRegExp( "\\s+" ), QString::SkipEmptyParts );
+	/* Base Widget */
+	QWidget *widget = new QWidget();
+	widget->setObjectName( "base" );
+	widget->setLayout( lyt );
 
-    setShellProgram("/bin/bash");
-    if (!command.isEmpty())
-        setArgs(shArgs);
+	setCentralWidget( widget );
 
-    setMotionAfterPasting(2);
-    setFlowControlEnabled(true);
-    setFlowControlWarningEnabled(true);
+	/* Start a terminal session */
+	startTerminal();
 
-    startShellProgram();
+	/* Widget Properties */
+	TabWidget->setFocusPolicy( Qt::NoFocus );
+};
 
-    this->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(this, &coreterminal::customContextMenuRequested, this, &coreterminal::contextMenuRequested);
-    // Context menu
-    menu = new QMenu;
-    QAction *copyAct = new QAction(/* Set icon */"Copy");
-    QAction *pasteAct = new QAction(/* Set icon */"Paste");
-    QAction *cutAct = new QAction(/* Set icon */"Cut");
+void CoreTerminal::startTerminal() {
 
-    menu->addAction(copyAct);
-    menu->addAction(pasteAct);
-    menu->addAction(cutAct);
+	QStringList argv = qApp->arguments();
+	QString workDir;
+	QString exeArgs;
 
-    connect(copyAct, &QAction::triggered, [this]() {
-        this->copyClipboard();
-    });
+	int dirIdx = argv.indexOf( "--workdir" ) & argv.indexOf( "-w" );
+	int exeIdx = argv.indexOf( "--execute" ) & argv.indexOf( "-e" );
 
-    connect(pasteAct, &QAction::triggered, [this]() {
-        this->pasteClipboard();
-    });
+	if ( ( dirIdx == -1 ) and ( exeIdx == -1 ) ) {
+		TabWidget->newTerminal();
+		return;
+	}
 
-    connect(cutAct, &QAction::triggered, [this]() {
-        this->copyClipboard();
-    });
-    //=============
+	if ( dirIdx < 0 ) {
+		// --workdir not used
+		workDir = QDir::currentPath();
+	}
 
-    connect(this, &coreterminal::titleChanged, [=]() {
-        QString path = QFileInfo(currentWorkingDirectory()).isRoot() ? "/" : QFileInfo(currentWorkingDirectory()).baseName();
-        setWindowTitle(path + " - CoreTerminal");
-    });
-    connect(this, &coreterminal::finished, this, &coreterminal::close);
+	else if ( ( dirIdx + 1 >= argv.size() ) or ( dirIdx + 1 == exeIdx ) ) {
+		// --workdir used but not specified
+		workDir = QDir::currentPath();
+	}
 
+	else {
+		// --workdir used and specified
+		workDir = argv.at( dirIdx + 1 );
+	}
 
-    setFocusPolicy(Qt::StrongFocus);
-    setFocus();
-}
+	if ( exeIdx < 0 ) {
+		// --execute not used
+		exeArgs = QString();
+	}
 
-/**
- * @brief Setup ui elements
- */
-void coreterminal::startSetup()
-{
-    // set window size
-    if(touch)this->setWindowState(Qt::WindowMaximized);
-    else this->resize(800,500);
+	else if ( ( exeIdx + 1 >= argv.size() ) or ( exeIdx + 1 == dirIdx ) ) {
+		// --execute used but not specified
+		exeArgs = QString();
+	}
 
-    // Available Color Schemes
-    /*  BlackOnLightYellow.schema
-        BlackOnRandomLight.colorscheme
-        BlackOnWhite.schema
-        DarkPastels.colorscheme
-        GreenOnBlack.colorscheme
-        Linux.colorscheme
-        Transparent.colorscheme
-        WhiteOnBlack.schema
-     */
-    if (sm.getStyleMode()) {
-        setColorScheme("BlackOnWhite");
-    } else {
-        setColorScheme("DarkPastels");
-    }
+	else {
+		// --execute used and specified
+		if ( dirIdx < exeIdx ) {
+		// --workdir was specified before --execute
+			for( int i = exeIdx + 1; i < argv.size(); i++ )
+				exeArgs += QString( "%1 " ).arg( argv.at( i ) );
+		}
 
-    setKeyBindings("linux");
-    setScrollBarPosition(QTermWidget::ScrollBarRight);
-}
+		else {
+			for( int i = exeIdx + 1; i < dirIdx; i++ )
+				exeArgs += QString( "%1 " ).arg( argv.at( i ) );
 
-/**
- * @brief Loads application settings
- */
-void coreterminal::loadSettings()
-{
-    //touch mode
-    touch = sm.getTouchMode();
-}
+			exeArgs += "&";
+		}
+	}
 
-void coreterminal::shotcuts()
-{
-    QShortcut *shortcut;
+	TabWidget->newTerminal( workDir, exeArgs );
+};
 
-    shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_C), this);
-    connect(shortcut, &QShortcut::activated, this, &coreterminal::copyClipboard);
-    shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_V), this);
-    connect(shortcut, &QShortcut::activated, this, &coreterminal::pasteClipboard);
+void CoreTerminal::setupActions() {
 
-}
+	connect( TabWidget, SIGNAL( close() ), this, SLOT( close() ) );
 
-QString coreterminal::currentWorkingDirectory()
-{
-    QString cwd = QString("/proc/%1/cwd").arg(getShellPID());
-    return QFileInfo(cwd).symLinkTarget();
-}
+	// New Terminal
+	QAction *newTermAct = new QAction( "&New Terminal", this );
+	newTermAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+N" ) );
 
-void coreterminal::handleFSWSignals(QString)
-{
-    if (QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget() == oldCWD)
-        return;
+	connect( newTermAct, SIGNAL( triggered() ), TabWidget, SLOT( newTerminal() ) );
+	addAction( newTermAct );
 
-    oldCWD = QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget();
-    emit chDir(oldCWD);
-}
+	// New Terminal in the current  directory
+	QAction *newTermCwdAct = new QAction( "&New Terminal in CWD", this );
+	newTermCwdAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+T" ) );
 
-void coreterminal::contextMenuRequested(const QPoint &pos)
-{
-    qDebug() << pos;
-    menu->exec(this->mapToGlobal(pos));
-}
+	connect( newTermCwdAct, SIGNAL( triggered() ), TabWidget, SLOT( newTerminalCWD() ) );
+	addAction( newTermCwdAct );
 
-void coreterminal::closeEvent(QCloseEvent *cEvent)
-{
-    cEvent->ignore();
-    sendText(QString::fromLocal8Bit("exit\n"));
-    emit finished();
-    cEvent->accept();
-}
+	// Clear Terminal
+	QAction *clearTermAct = new QAction( "C&lear Terminal", this );
+	clearTermAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+X" ) );
+
+	connect( clearTermAct, SIGNAL( triggered() ), TabWidget, SLOT( clearTerminal() ) );
+	addAction( clearTermAct );
+
+	// Copy Selection
+	QAction *copyAct = new QAction( QIcon( ":/icons/edit-copy.png" ), "&Copy", this );
+	copyAct->setShortcut( tr( "Ctrl+Shift+C" ) );
+
+	connect( copyAct, SIGNAL( triggered() ), TabWidget, SLOT( copyToClipboard() ) );
+	addAction( copyAct );
+
+	// Paste Clipboard
+	QAction *pasteAct = new QAction( QIcon( ":/icons/edit-paste.png" ), "&Paste", this );
+	pasteAct->setShortcut( tr( "Ctrl+Shift+V" ) );
+
+	connect( pasteAct, SIGNAL( triggered() ), TabWidget, SLOT( pasteClipboard() ) );
+	addAction( pasteAct );
+
+	// Previous Terminal
+	QAction *prevTermAct = new QAction( "&prev Terminal", this );
+	prevTermAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+Tab" ) << tr( "Ctrl+PgUp" ) << tr( "Shift+Left" ) );
+
+	connect( prevTermAct, SIGNAL( triggered() ), TabWidget, SLOT( prevTerminal() ) );
+	addAction( prevTermAct );
+
+	// Next Terminal
+	QAction *nextTermAct = new QAction( "&Next Terminal", TabWidget );
+	nextTermAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Tab" ) << tr( "Ctrl+PgDown" ) << tr( "Shift+Right" ) );
+
+	connect( nextTermAct, SIGNAL( triggered() ), TabWidget, SLOT( nextTerminal() ) );
+	addAction( nextTermAct );
+
+	// Terminal Settings
+	QAction *settingsAct = new QAction( "&Settings", TabWidget );
+	settingsAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+S" ) );
+
+	connect( settingsAct, SIGNAL( triggered() ), this, SLOT( showSettings() ) );
+	addAction( settingsAct );
+
+	// Open FileManager here
+	QAction *fmgrAct = new QAction( "Open &File Manager", this );
+	fmgrAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+O" ) );
+
+	connect( fmgrAct, SIGNAL( triggered() ), this, SLOT( openFMgr() ) );
+	addAction( fmgrAct );
+
+	// closeTab CoreTerminal
+	QAction *closeTabAct = new QAction( "Close &Tab", this );
+	closeTabAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+W" ) );
+
+	connect( closeTabAct, SIGNAL( triggered() ), TabWidget, SLOT( closeTab() ) );
+	addAction( closeTabAct );
+
+	// Quit CoreTerminal
+	// QAction *quitAct = new QAction( "&Quit", this );
+	// quitAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+Q" ) );
+
+	// connect( quitAct, SIGNAL( triggered() ), this, SLOT( close() ) );
+	// addAction( quitAct );
+};
+
+void CoreTerminal::setWindowProperties() {
+
+	setWindowTitle( "CoreTerminal" );
+	setWindowIcon( QIcon::fromTheme( "utilities-terminal" ) );
+
+	setGeometry( settings.value( "Session/Geometry" ).toRect() );
+	setMinimumSize( 800, 600 );
+
+	setStyleSheet( getStyleSheet( "CoreTerminal" ) );
+
+	/* No Title Bar */
+	if ( settings.value( "Borderless" ).toBool() )
+		setWindowFlags( Qt::Window | Qt::FramelessWindowHint );
+
+	/* Transparency */
+	if ( settings.value( "EnableTransparency" ).toBool() )
+		setAttribute( Qt::WA_TranslucentBackground );
+};
+
+void CoreTerminal::showHide() {
+
+	if ( isVisible() )
+		hide();
+
+	else {
+	   show();
+	   activateWindow();
+	}
+};
+
+void CoreTerminal::showSettings() {
+
+	CTSettingsDialog *settingsDlg = new CTSettingsDialog();
+	settingsDlg->exec();
+
+	if ( settings.value( "Borderless" ).toBool() )
+		setWindowFlags( Qt::Window | Qt::FramelessWindowHint );
+
+	else
+		setWindowFlags( Qt::Window );
+
+	show();
+};
+
+void CoreTerminal::openFMgr() {
+
+	QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
+	QProcess::startDetached( "xdg-open", QStringList() << cwd );
+};
+
+void CoreTerminal::closeEvent( QCloseEvent *cEvent ) {
+
+	for( int i = 0; i < TabWidget->count(); i++ ) {
+		CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
+		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
+	}
+
+	settings.setValue( "Session/Geometry", geometry() );
+	settings.setValue( "Session/ShowMaximized", isMaximized() );
+	cEvent->accept();
+};

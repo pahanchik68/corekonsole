@@ -1,71 +1,85 @@
 /*
-CoreTerminal is a terminal emulator.
+	*
+	* This file is a part of CoreFM.
+	* CoreFM is a file manager for CuboCore Application Suite
+	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
+	*
 
-CoreBox is free software; you can redistribute it and/or
-modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation; version 2
-of the License.
+	*
+	* This program is free software; you can redistribute it and/or modify
+	* it under the terms of the GNU General Public License as published by
+	* the Free Software Foundation; either version 2 of the License, or
+	* (at your option) any later version.
+	*
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+	*
+	* This program is distributed in the hope that it will be useful,
+	* but WITHOUT ANY WARRANTY; without even the implied warranty of
+	* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	* GNU General Public License for more details.
+	*
 
-You should have received a copy of the GNU General Public License
-along with this program; if not, see {http://www.gnu.org/licenses/}. */
+	*
+	* You should have received a copy of the GNU General Public License
+	* along with this program; if not, write to the Free Software
+	* Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+	* MA 02110-1301, USA.
+	*
+*/
 
-#include "coreterminal.h"
+#include "coreterminal.hpp"
+#include "ctsettingsdialog.hpp"
 
-#include <QApplication>
-#include <QDir>
-#include <QCommandLineParser>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <signal.h>
+#include <errno.h>
 
+int main( int argc, char **argv ) {
 
-int main(int argc, char *argv[])
-{
-    QApplication app(argc, argv);
-    app.setAttribute(Qt::AA_EnableHighDpiScaling);
-    app.setQuitOnLastWindowClosed(true);
+	for( int i = 1; i < argc; i++ ) {
+		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
+			std::cout << "CoreTerminal v2.6.0\n" << std::endl;
+			std::cout << "Usage: CoreTerminal [options]" << std::endl;
+			std::cout << "Options:" << std::endl;
+			std::cout << "  -h|--help                         Print this help" << std::endl;
+			std::cout << "  -v|--version                      Prints application version and exits" << std::endl;
+			std::cout << "  -w|--working-directory <dir>      Start session with specified work directory" << std::endl;
+			std::cout << "  -e|--execute <command>            Execute command in the shell" << std::endl;
+			std::cout << "  -s|--settings                     Show CoreTerminal settings dialog\n" << std::endl;
 
-    // Set application info
-    app.setOrganizationName("CuboCore");
-    app.setApplicationName("CoreTerminal");
-    app.setWindowIcon(QIcon(":/icons/coreterminal.svg"));
+			return 0;
+		}
 
-    QCommandLineParser parser;
-    parser.addHelpOption();
-    parser.addVersionOption();
+		if ( ( QString( argv[ i ] ) == QString( "--version" ) ) or ( QString( argv[ i ] ) == QString( "-v" ) ) ) {
+			std::cout << "CoreTerminal v1.0.0" << std::endl;
+			std::cout << platform() << std::endl;
 
-    QList< QCommandLineOption > options;
+			return 0;
+		}
+	}
 
-    options << QCommandLineOption( QStringList( ) << "working-directory", "Set working directory." );
+	QApplication app( argc, argv );
+	QStringList args = qApp->arguments();
 
-    parser.addOptions(options);
+	if ( args.contains( "-s" ) or args.contains( "--settings" ) ) {
+		CTSettingsDialog *settingsDlg = new CTSettingsDialog();
+		settingsDlg->exec();
 
-    const QString files = "[FILE1, FILE2,...]";
-    parser.addPositionalArgument("files", files, files);
-    parser.process(app);
+		return 0;
+	}
 
-    QStringList args = parser.positionalArguments();
-    QStringList paths;
+	else {
+		CoreTerminal Gui;
+		if ( settings.value( "Session/ShowMaximized" ).toBool() )
+			Gui.showMaximized();
 
-    foreach (QString arg, args) {
-      QFileInfo info(arg);
-      paths.push_back(info.absoluteFilePath());
-    }
+		else
+			Gui.showNormal();
 
-    if (parser.isSet("working-directory")) {
-        if (paths.count()) {
-            coreterminal *cterm = new coreterminal(paths.count() ? paths.at(0) : "", "");
-            cterm->show();
-        } else {
-            qDebug() << "Path not set.";
-        }
-    } else {
-        coreterminal *cterm = new coreterminal(QDir::homePath(), "");
-        cterm->show();
-    }
+		return app.exec();
+	}
 
-    return app.exec();
-}
-
+	return 0;
+};
