@@ -38,6 +38,8 @@
 
 int main( int argc, char **argv ) {
 
+	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
+
 	for( int i = 1; i < argc; i++ ) {
 		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
 			std::cout << "CoreTerminal v2.6.0\n" << std::endl;
