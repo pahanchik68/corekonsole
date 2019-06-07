@@ -19,23 +19,6 @@ QMAKE_CXXFLAGS += -std=c++11
 DEFINES += QT_DEPRECATED_WARNINGS
 DEFINES += "HAVE_POSIX_OPENPT"
 
-SOURCES += coreterminal.cpp
-SOURCES += ctermwidget.cpp
-SOURCES += ctsettingsdialog.cpp
-SOURCES += main.cpp
-SOURCES += cttools.cpp
-SOURCES += ttytabwidget.cpp
-SOURCES += coreterminal.hpp
-
-HEADERS += coreterminal.hpp
-HEADERS += ctermwidget.hpp
-HEADERS += ctsettingsdialog.hpp
-HEADERS += global.hpp
-HEADERS += cttools.hpp
-HEADERS += ttytabwidget.hpp
-
-RESOURCES += icons.qrc
-
 # Build section
 BUILD_PREFIX = $$(CA_BUILD_DIR)
 
@@ -64,3 +47,22 @@ unix {
 
         INSTALLS += target icons desktop
 }
+
+RESOURCES += \
+    icons.qrc
+
+HEADERS += \
+    coreterminal.hpp \
+    ctermwidget.hpp \
+    ctsettingsdialog.hpp \
+    cttools.hpp \
+    global.hpp \
+    ttytabwidget.hpp
+
+SOURCES += \
+    coreterminal.cpp \
+    ctermwidget.cpp \
+    ctsettingsdialog.cpp \
+    cttools.cpp \
+    main.cpp \
+    ttytabwidget.cpp

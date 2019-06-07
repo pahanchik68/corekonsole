@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -32,25 +32,28 @@
 
 #include "global.hpp"
 
+
 class CTSettingsDialog : public QDialog {
-	Q_OBJECT
 
-	public:
-		CTSettingsDialog();
+    Q_OBJECT
 
-		QLineEdit *shellEdit;
-		QComboBox *colorSchemesCombo;
-		QFontComboBox *fontCombo;
-		QSpinBox *fontSizeSpin;
+public:
+    CTSettingsDialog();
 
-	private:
-		void createGUI();
+    QLineEdit *shellEdit;
+    QComboBox *colorSchemesCombo;
+    QFontComboBox *fontCombo;
+    QSpinBox *fontSizeSpin;
 
-	private slots:
-		void saveShell( QString );
-		void setColorScheme();
-		void setFont( QFont font );
-		void setFont( int size );
+private:
+    void createGUI();
+
+private slots:
+    void saveShell( QString );
+    void setColorScheme();
+    void setFont( QFont font );
+    void setFont( int size );
+
 };
 
 #endif

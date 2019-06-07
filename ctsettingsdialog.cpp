@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -28,7 +28,9 @@
 */
 
 #include "ctsettingsdialog.hpp"
+
 #include <qtermwidget5/qtermwidget.h>
+
 
 CTSettingsDialog::CTSettingsDialog() : QDialog() {
 
@@ -90,7 +92,7 @@ void CTSettingsDialog::createGUI() {
 
 	setWindowTitle( "CoreTerminal - Settings" );
 	setWindowIcon( QIcon( ":/icons/qterminal.png" ) );
-};
+}
 
 void CTSettingsDialog::saveShell( QString sh ) {
 
@@ -98,14 +100,14 @@ void CTSettingsDialog::saveShell( QString sh ) {
 		settings.setValue( "Shell", sh );
 		settings.sync();
 	}
-};
+}
 
 void CTSettingsDialog::setColorScheme() {
 
 	QString colorScheme = colorSchemesCombo->currentText();
 	settings.setValue( "ColorScheme", colorScheme );
 	settings.sync();
-};
+}
 
 void CTSettingsDialog::setFont( QFont font ) {
 
@@ -113,7 +115,7 @@ void CTSettingsDialog::setFont( QFont font ) {
 
 	settings.setValue( "Font", font );
 	settings.sync();
-};
+}
 
 void CTSettingsDialog::setFont( int size ) {
 
@@ -122,4 +124,4 @@ void CTSettingsDialog::setFont( int size ) {
 
 	settings.setValue( "Font", font );
 	settings.sync();
-};
+}

@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -31,12 +31,13 @@
 #include "ctermwidget.hpp"
 #include "ctsettingsdialog.hpp"
 
+
 CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
 
 	createGUI();
 	setupActions();
 	setWindowProperties();
-};
+}
 
 CoreTerminal::~CoreTerminal() {
 
@@ -44,7 +45,7 @@ CoreTerminal::~CoreTerminal() {
 		CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
 	}
-};
+}
 
 void CoreTerminal::createGUI() {
 
@@ -69,7 +70,7 @@ void CoreTerminal::createGUI() {
 
 	/* Widget Properties */
 	TabWidget->setFocusPolicy( Qt::NoFocus );
-};
+}
 
 void CoreTerminal::startTerminal() {
 
@@ -127,7 +128,7 @@ void CoreTerminal::startTerminal() {
 	}
 
 	TabWidget->newTerminal( workDir, exeArgs );
-};
+}
 
 void CoreTerminal::setupActions() {
 
@@ -209,7 +210,7 @@ void CoreTerminal::setupActions() {
 
 	// connect( quitAct, SIGNAL( triggered() ), this, SLOT( close() ) );
 	// addAction( quitAct );
-};
+}
 
 void CoreTerminal::setWindowProperties() {
 
@@ -220,7 +221,7 @@ void CoreTerminal::setWindowProperties() {
 	setMinimumSize( 800, 600 );
 
 	setStyleSheet( getStyleSheet( "CoreTerminal" ) );
-};
+}
 
 void CoreTerminal::showHide() {
 
@@ -231,7 +232,7 @@ void CoreTerminal::showHide() {
 	   show();
 	   activateWindow();
 	}
-};
+}
 
 void CoreTerminal::showSettings() {
 
@@ -241,13 +242,13 @@ void CoreTerminal::showSettings() {
 	setWindowFlags( Qt::Window );
 
 	show();
-};
+}
 
 void CoreTerminal::openFMgr() {
 
 	QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
 	QProcess::startDetached( "xdg-open", QStringList() << cwd );
-};
+}
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent ) {
 
@@ -259,4 +260,4 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent ) {
 	settings.setValue( "Session/Geometry", geometry() );
 	settings.setValue( "Session/ShowMaximized", isMaximized() );
 	cEvent->accept();
-};
+}

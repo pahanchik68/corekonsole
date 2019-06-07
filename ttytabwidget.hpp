@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -32,36 +32,37 @@
 
 #include "global.hpp"
 
+
 class TtyTabWidget : public QTabWidget {
-	Q_OBJECT
 
-	public :
-		TtyTabWidget( QWidget *parent, bool mode = false );
+    Q_OBJECT
 
-	private:
-		QToolButton *cBtn;
-		bool ddMode;
+public :
+    TtyTabWidget( QWidget *parent, bool mode = false );
 
-	public slots:
-		int newTerminal();
-		int newTerminal( QString, QString cmd );
-		int newTerminalCWD();
+private:
+    QToolButton *cBtn;
+    bool ddMode;
 
-		void clearTerminal();
-		void copyToClipboard();
-		void pasteClipboard();
+public slots:
+    int newTerminal();
+    int newTerminal( QString, QString cmd );
+    int newTerminalCWD();
 
-		void prevTerminal();
-		void nextTerminal();
+    void clearTerminal();
+    void copyToClipboard();
+    void pasteClipboard();
+    void prevTerminal();
+    void nextTerminal();
+    void closeTab();
 
-		void closeTab();
+private slots:
+    void closeTab( int );
+    void printSelection( bool );
 
-	private slots:
-		void closeTab( int );
-		void printSelection( bool );
+Q_SIGNALS:
+    void close();
 
-	Q_SIGNALS:
-		void close();
 };
 
 #endif

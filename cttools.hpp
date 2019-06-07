@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -31,6 +31,7 @@
 #define NBTTOOLS_HPP
 
 #include <QtCore>
+
 
 QString getStyleSheet( QString );
 const char* platform();

@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -33,31 +33,33 @@
 #include "global.hpp"
 #include "ttytabwidget.hpp"
 
+
 class CoreTerminal : public QMainWindow {
-	Q_OBJECT
 
-	public :
-		CoreTerminal( QWidget *parent = 0  );
-		~CoreTerminal();
+    Q_OBJECT
 
-		TtyTabWidget *TabWidget;
+public :
+    CoreTerminal( QWidget *parent = nullptr);
+    ~CoreTerminal();
 
-	private :
-		void createGUI();
-		void startTerminal();
-		void setupActions();
-		void setWindowProperties();
+    TtyTabWidget *TabWidget;
 
-	public slots :
-		void showHide();
+private :
+    void createGUI();
+    void startTerminal();
+    void setupActions();
+    void setWindowProperties();
 
-	private slots:
-		void showSettings();
+public slots :
+    void showHide();
 
-		void openFMgr();
+private slots:
+    void showSettings();
+    void openFMgr();
 
-	protected :
-		void closeEvent( QCloseEvent *cEVent );
+protected :
+    void closeEvent( QCloseEvent *cEVent );
+
 };
 
 #endif

@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -30,25 +30,29 @@
 #pragma once
 
 #include "global.hpp"
+
 #include <qtermwidget5/qtermwidget.h>
 
+
 class CTermWidget : public QTermWidget {
-	Q_OBJECT
 
-	public :
-		CTermWidget( QWidget *parent = 0 );
-		CTermWidget( QString, QWidget *parent = 0 );
-		CTermWidget( QString, QString, QWidget *parent = 0 );
+    Q_OBJECT
 
-		QString currentWorkingDirectory();
+public :
+    CTermWidget( QWidget *parent = nullptr );
+    CTermWidget( QString, QWidget *parent = nullptr );
+    CTermWidget( QString, QString, QWidget *parent = nullptr );
 
-	private:
-		QString oldCWD;
+    QString currentWorkingDirectory();
 
-	private slots:
-		void reloadSettings();
-		void handleFSWSignals( QString );
+private:
+    QString oldCWD;
 
-	Q_SIGNALS:
-		void chDir( QString );
+private slots:
+    void reloadSettings();
+    void handleFSWSignals( QString );
+
+Q_SIGNALS:
+    void chDir( QString );
+
 };

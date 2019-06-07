@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -30,6 +30,7 @@
 #include "ttytabwidget.hpp"
 #include "ctermwidget.hpp"
 
+
 TtyTabWidget::TtyTabWidget( QWidget *parent, bool mode ) : QTabWidget( parent ) {
 
 	/* DropDownMode */
@@ -52,7 +53,7 @@ TtyTabWidget::TtyTabWidget( QWidget *parent, bool mode ) : QTabWidget( parent ) 
 
 	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
 	setCornerWidget( newTabBtn, Qt::TopRightCorner );
-};
+}
 
 int TtyTabWidget::newTerminal() {
 
@@ -68,7 +69,7 @@ int TtyTabWidget::newTerminal() {
 	widget->setFocus();
 
 	return idx;
-};
+}
 
 int TtyTabWidget::newTerminal( QString wDir, QString cmd ) {
 
@@ -85,7 +86,7 @@ int TtyTabWidget::newTerminal( QString wDir, QString cmd ) {
 	widget->setFocus();
 
 	return idx;
-};
+}
 
 int TtyTabWidget::newTerminalCWD() {
 
@@ -99,19 +100,19 @@ void TtyTabWidget::clearTerminal() {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->clear();
-};
+}
 
 void TtyTabWidget::copyToClipboard() {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->copyClipboard();
-};
+}
 
 void TtyTabWidget::pasteClipboard() {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->pasteClipboard();
-};
+}
 
 void TtyTabWidget::closeTab( int tabIndex ) {
 
@@ -129,7 +130,7 @@ void TtyTabWidget::closeTab( int tabIndex ) {
 		for( int idx = 0; idx < count(); idx++ )
 			setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
 	}
-};
+}
 
 void TtyTabWidget::prevTerminal() {
 
@@ -139,7 +140,7 @@ void TtyTabWidget::prevTerminal() {
 
 	else
 		setCurrentIndex( idx - 1 );
-};
+}
 
 void TtyTabWidget::nextTerminal() {
 
@@ -149,7 +150,7 @@ void TtyTabWidget::nextTerminal() {
 
 	else
 		setCurrentIndex( idx + 1 );
-};
+}
 
 void TtyTabWidget::closeTab() {
 
@@ -171,7 +172,7 @@ void TtyTabWidget::closeTab() {
 		for( int idx = 0; idx < count(); idx++ )
 			setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
 	}
-};
+}
 
 void TtyTabWidget::printSelection( bool selection ) {
 
@@ -184,4 +185,4 @@ void TtyTabWidget::printSelection( bool selection ) {
 	if ( selection ) {
 		widget->pasteSelection();
 	}
-};
+}

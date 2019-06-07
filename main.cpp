@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -35,6 +35,7 @@
 #include <sys/stat.h>
 #include <signal.h>
 #include <errno.h>
+
 
 int main( int argc, char **argv ) {
 

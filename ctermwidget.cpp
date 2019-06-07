@@ -1,7 +1,7 @@
 /*
 	*
-	* This file is a part of CoreFM.
-	* CoreFM is a file manager for CuboCore Application Suite
+    * This file is a part of CoreTerminal.
+    * A terminal emulator for CuboCore Application Suite
 	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
 	*
 
@@ -28,6 +28,7 @@
 */
 
 #include "ctermwidget.hpp"
+
 
 CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 
@@ -62,7 +63,7 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 	connect( watcher, SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
 
 	setFocus();
-};
+}
 
 CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, parent ) {
 
@@ -95,7 +96,7 @@ CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, pare
 	startShellProgram();
 
 	setFocus();
-};
+}
 
 CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWidget( 0, parent ) {
 
@@ -133,19 +134,19 @@ CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWi
 	startShellProgram();
 
 	setFocus();
-};
+}
 
 QString CTermWidget::currentWorkingDirectory() {
 
 	QString cwd = QString( "/proc/%1/cwd" ).arg( getShellPID() );
 	return QFileInfo( cwd ).symLinkTarget();
-};
+}
 
 void CTermWidget::reloadSettings() {
 
 	setColorScheme( settings.value( "ColorScheme" ).toString() );
 	setTerminalFont( settings.value( "Font" ).value<QFont>() );
-};
+}
 
 void CTermWidget::handleFSWSignals( QString ) {
 
@@ -154,4 +155,4 @@ void CTermWidget::handleFSWSignals( QString ) {
 
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
 	emit chDir( oldCWD );
-};
+}
