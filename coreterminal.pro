@@ -59,7 +59,7 @@ unix {
         desktop.path = $$PREFIX/share/applications/
         desktop.files = "*.desktop"
 
-        icons.path = $$PREFIX/share/coreapps/icons/
+        icons.path = /usr/share/icons/hicolor/scalable/apps/
         icons.files = icons/coreterminal.svg
 
         INSTALLS += target icons desktop
