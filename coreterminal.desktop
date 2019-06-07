@@ -2,7 +2,7 @@
 Name=CoreTerminal
 Comment=A terminal emulator from the CoreApps family.
 Exec=coreterminal
-Icon=/usr/share/coreapps/icons/coreterminal.svg
+Icon=/usr/share/icons/hicolor/scalable/apps/coreterminal.svg
 Type=Application
 Categories=Qt;Utility;System;TerminalEmulator;
 Terminal=false
