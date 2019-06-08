@@ -27,12 +27,10 @@
 	*
 */
 
-#ifndef QTMAIN_HPP
-#define QTMAIN_HPP
+#pragma once
 
 #include "global.hpp"
-#include "ttytabwidget.hpp"
-
+#include "ctabwidget.hpp"
 
 class CoreTerminal : public QMainWindow {
 
@@ -42,7 +40,7 @@ public :
     CoreTerminal( QWidget *parent = nullptr);
     ~CoreTerminal();
 
-    TtyTabWidget *TabWidget;
+    CTabWidget *TabWidget;
 
 private :
     void createGUI();
@@ -54,12 +52,10 @@ public slots :
     void showHide();
 
 private slots:
-    void showSettings();
     void openFMgr();
+    void reloadSettings();
 
 protected :
     void closeEvent( QCloseEvent *cEVent );
 
 };
-
-#endif

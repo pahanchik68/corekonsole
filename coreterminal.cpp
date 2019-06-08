@@ -27,9 +27,11 @@
 	*
 */
 
+#include <cprime/appopenfunc.h>
+#include <cprime/cvariables.h>
+
 #include "coreterminal.hpp"
 #include "ctermwidget.hpp"
-#include "ctsettingsdialog.hpp"
 
 
 CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
@@ -37,6 +39,11 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
 	createGUI();
 	setupActions();
 	setWindowProperties();
+
+	if ( not watcher->files().contains( CPrime::Variables::CC_CoreApps_ConfigFilePath() ) )
+		watcher->addPath( CPrime::Variables::CC_CoreApps_ConfigFilePath() );
+
+	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 }
 
 CoreTerminal::~CoreTerminal() {
@@ -50,12 +57,12 @@ CoreTerminal::~CoreTerminal() {
 void CoreTerminal::createGUI() {
 
 	/* Out tab widget */
-	TabWidget = new TtyTabWidget( this, false );
+	TabWidget = new CTabWidget( this );
 
 	/* Base Layout */
 	QHBoxLayout *lyt = new QHBoxLayout();
 	lyt->setSpacing( 0 );
-	lyt->setContentsMargins( QMargins( 3, 5, 3, 3 ) );
+	lyt->setContentsMargins( QMargins() );
 	lyt->addWidget( TabWidget );
 
 	/* Base Widget */
@@ -183,13 +190,6 @@ void CoreTerminal::setupActions() {
 	connect( nextTermAct, SIGNAL( triggered() ), TabWidget, SLOT( nextTerminal() ) );
 	addAction( nextTermAct );
 
-	// Terminal Settings
-	QAction *settingsAct = new QAction( "&Settings", TabWidget );
-	settingsAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+S" ) );
-
-	connect( settingsAct, SIGNAL( triggered() ), this, SLOT( showSettings() ) );
-	addAction( settingsAct );
-
 	// Open FileManager here
 	QAction *fmgrAct = new QAction( "Open &File Manager", this );
 	fmgrAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+O" ) );
@@ -217,11 +217,14 @@ void CoreTerminal::setWindowProperties() {
 	setWindowTitle( "CoreTerminal" );
 	setWindowIcon( QIcon::fromTheme( "utilities-terminal" ) );
 
-	setGeometry( settings.value( "Session/Geometry" ).toRect() );
+	setGeometry( sm->getTerminalGeometry() );
 	setMinimumSize( 800, 600 );
 
-	setStyleSheet( getStyleSheet( "CoreTerminal" ) );
-}
+	if ( sm->getTerminalOpacity() < 100 ) {
+		setAttribute( Qt::WA_TranslucentBackground );
+		setStyleSheet( "#base { background-color: palette(Window); }" );
+	}
+};
 
 void CoreTerminal::showHide() {
 
@@ -232,23 +235,30 @@ void CoreTerminal::showHide() {
 	   show();
 	   activateWindow();
 	}
-}
-
-void CoreTerminal::showSettings() {
-
-	CTSettingsDialog *settingsDlg = new CTSettingsDialog();
-	settingsDlg->exec();
-
-	setWindowFlags( Qt::Window );
-
-	show();
-}
+};
 
 void CoreTerminal::openFMgr() {
 
 	QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
-	QProcess::startDetached( "xdg-open", QStringList() << cwd );
-}
+	CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, this );
+};
+
+void CoreTerminal::reloadSettings() {
+
+	if ( sm->getTerminalOpacity() < 100 ) {
+		setAttribute( Qt::WA_TranslucentBackground );
+		setStyleSheet( "#base { background-color: palette(Window); }" );
+	}
+
+	Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
+		ctw->setColorScheme( sm->getTerminalColorScheme() );
+		ctw->setKeyBindings( sm->getTerminalKeytab() );
+		ctw->setTerminalFont( sm->getTerminalFont() );
+		ctw->setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
+		ctw->setHistorySize( sm->getTerminalHistorySize() );
+		ctw->setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )sm->getTerminalCursorShape() );
+	}
+};
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent ) {
 
@@ -257,7 +267,7 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent ) {
 		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
 	}
 
-	settings.setValue( "Session/Geometry", geometry() );
-	settings.setValue( "Session/ShowMaximized", isMaximized() );
+	sm->setTerminalGeometry( geometry() );
+	sm->setShowMaximized( isMaximized() );
 	cEvent->accept();
-}
+};

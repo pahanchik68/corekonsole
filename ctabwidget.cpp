@@ -27,18 +27,17 @@
 	*
 */
 
-#include "ttytabwidget.hpp"
+#include "ctabwidget.hpp"
 #include "ctermwidget.hpp"
 
 
-TtyTabWidget::TtyTabWidget( QWidget *parent, bool mode ) : QTabWidget( parent ) {
-
-	/* DropDownMode */
-	ddMode = mode;
+CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
 	setMovable( true );
 	setTabsClosable( true );
 	setDocumentMode( true );
+
+	setObjectName( "tabs" );
 
 	setFocusPolicy( Qt::NoFocus );
 
@@ -53,9 +52,9 @@ TtyTabWidget::TtyTabWidget( QWidget *parent, bool mode ) : QTabWidget( parent ) 
 
 	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
 	setCornerWidget( newTabBtn, Qt::TopRightCorner );
-}
+};
 
-int TtyTabWidget::newTerminal() {
+int CTabWidget::newTerminal() {
 
 	CTermWidget *widget = new CTermWidget( this );
 	widget->setFocusPolicy( Qt::StrongFocus );
@@ -71,7 +70,7 @@ int TtyTabWidget::newTerminal() {
 	return idx;
 }
 
-int TtyTabWidget::newTerminal( QString wDir, QString cmd ) {
+int CTabWidget::newTerminal( QString wDir, QString cmd ) {
 
 	CTermWidget *widget = new CTermWidget( wDir, cmd, this );
 	widget->setFocusPolicy( Qt::StrongFocus );
@@ -88,7 +87,7 @@ int TtyTabWidget::newTerminal( QString wDir, QString cmd ) {
 	return idx;
 }
 
-int TtyTabWidget::newTerminalCWD() {
+int CTabWidget::newTerminalCWD() {
 
 	CTermWidget *curTerm = qobject_cast<CTermWidget *>( currentWidget() );
 	QString cwd = curTerm->currentWorkingDirectory();
@@ -96,35 +95,30 @@ int TtyTabWidget::newTerminalCWD() {
 	return newTerminal( cwd, "" );
 };
 
-void TtyTabWidget::clearTerminal() {
+void CTabWidget::clearTerminal() {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->clear();
 }
 
-void TtyTabWidget::copyToClipboard() {
+void CTabWidget::copyToClipboard() {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->copyClipboard();
 }
 
-void TtyTabWidget::pasteClipboard() {
+void CTabWidget::pasteClipboard() {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->pasteClipboard();
 }
 
-void TtyTabWidget::closeTab( int tabIndex ) {
+void CTabWidget::closeTab( int tabIndex ) {
 
 	removeTab( tabIndex );
 
-	if ( count() == 0 ) {
-		if ( ddMode )
-			newTerminal();
-
-		else
-			emit close();
-	}
+	if ( count() == 0 )
+		emit close();
 
 	else {
 		for( int idx = 0; idx < count(); idx++ )
@@ -132,7 +126,7 @@ void TtyTabWidget::closeTab( int tabIndex ) {
 	}
 }
 
-void TtyTabWidget::prevTerminal() {
+void CTabWidget::prevTerminal() {
 
 	int idx = currentIndex();
 	if ( idx == 0 )
@@ -142,7 +136,7 @@ void TtyTabWidget::prevTerminal() {
 		setCurrentIndex( idx - 1 );
 }
 
-void TtyTabWidget::nextTerminal() {
+void CTabWidget::nextTerminal() {
 
 	int idx = currentIndex();
 	if ( idx == count() - 1 )
@@ -152,7 +146,7 @@ void TtyTabWidget::nextTerminal() {
 		setCurrentIndex( idx + 1 );
 }
 
-void TtyTabWidget::closeTab() {
+void CTabWidget::closeTab() {
 
 	if ( qobject_cast<CTermWidget*>( sender() ) )
 		removeTab( indexOf( qobject_cast<CTermWidget*>( sender() ) ) );
@@ -161,11 +155,7 @@ void TtyTabWidget::closeTab() {
 		removeTab( currentIndex() );
 
 	if ( count() == 0 ) {
-		if ( ddMode )
-			newTerminal();
-
-		else
-			emit close();
+		emit close();
 	}
 
 	else {
@@ -174,7 +164,7 @@ void TtyTabWidget::closeTab() {
 	}
 }
 
-void TtyTabWidget::printSelection( bool selection ) {
+void CTabWidget::printSelection( bool selection ) {
 
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->copyClipboard();

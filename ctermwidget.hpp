@@ -48,11 +48,12 @@ public :
 private:
     QString oldCWD;
 
+    void basicInit();
+
 private slots:
     void reloadSettings();
     void handleFSWSignals( QString );
 
 Q_SIGNALS:
     void chDir( QString );
-
 };

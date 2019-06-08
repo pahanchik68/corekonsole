@@ -33,16 +33,15 @@
 #include "global.hpp"
 
 
-class TtyTabWidget : public QTabWidget {
+class CTabWidget : public QTabWidget {
 
     Q_OBJECT
 
 public :
-    TtyTabWidget( QWidget *parent, bool mode = false );
+    CTabWidget( QWidget *parent );
 
 private:
     QToolButton *cBtn;
-    bool ddMode;
 
 public slots:
     int newTerminal();

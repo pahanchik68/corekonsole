@@ -27,15 +27,31 @@
 	*
 */
 
+#include "global.hpp"
 #include "coreterminal.hpp"
-#include "ctsettingsdialog.hpp"
 
+#include <gnu/libc-version.h>
+#include <sys/utsname.h>
+#include <getopt.h>
 #include <unistd.h>
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <signal.h>
 #include <errno.h>
 
+
+const char* platform() {
+
+	struct utsname buffer;
+	uname( &buffer );
+
+	QString Qt4Version = QString( "Powered by Qt " ) + QT_VERSION_STR + " on Linux " + buffer.release;
+	QString GCCVersion = QString( "Compiled with GCC " ) + __VERSION__;
+
+	QString version = Qt4Version + '\n' + GCCVersion;
+
+	return qPrintable( version );
+}
 
 int main( int argc, char **argv ) {
 
@@ -50,13 +66,12 @@ int main( int argc, char **argv ) {
 			std::cout << "  -v|--version                      Prints application version and exits" << std::endl;
 			std::cout << "  -w|--working-directory <dir>      Start session with specified work directory" << std::endl;
 			std::cout << "  -e|--execute <command>            Execute command in the shell" << std::endl;
-			std::cout << "  -s|--settings                     Show CoreTerminal settings dialog\n" << std::endl;
 
 			return 0;
 		}
 
 		if ( ( QString( argv[ i ] ) == QString( "--version" ) ) or ( QString( argv[ i ] ) == QString( "-v" ) ) ) {
-			std::cout << "CoreTerminal v1.0.0" << std::endl;
+			std::cout << "CoreTerminal v2.6.0" << std::endl;
 			std::cout << platform() << std::endl;
 
 			return 0;
@@ -66,23 +81,12 @@ int main( int argc, char **argv ) {
 	QApplication app( argc, argv );
 	QStringList args = qApp->arguments();
 
-	if ( args.contains( "-s" ) or args.contains( "--settings" ) ) {
-		CTSettingsDialog *settingsDlg = new CTSettingsDialog();
-		settingsDlg->exec();
+	CoreTerminal Gui;
+	if ( sm->getTouchMode() )
+		Gui.showMaximized();
 
-		return 0;
-	}
+	else
+		Gui.showNormal();
 
-	else {
-		CoreTerminal Gui;
-		if ( settings.value( "Session/ShowMaximized" ).toBool() )
-			Gui.showMaximized();
-
-		else
-			Gui.showNormal();
-
-		return app.exec();
-	}
-
-	return 0;
+	return app.exec();
 };

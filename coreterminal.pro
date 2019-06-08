@@ -54,15 +54,11 @@ RESOURCES += \
 HEADERS += \
     coreterminal.hpp \
     ctermwidget.hpp \
-    ctsettingsdialog.hpp \
-    cttools.hpp \
     global.hpp \
-    ttytabwidget.hpp
+    ctabwidget.hpp
 
 SOURCES += \
     coreterminal.cpp \
     ctermwidget.cpp \
-    ctsettingsdialog.cpp \
-    cttools.cpp \
     main.cpp \
-    ttytabwidget.cpp
+    ctabwidget.cpp

@@ -32,30 +32,7 @@
 
 CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 
-	/* Set the enivronment variable TERM as xterm */
-	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-	procEnv.insert( "TERM", "xterm-256color" );
-	setEnvironment( procEnv.toStringList() );
-
-	if ( not watcher->files().contains( settings.fileName() ) )
-		watcher->addPath( settings.fileName() );
-
-	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
-
-	setColorScheme( settings.value( "ColorScheme" ).toString() );
-	setKeyBindings( "linux" );
-
-	setScrollBarPosition( QTermWidget::ScrollBarRight );
-	setStyleSheet( getStyleSheet( "QTermWidget" ) );
-
-	setTerminalFont( settings.value( "Font" ).value<QFont>() );
-	setHistorySize( 10000 );										// Infinte scroll back
-
-	setShellProgram( settings.value( "Shell" ).toString() );
-
-	setMotionAfterPasting( 2 );
-	setFlowControlEnabled( true );
-	setFlowControlWarningEnabled( true );
+	basicInit();
 
 	startShellProgram();
 	watcher->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
@@ -67,86 +44,68 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 
 CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, parent ) {
 
-	/* Set the enivronment variable TERM as xterm */
-	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-	procEnv.insert( "TERM", "xterm-256color" );
-	setEnvironment( procEnv.toStringList() );
-
-	if ( not watcher->files().contains( settings.fileName() ) )
-		watcher->addPath( settings.fileName() );
-
-	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
-
-	setColorScheme( settings.value( "ColorScheme" ).toString() );
-	setKeyBindings( "linux" );
-
-	setScrollBarPosition( QTermWidget::ScrollBarRight );
-	setStyleSheet( getStyleSheet( "QTermWidget" ) );
-
-	setTerminalFont( settings.value( "Font" ).value<QFont>() );
-	setHistorySize( 10000 );										// Infinte scroll back
+	basicInit();
 
 	setWorkingDirectory( wDir );
-	setShellProgram( settings.value( "Shell" ).toString() );
-
-	setMotionAfterPasting( 2 );
-	setFlowControlEnabled( true );
-	setFlowControlWarningEnabled( true );
 
 	startShellProgram();
+	watcher->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
+	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
+	connect( watcher, SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
 
 	setFocus();
 }
 
 CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWidget( 0, parent ) {
 
-	/* Set the enivronment variable TERM as xterm */
-	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-	procEnv.insert( "TERM", "xterm-256color" );
-	setEnvironment( procEnv.toStringList() );
-
-	if ( not watcher->files().contains( settings.fileName() ) )
-		watcher->addPath( settings.fileName() );
-
-	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
-
-	setColorScheme( settings.value( "ColorScheme" ).toString() );
-	setKeyBindings( "linux" );
-
-	setScrollBarPosition( QTermWidget::ScrollBarRight );
-	setStyleSheet( getStyleSheet( "QTermWidget" ) );
-
-	setTerminalFont( settings.value( "Font" ).value<QFont>() );
-	setHistorySize( 10000 );
+	basicInit();
 
 	setWorkingDirectory( wDir );
-	// Do not use interactive mode.
-	QStringList shArgs = QStringList() << "-l" << "-c" << cmd;
 
-	setShellProgram( settings.value( "Shell" ).toString() );
 	if ( not cmd.isEmpty() )
-		setArgs( shArgs );
-
-	setMotionAfterPasting( 2 );
-	setFlowControlEnabled( true );
-	setFlowControlWarningEnabled( true );
+		setArgs( QStringList() << "-l" << "-c" << cmd );
 
 	startShellProgram();
 
 	setFocus();
 }
 
+void CTermWidget::basicInit() {
+
+	/* Set the enivronment variable TERM as xterm */
+	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
+	procEnv.insert( "TERM", "xterm-256color" );
+	setEnvironment( procEnv.toStringList() );
+
+	setColorScheme( sm->getTerminalColorScheme() );
+	setKeyBindings( sm->getTerminalKeytab() );
+
+	setScrollBarPosition( QTermWidget::ScrollBarRight );
+
+	setTerminalFont( sm->getTerminalFont() );
+	setHistorySize( sm->getTerminalHistorySize() );
+	setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)sm->getTerminalCursorShape() );
+
+	setShellProgram( sm->getTerminalShell() );
+
+	setMotionAfterPasting( 2 );
+	setFlowControlEnabled( true );
+	setFlowControlWarningEnabled( true );
+
+	setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
+};
+
 QString CTermWidget::currentWorkingDirectory() {
 
 	QString cwd = QString( "/proc/%1/cwd" ).arg( getShellPID() );
 	return QFileInfo( cwd ).symLinkTarget();
-}
+};
 
 void CTermWidget::reloadSettings() {
 
-	setColorScheme( settings.value( "ColorScheme" ).toString() );
-	setTerminalFont( settings.value( "Font" ).value<QFont>() );
-}
+	setColorScheme( sm->getTerminalColorScheme() );
+	setTerminalFont( sm->getTerminalFont() );
+};
 
 void CTermWidget::handleFSWSignals( QString ) {
 
@@ -155,4 +114,4 @@ void CTermWidget::handleFSWSignals( QString ) {
 
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
 	emit chDir( oldCWD );
-}
+};

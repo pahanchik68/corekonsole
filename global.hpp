@@ -37,10 +37,10 @@
 #include <QtCore>
 #include <QtWidgets>
 
-#include "cttools.hpp"
+#include <cprime/settingsmanage.h>
 
 // CoreTerminal Preferences
-static QSettings settings( "CoreApps", "CoreTerminal" );
+static SettingsManage *sm = SettingsManage::instance();
 
 static QFileSystemWatcher *watcher = new QFileSystemWatcher();
 
