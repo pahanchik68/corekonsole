@@ -85,7 +85,7 @@ void CoreTerminal::startTerminal() {
 	QString workDir;
 	QString exeArgs;
 
-	int dirIdx = argv.indexOf( "--workdir" ) & argv.indexOf( "-w" );
+	int dirIdx = argv.indexOf( "--working-directory" ) & argv.indexOf( "-w" );
 	int exeIdx = argv.indexOf( "--execute" ) & argv.indexOf( "-e" );
 
 	if ( ( dirIdx == -1 ) and ( exeIdx == -1 ) ) {
