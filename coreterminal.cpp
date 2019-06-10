@@ -223,6 +223,14 @@ void CoreTerminal::setWindowProperties() {
 		setAttribute( Qt::WA_TranslucentBackground );
 		setStyleSheet( "#base { background-color: palette(Window); }" );
 	}
+
+	if ( sm->getTouchMode() ) {
+		setWindowFlags( windowFlags() );
+		setWindowState( windowState() | Qt::WindowMaximized | Qt::WindowActive );
+	}
+
+	else
+		resize( 800, 500 );
 };
 
 void CoreTerminal::showHide() {
