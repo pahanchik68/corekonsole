@@ -218,7 +218,6 @@ void CoreTerminal::setWindowProperties() {
 	setWindowIcon( QIcon::fromTheme( "utilities-terminal" ) );
 
 	setGeometry( sm->getTerminalGeometry() );
-	setMinimumSize( 800, 600 );
 
 	if ( sm->getTerminalOpacity() < 100 ) {
 		setAttribute( Qt::WA_TranslucentBackground );
