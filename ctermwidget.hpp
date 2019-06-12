@@ -50,9 +50,13 @@ private:
 
     void basicInit();
 
+    QAction *copyAct, *pasteSelAct, *pasteClipAct, *clearAct;
+
 private slots:
     void reloadSettings();
     void handleFSWSignals( QString );
+
+    void showCustomContextMenu( const QPoint & );
 
 Q_SIGNALS:
     void chDir( QString );

@@ -93,6 +93,24 @@ void CTermWidget::basicInit() {
 	setFlowControlWarningEnabled( true );
 
 	setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
+
+	if ( sm->getEnableExperimental() ) {
+		/* Actions */
+		copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
+		connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
+
+		pasteSelAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Selection", this );
+		connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
+
+		pasteClipAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Clipboard", this );
+		connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
+
+		clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
+		connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
+
+		setContextMenuPolicy( Qt::CustomContextMenu );
+		connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
+	}
 };
 
 QString CTermWidget::currentWorkingDirectory() {
@@ -114,4 +132,19 @@ void CTermWidget::handleFSWSignals( QString ) {
 
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
 	emit chDir( oldCWD );
+};
+
+void CTermWidget::showCustomContextMenu( const QPoint &pos ) {
+
+	QMenu *menu = new QMenu( this );
+
+	menu->addAction( copyAct );
+	menu->addAction( pasteSelAct );
+	menu->addAction( pasteClipAct );
+
+	menu->addSeparator();
+
+	menu->addAction( clearAct );
+
+	menu->exec( mapToGlobal( pos ) );
 };
