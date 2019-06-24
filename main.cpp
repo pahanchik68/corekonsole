@@ -55,7 +55,9 @@ const char* platform() {
 
 int main( int argc, char **argv ) {
 
-	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
+	#if QT_VERSION >= QT_VERSION_CHECK(5, 6, 0)
+		QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
+	#endif
 
 	for( int i = 1; i < argc; i++ ) {
 		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
