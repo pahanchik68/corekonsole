@@ -263,7 +263,9 @@ void CoreTerminal::reloadSettings() {
 		ctw->setTerminalFont( sm->getTerminalFont() );
 		ctw->setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
 		ctw->setHistorySize( sm->getTerminalHistorySize() );
-		// ctw->setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )sm->getTerminalCursorShape() );
+		#ifndef OLD_QTERMWIDGET
+			ctw->setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)sm->getTerminalCursorShape() );
+		#endif
 	}
 };
 

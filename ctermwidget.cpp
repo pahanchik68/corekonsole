@@ -84,7 +84,9 @@ void CTermWidget::basicInit() {
 
 	setTerminalFont( sm->getTerminalFont() );
 	setHistorySize( sm->getTerminalHistorySize() );
-	// setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)sm->getTerminalCursorShape() );
+	#ifndef OLD_QTERMWIDGET
+		setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)sm->getTerminalCursorShape() );
+	#endif
 
 	setShellProgram( sm->getTerminalShell() );
 

@@ -26,6 +26,36 @@ isEmpty( BUILD_PREFIX ) {
 	BUILD_PREFIX = ./build
 }
 
+# finds package version by invoking 'pkg-config'
+# $$1 = package
+defineReplace(findPackage) {
+    # using <package>Version variable
+    pkg = $${1}Version
+    !defined($$pkg, var) {
+        # cache miss
+        # note: $$pkgConfigExecutable() is an undocumented function from qt_functions.prf
+        $$pkg = $$system($$pkgConfigExecutable() --modversion $$1)
+        # cannot store the empty value
+        isEmpty($$pkg): $$pkg = 0
+        # save to the stash file
+        cache($$pkg, stash)
+    }
+    # return value of <package>Version
+    return($$eval($$pkg))
+}
+
+qtw5 = $$findPackage(qtermwidget5)
+equals(qtw5, 0) {
+    error( "Please install the QTermWidget package." )
+}
+else:!versionAtLeast(qtw5, 0.8.0) {
+    warning( "Found an old version of QTermWidget5 ($$qtw5)." )
+    warning( "Some functionality will be missing." )
+    DEFINES += OLD_QTERMWIDGET
+} else {
+    # nothing
+}
+
 MOC_DIR       = $$BUILD_PREFIX/moc-qt5
 OBJECTS_DIR   = $$BUILD_PREFIX/obj-qt5
 RCC_DIR	      = $$BUILD_PREFIX/qrc-qt5
