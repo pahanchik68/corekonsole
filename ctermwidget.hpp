@@ -42,20 +42,16 @@ public :
     CTermWidget( QWidget *parent = nullptr );
     CTermWidget( QString, QWidget *parent = nullptr );
     CTermWidget( QString, QString, QWidget *parent = nullptr );
-
     QString currentWorkingDirectory();
 
 private:
     QString oldCWD;
-
     void basicInit();
-
     QAction *copyAct, *pasteSelAct, *pasteClipAct, *clearAct;
 
 private slots:
     void reloadSettings();
     void handleFSWSignals( QString );
-
     void showCustomContextMenu( const QPoint & );
 
 Q_SIGNALS:

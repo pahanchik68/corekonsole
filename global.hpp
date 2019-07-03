@@ -41,7 +41,6 @@
 
 // CoreTerminal Preferences
 static SettingsManage *sm = SettingsManage::instance();
-
 static QFileSystemWatcher *watcher = new QFileSystemWatcher();
 
 #endif

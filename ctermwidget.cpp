@@ -42,8 +42,8 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 	setFocus();
 }
 
-CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, parent ) {
-
+CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, parent )
+{
 	basicInit();
 
 	setWorkingDirectory( wDir );
@@ -56,8 +56,8 @@ CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, pare
 	setFocus();
 }
 
-CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWidget( 0, parent ) {
-
+CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWidget( 0, parent )
+{
 	basicInit();
 
 	setWorkingDirectory( wDir );
@@ -70,8 +70,8 @@ CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWi
 	setFocus();
 }
 
-void CTermWidget::basicInit() {
-
+void CTermWidget::basicInit()
+{
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
@@ -96,57 +96,52 @@ void CTermWidget::basicInit() {
 
 	setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
 
-	if ( sm->getEnableExperimental() ) {
-		/* Actions */
-		copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
-		connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
+    /* Actions */
+    copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
+    connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
 
-		pasteSelAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Selection", this );
-		connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
+    pasteSelAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Selection", this );
+    connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
 
-		pasteClipAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Clipboard", this );
-		connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
+    pasteClipAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Clipboard", this );
+    connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
 
-		clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
-		connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
+    clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
+    connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
 
-		setContextMenuPolicy( Qt::CustomContextMenu );
-		connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
-	}
-};
+    setContextMenuPolicy( Qt::CustomContextMenu );
+    connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
+}
 
-QString CTermWidget::currentWorkingDirectory() {
-
+QString CTermWidget::currentWorkingDirectory()
+{
 	QString cwd = QString( "/proc/%1/cwd" ).arg( getShellPID() );
 	return QFileInfo( cwd ).symLinkTarget();
-};
+}
 
-void CTermWidget::reloadSettings() {
-
+void CTermWidget::reloadSettings()
+{
 	setColorScheme( sm->getTerminalColorScheme() );
 	setTerminalFont( sm->getTerminalFont() );
-};
+}
 
-void CTermWidget::handleFSWSignals( QString ) {
-
+void CTermWidget::handleFSWSignals( QString )
+{
 	if ( QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget() == oldCWD )
 		return;
 
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
 	emit chDir( oldCWD );
-};
+}
 
-void CTermWidget::showCustomContextMenu( const QPoint &pos ) {
-
+void CTermWidget::showCustomContextMenu( const QPoint &pos )
+{
 	QMenu *menu = new QMenu( this );
 
 	menu->addAction( copyAct );
 	menu->addAction( pasteSelAct );
 	menu->addAction( pasteClipAct );
-
 	menu->addSeparator();
-
 	menu->addAction( clearAct );
-
 	menu->exec( mapToGlobal( pos ) );
-};
+}

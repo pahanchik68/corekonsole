@@ -52,7 +52,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
 	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
 	setCornerWidget( newTabBtn, Qt::TopRightCorner );
-};
+}
 
 int CTabWidget::newTerminal() {
 
@@ -93,7 +93,7 @@ int CTabWidget::newTerminalCWD() {
 	QString cwd = curTerm->currentWorkingDirectory();
 
 	return newTerminal( cwd, "" );
-};
+}
 
 void CTabWidget::clearTerminal() {
 

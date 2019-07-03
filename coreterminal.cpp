@@ -46,16 +46,16 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
 	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 }
 
-CoreTerminal::~CoreTerminal() {
-
+CoreTerminal::~CoreTerminal()
+{
 	for( int i = 0; i < TabWidget->count(); i++ ) {
 		CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
 	}
 }
 
-void CoreTerminal::createGUI() {
-
+void CoreTerminal::createGUI()
+{
 	/* Out tab widget */
 	TabWidget = new CTabWidget( this );
 
@@ -79,8 +79,8 @@ void CoreTerminal::createGUI() {
 	TabWidget->setFocusPolicy( Qt::NoFocus );
 }
 
-void CoreTerminal::startTerminal() {
-
+void CoreTerminal::startTerminal()
+{
 	QStringList argv = qApp->arguments();
 	QString workDir;
 	QString exeArgs;
@@ -137,8 +137,8 @@ void CoreTerminal::startTerminal() {
 	TabWidget->newTerminal( workDir, exeArgs );
 }
 
-void CoreTerminal::setupActions() {
-
+void CoreTerminal::setupActions()
+{
 	connect( TabWidget, SIGNAL( close() ), this, SLOT( close() ) );
 
 	// New Terminal
@@ -212,8 +212,8 @@ void CoreTerminal::setupActions() {
 	// addAction( quitAct );
 }
 
-void CoreTerminal::setWindowProperties() {
-
+void CoreTerminal::setWindowProperties()
+{
 	setWindowTitle( "CoreTerminal" );
 	setWindowIcon( QIcon::fromTheme( "utilities-terminal" ) );
 
@@ -233,8 +233,8 @@ void CoreTerminal::setWindowProperties() {
 		resize( 800, 500 );
 };
 
-void CoreTerminal::showHide() {
-
+void CoreTerminal::showHide()
+{
 	if ( isVisible() )
 		hide();
 
@@ -244,14 +244,14 @@ void CoreTerminal::showHide() {
 	}
 };
 
-void CoreTerminal::openFMgr() {
-
+void CoreTerminal::openFMgr()
+{
 	QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
 	CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, this );
 };
 
-void CoreTerminal::reloadSettings() {
-
+void CoreTerminal::reloadSettings()
+{
 	if ( sm->getTerminalOpacity() < 100 ) {
 		setAttribute( Qt::WA_TranslucentBackground );
 		setStyleSheet( "#base { background-color: palette(Window); }" );
@@ -269,8 +269,8 @@ void CoreTerminal::reloadSettings() {
 	}
 };
 
-void CoreTerminal::closeEvent( QCloseEvent *cEvent ) {
-
+void CoreTerminal::closeEvent( QCloseEvent *cEvent )
+{
 	for( int i = 0; i < TabWidget->count(); i++ ) {
 		CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
