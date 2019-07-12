@@ -40,6 +40,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	setObjectName( "tabs" );
 
 	setFocusPolicy( Qt::NoFocus );
+    setIconSize( sm->getToolBarIconSize() );
 
 	connect( this, SIGNAL( tabCloseRequested( int ) ), this, SLOT( closeTab( int ) ) );
 
@@ -48,6 +49,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	/* New tab button */
 	QToolButton *newTabBtn = new QToolButton();
 	newTabBtn->setIcon( QIcon::fromTheme( "tab-new" ) );
+    newTabBtn->setIconSize(sm->getToolBarIconSize() );
 	newTabBtn->setAutoRaise( true );
 
 	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
