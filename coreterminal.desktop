@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=CoreTerminal
-Comment=A terminal emulator from the CoreApps family.
+Comment=A terminal emulator for CuboCore Application Suite.
 Exec=coreterminal
 Icon=/usr/share/icons/hicolor/scalable/apps/coreterminal.svg
 Type=Application

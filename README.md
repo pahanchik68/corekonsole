@@ -1,5 +1,5 @@
 # CoreTerminal
-A terminal emulator from the CoreApps family. Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
+A terminal emulator for CuboCore Application Suite. Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
 
 <img src="coreterminal.png" width="500">
 
@@ -9,7 +9,7 @@ You can download latest release.
 * [ArchPackages](https://gitlab.com/cubocore/wiki/tree/master/ArchPackages)
 
 ### Dependencies:
-* qt5
+* qt5-base
 * [libcprime](https://gitlab.com/cubocore/libcprime) 
 * [qtermwidget](https://github.com/lxqt/qtermwidget) 
 
