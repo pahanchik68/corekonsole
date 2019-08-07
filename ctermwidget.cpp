@@ -109,6 +109,9 @@ void CTermWidget::basicInit()
     clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
     connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
 
+    searchAct = new QAction( QIcon::fromTheme( "edit-find" ), "Search Terminal", this );
+    connect( searchAct, SIGNAL( triggered() ), this, SLOT( toggleShowSearchBar() ) );
+
     setContextMenuPolicy( Qt::CustomContextMenu );
     connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
 }
@@ -143,5 +146,7 @@ void CTermWidget::showCustomContextMenu( const QPoint &pos )
 	menu->addAction( pasteClipAct );
 	menu->addSeparator();
 	menu->addAction( clearAct );
+	menu->addSeparator();
+	menu->addAction( searchAct );
 	menu->exec( mapToGlobal( pos ) );
 }

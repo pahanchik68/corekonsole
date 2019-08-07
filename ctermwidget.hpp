@@ -47,7 +47,7 @@ public :
 private:
     QString oldCWD;
     void basicInit();
-    QAction *copyAct, *pasteSelAct, *pasteClipAct, *clearAct;
+    QAction *copyAct, *pasteSelAct, *pasteClipAct, *clearAct, *searchAct;
 
 private slots:
     void reloadSettings();
