@@ -52,8 +52,25 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
     newTabBtn->setIconSize(sm->getToolBarIconSize() );
 	newTabBtn->setAutoRaise( true );
 
+	/* Search button */
+	QToolButton *searchBtn = new QToolButton();
+	searchBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
+    searchBtn->setIconSize( sm->getToolBarIconSize() );
+	searchBtn->setAutoRaise( true );
+
+	QHBoxLayout *lyt = new QHBoxLayout();
+	lyt->setContentsMargins( QMargins() );
+	lyt->setSpacing( 0 );
+	lyt->addWidget( newTabBtn );
+	lyt->addWidget( searchBtn );
+
+	QWidget *cornerWidget = new QWidget();
+	cornerWidget->setLayout( lyt );
+
 	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
-	setCornerWidget( newTabBtn, Qt::TopRightCorner );
+	connect( searchBtn, SIGNAL( clicked() ), this, SLOT( toggleSearch() ) );
+
+	setCornerWidget( cornerWidget, Qt::TopRightCorner );
 }
 
 int CTabWidget::newTerminal() {
@@ -164,6 +181,12 @@ void CTabWidget::closeTab() {
 		for( int idx = 0; idx < count(); idx++ )
 			setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
 	}
+}
+
+void CTabWidget::toggleSearch() {
+
+	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
+	widget->toggleShowSearchBar();
 }
 
 void CTabWidget::printSelection( bool selection ) {

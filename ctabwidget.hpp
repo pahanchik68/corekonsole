@@ -55,6 +55,8 @@ public slots:
     void nextTerminal();
     void closeTab();
 
+    void toggleSearch();
+
 private slots:
     void closeTab( int );
     void printSelection( bool );
