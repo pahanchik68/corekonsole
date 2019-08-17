@@ -29,6 +29,9 @@
 
 #pragma once
 
+#include <QFont>
+#include <QRect>
+
 #include "global.hpp"
 #include "ctabwidget.hpp"
 
@@ -43,6 +46,18 @@ public :
     CTabWidget *TabWidget;
 
 private :
+    bool touchMode;
+    bool showMaximized;
+    int terminalOpacity;
+    int terminalCursorShape;
+    int terminalHistorySize;
+    QFont terminalFont;
+    QRect terminalGeometry;
+    QString terminalShell;
+    QString terminalKeyTab;
+    QString terminalColorScheme;
+
+    void loadSettings();
     void createGUI();
     void startTerminal();
     void setupActions();

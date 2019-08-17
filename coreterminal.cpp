@@ -38,12 +38,15 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
 
 	createGUI();
 	setupActions();
+
+    loadSettings();
+
 	setWindowProperties();
 
 	if ( not watcher->files().contains( CPrime::Variables::CC_CoreApps_ConfigFilePath() ) )
 		watcher->addPath( CPrime::Variables::CC_CoreApps_ConfigFilePath() );
 
-	connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
+    connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 }
 
 CoreTerminal::~CoreTerminal()
@@ -51,7 +54,22 @@ CoreTerminal::~CoreTerminal()
 	for( int i = 0; i < TabWidget->count(); i++ ) {
 		CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
-	}
+    }
+}
+
+void CoreTerminal::loadSettings()
+{
+    terminalFont = sm->value("CoreTerminal", "Font");
+    terminalOpacity = sm->value("CoreTerminal", "Opacity");
+    terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
+    terminalKeyTab = QString(sm->value("CoreTerminal", "KeyTab"));
+    terminalShell = QString(sm->value("CoreTerminal", "Shell"));
+    terminalCursorShape = sm->value("CoreTerminal", "CursorShape");
+    terminalColorScheme = QString(sm->value("CoreTerminal", "ColorScheme"));
+    terminalGeometry = sm->value("CoreTerminal", "Geometry");
+    showMaximized = sm->value("CoreTerminal", "Maximized");
+
+    touchMode = sm->value("CoreApps", "TouchMode");
 }
 
 void CoreTerminal::createGUI()
@@ -217,14 +235,14 @@ void CoreTerminal::setWindowProperties()
 	setWindowTitle( "CoreTerminal" );
 	setWindowIcon( QIcon::fromTheme( "utilities-terminal" ) );
 
-	setGeometry( sm->getTerminalGeometry() );
+    setGeometry(terminalGeometry);
 
-	if ( sm->getTerminalOpacity() < 100 ) {
+    if (terminalOpacity < 100 ) {
 		setAttribute( Qt::WA_TranslucentBackground );
 		setStyleSheet( "#base { background-color: palette(Window); }" );
 	}
 
-	if ( sm->getTouchMode() ) {
+    if (touchMode) {
 		setWindowFlags( windowFlags() );
 		setWindowState( windowState() | Qt::WindowMaximized | Qt::WindowActive );
 	}
@@ -252,19 +270,21 @@ void CoreTerminal::openFMgr()
 
 void CoreTerminal::reloadSettings()
 {
-	if ( sm->getTerminalOpacity() < 100 ) {
+    loadSettings();
+
+    if (terminalOpacity < 100 ) {
 		setAttribute( Qt::WA_TranslucentBackground );
 		setStyleSheet( "#base { background-color: palette(Window); }" );
 	}
 
 	Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
-		ctw->setColorScheme( sm->getTerminalColorScheme() );
-		ctw->setKeyBindings( sm->getTerminalKeytab() );
-		ctw->setTerminalFont( sm->getTerminalFont() );
-		ctw->setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
-		ctw->setHistorySize( sm->getTerminalHistorySize() );
+        ctw->setColorScheme(terminalColorScheme);
+        ctw->setKeyBindings(terminalKeyTab);
+        ctw->setTerminalFont(terminalFont);
+        ctw->setTerminalOpacity( 1.0 * terminalOpacity / 100 );
+        ctw->setHistorySize(terminalHistorySize);
 		#ifndef OLD_QTERMWIDGET
-			ctw->setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)sm->getTerminalCursorShape() );
+            ctw->setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)terminalCursorShape );
 		#endif
 	}
 };
@@ -276,7 +296,7 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
 	}
 
-	sm->setTerminalGeometry( geometry() );
-	sm->setShowMaximized( isMaximized() );
+    sm->setValue("CoreTerminal", "Geometry", geometry() );
+    sm->setValue("CoreTerminal", "Maximized", isMaximized() );
 	cEvent->accept();
 };

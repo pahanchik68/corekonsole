@@ -72,29 +72,31 @@ CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWi
 
 void CTermWidget::basicInit()
 {
+    loadSettings();
+
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
 	setEnvironment( procEnv.toStringList() );
 
-	setColorScheme( sm->getTerminalColorScheme() );
-	setKeyBindings( sm->getTerminalKeytab() );
+    setColorScheme(terminalColorScheme);
+    setKeyBindings(terminalKeyTab);
 
 	setScrollBarPosition( QTermWidget::ScrollBarRight );
 
-	setTerminalFont( sm->getTerminalFont() );
-	setHistorySize( sm->getTerminalHistorySize() );
+    setTerminalFont(terminalFont);
+    setHistorySize(terminalHistorySize);
 	#ifndef OLD_QTERMWIDGET
 		setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)sm->getTerminalCursorShape() );
 	#endif
 
-	setShellProgram( sm->getTerminalShell() );
+    setShellProgram(terminalShell);
 
 	setMotionAfterPasting( 2 );
 	setFlowControlEnabled( true );
 	setFlowControlWarningEnabled( true );
 
-	setTerminalOpacity( 1.0 * sm->getTerminalOpacity() / 100 );
+    setTerminalOpacity( 1.0 * terminalOpacity / 100 );
 
     /* Actions */
     copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
@@ -119,13 +121,17 @@ void CTermWidget::basicInit()
 QString CTermWidget::currentWorkingDirectory()
 {
 	QString cwd = QString( "/proc/%1/cwd" ).arg( getShellPID() );
-	return QFileInfo( cwd ).symLinkTarget();
+    return QFileInfo( cwd ).symLinkTarget();
 }
 
-void CTermWidget::reloadSettings()
+void CTermWidget::loadSettings()
 {
-	setColorScheme( sm->getTerminalColorScheme() );
-	setTerminalFont( sm->getTerminalFont() );
+    terminalFont = sm->value("CoreTerminal", "Font");
+    terminalOpacity = sm->value("CoreTerminal", "Opacity");
+    terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
+    terminalKeyTab = static_cast<QString>(sm->value("CoreTerminal", "KeyTab"));
+    terminalShell = static_cast<QString>(sm->value("CoreTerminal", "Shell"));
+    terminalColorScheme = static_cast<QString>(sm->value("CoreTerminal", "ColorScheme"));
 }
 
 void CTermWidget::handleFSWSignals( QString )

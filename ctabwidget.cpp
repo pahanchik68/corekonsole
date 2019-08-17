@@ -33,6 +33,8 @@
 
 CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
+    QSize toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
+
 	setMovable( true );
 	setTabsClosable( true );
 	setDocumentMode( true );
@@ -40,7 +42,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	setObjectName( "tabs" );
 
 	setFocusPolicy( Qt::NoFocus );
-    setIconSize( sm->getToolBarIconSize() );
+    setIconSize(toolbarIconSize);
 
 	connect( this, SIGNAL( tabCloseRequested( int ) ), this, SLOT( closeTab( int ) ) );
 
@@ -49,13 +51,13 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	/* New tab button */
 	QToolButton *newTabBtn = new QToolButton();
 	newTabBtn->setIcon( QIcon::fromTheme( "tab-new" ) );
-    newTabBtn->setIconSize(sm->getToolBarIconSize() );
+    newTabBtn->setIconSize(toolbarIconSize);
 	newTabBtn->setAutoRaise( true );
 
 	/* Search button */
 	QToolButton *searchBtn = new QToolButton();
 	searchBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
-    searchBtn->setIconSize( sm->getToolBarIconSize() );
+    searchBtn->setIconSize(toolbarIconSize);
 	searchBtn->setAutoRaise( true );
 
 	QHBoxLayout *lyt = new QHBoxLayout();

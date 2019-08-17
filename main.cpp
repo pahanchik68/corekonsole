@@ -83,12 +83,8 @@ int main( int argc, char **argv ) {
 	QApplication app( argc, argv );
 	QStringList args = qApp->arguments();
 
-	CoreTerminal Gui;
-	if ( sm->getTouchMode() )
-		Gui.showMaximized();
-
-	else
-		Gui.showNormal();
+    CoreTerminal Gui;
+    Gui.show();
 
 	return app.exec();
 };

@@ -45,12 +45,20 @@ public :
     QString currentWorkingDirectory();
 
 private:
+    int terminalOpacity;
+    int terminalHistorySize;
+    QFont terminalFont;
+    QString terminalShell;
+    QString terminalKeyTab;
+    QString terminalColorScheme;
+
+    void loadSettings();
+
     QString oldCWD;
     void basicInit();
     QAction *copyAct, *pasteSelAct, *pasteClipAct, *clearAct, *searchAct;
 
 private slots:
-    void reloadSettings();
     void handleFSWSignals( QString );
     void showCustomContextMenu( const QPoint & );
 

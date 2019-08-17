@@ -40,7 +40,7 @@
 #include <cprime/settingsmanage.h>
 
 // CoreTerminal Preferences
-static SettingsManage *sm = SettingsManage::instance();
+static settingsManage *sm = settingsManage::initialize();
 static QFileSystemWatcher *watcher = new QFileSystemWatcher();
 
 #endif
