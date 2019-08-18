@@ -9,7 +9,7 @@ TEMPLATE = app
 
 QT      += core gui widgets
 
-VERSION  = 2.6.0
+VERSION  = 2.7.0
 
 # Library section
 unix:!macx: LIBS += -lcprime
@@ -79,7 +79,7 @@ unix {
         desktop.files = "*.desktop"
 
         icons.path = /usr/share/icons/hicolor/scalable/apps/
-        icons.files = icons/coreterminal.svg
+        icons.files = coreterminal.svg
 
         INSTALLS += target icons desktop
 }

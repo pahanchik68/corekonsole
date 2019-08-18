@@ -34,8 +34,8 @@
 #include "ctermwidget.hpp"
 
 
-CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent ) {
-
+CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
+{
 	createGUI();
 	setupActions();
 
@@ -233,7 +233,7 @@ void CoreTerminal::setupActions()
 void CoreTerminal::setWindowProperties()
 {
 	setWindowTitle( "CoreTerminal" );
-	setWindowIcon( QIcon::fromTheme( "utilities-terminal" ) );
+    setWindowIcon( QIcon( ":/icons/coreterminal.svg" ) );
 
     setGeometry(terminalGeometry);
 
