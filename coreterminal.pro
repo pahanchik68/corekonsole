@@ -84,9 +84,6 @@ unix {
         INSTALLS += target icons desktop
 }
 
-RESOURCES += \
-    icons.qrc
-
 HEADERS += \
     coreterminal.hpp \
     ctermwidget.hpp \

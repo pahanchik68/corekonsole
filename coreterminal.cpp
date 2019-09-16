@@ -68,7 +68,6 @@ void CoreTerminal::loadSettings()
     terminalColorScheme = QString(sm->value("CoreTerminal", "ColorScheme"));
     terminalGeometry = sm->value("CoreTerminal", "Geometry");
     showMaximized = sm->value("CoreTerminal", "Maximized");
-
     touchMode = sm->value("CoreApps", "TouchMode");
 }
 
@@ -233,7 +232,7 @@ void CoreTerminal::setupActions()
 void CoreTerminal::setWindowProperties()
 {
 	setWindowTitle( "CoreTerminal" );
-    setWindowIcon( QIcon( ":/icons/coreterminal.svg" ) );
+    setWindowIcon( QIcon::fromTheme( "coreterminal" ) );
 
     setGeometry(terminalGeometry);
 
