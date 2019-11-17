@@ -2,7 +2,7 @@
 	*
     * This file is a part of CoreTerminal.
     * A terminal emulator for CuboCore Application Suite
-	* Copyright 2019 Britanicus <marcusbritanicus@gmail.com>
+    * Copyright 2019 CuboCore Group
 	*
 
 	*
