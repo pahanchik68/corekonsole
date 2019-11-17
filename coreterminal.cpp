@@ -264,7 +264,7 @@ void CoreTerminal::showHide()
 void CoreTerminal::openFMgr()
 {
 	QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
-	CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, this );
+	CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, QString(), this );
 };
 
 void CoreTerminal::reloadSettings()
