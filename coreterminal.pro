@@ -1,9 +1,3 @@
-#-------------------------------------------------
-#
-# Project created by QtCreator 2018-08-20T09:12:54
-#
-#-------------------------------------------------
-
 TARGET   = coreterminal
 TEMPLATE = app
 
@@ -16,7 +10,7 @@ unix:!macx: LIBS += -lcprime
 unix:!macx: LIBS += -lqtermwidget5
 
 # Disable warnings, enable threading support and c++11
-CONFIG  += thread silent build_all
+CONFIG  += thread silent build_all link_pkgconfig
 
 # C++11
 QMAKE_CXXFLAGS += -std=c++11
@@ -32,34 +26,27 @@ isEmpty( BUILD_PREFIX ) {
 	BUILD_PREFIX = ./build
 }
 
-# finds package version by invoking 'pkg-config'
-# $$1 = package
-defineReplace(findPackage) {
-    # using <package>Version variable
-    pkg = $${1}Version
-    !defined($$pkg, var) {
-        # cache miss
-        # note: $$pkgConfigExecutable() is an undocumented function from qt_functions.prf
-        $$pkg = $$system($$pkgConfigExecutable() --modversion $$1)
-        # cannot store the empty value
-        isEmpty($$pkg): $$pkg = 0
-        # save to the stash file
-        cache($$pkg, stash)
-    }
-    # return value of <package>Version
-    return($$eval($$pkg))
+qtermver = $$system($$pkgConfigExecutable() --modversion qtermwidget5)
+
+!isEmpty( qtermver ) {
+	VERSIONS = $$split( qtermver, "." )
+
+	V1 = $$member( VERSIONS, 0 )
+	V2 = $$member( VERSIONS, 1 )
+	V3 = $$member( VERSIONS, 2 )
+
+	lessThan( V1, 0 ) | lessThan( V2, 8 ) | lessThan( V3, 0 ) {
+		warning( "Found an old version of QTermWidget5 ($$qtermver)." )
+		warning( "Some functionality will be missing." )
+		DEFINES += OLD_QTERMWIDGET
+	}
+	else {
+		message( "Using QTermWidget5, version $$qtermver" )
+	}
 }
 
-qtw5 = $$findPackage(qtermwidget5)
-equals(qtw5, 0) {
-    error( "Please install the QTermWidget package." )
-}
-else:!versionAtLeast(qtw5, 0.8.0) {
-    warning( "Found an old version of QTermWidget5 ($$qtw5)." )
-    warning( "Some functionality will be missing." )
-    DEFINES += OLD_QTERMWIDGET
-} else {
-    # nothing
+else {
+	error( "Please install the QTermWidget package." )
 }
 
 MOC_DIR       = $$BUILD_PREFIX/moc-qt5
