@@ -54,6 +54,9 @@ OBJECTS_DIR   = $$BUILD_PREFIX/obj-qt5
 RCC_DIR	      = $$BUILD_PREFIX/qrc-qt5
 UI_DIR        = $$BUILD_PREFIX/uic-qt5
 
+# Disable Debug on Release
+# CONFIG(release):DEFINES += QT_NO_DEBUG_OUTPUT
+
 unix {
         isEmpty(PREFIX) {
                 PREFIX = /usr

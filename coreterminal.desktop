@@ -4,6 +4,6 @@ Comment=A terminal emulator for CuboCore Application Suite.
 Exec=coreterminal
 Icon=/usr/share/icons/hicolor/scalable/apps/coreterminal.svg
 Type=Application
-Categories=Qt;Utility;System;TerminalEmulator;
+Categories=Qt;Utility;System;TerminalEmulator;C Suite;
 Terminal=false
 StartupNotify=true
