@@ -30,7 +30,6 @@
 #include "global.hpp"
 #include "coreterminal.hpp"
 
-#include <gnu/libc-version.h>
 #include <sys/utsname.h>
 #include <getopt.h>
 #include <unistd.h>
