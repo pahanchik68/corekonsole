@@ -1,6 +1,7 @@
 [Desktop Entry]
 Name=Open terminal here
 Comment=A terminal emulator for CuboCore Application Suite.
+TryExec=/usr/bin/coreterminal
 Exec=coreterminal --working-directory %F
 Icon=/usr/share/icons/hicolor/scalable/apps/coreterminal.svg
 Type=Application
