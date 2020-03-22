@@ -29,8 +29,6 @@
 
 #include "ctermwidget.hpp"
 
-#include <QScroller>
-
 
 CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 
@@ -40,8 +38,6 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 	watcher->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
 	connect( watcher, SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
-
-    QScroller::grabGesture(this, QScroller::LeftMouseButtonGesture);
 
 	setFocus();
 }
