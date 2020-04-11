@@ -5,6 +5,6 @@ TryExec=/usr/bin/coreterminal
 Exec=coreterminal
 Icon=/usr/share/icons/hicolor/scalable/apps/coreterminal.svg
 Type=Application
-Categories=Qt;Utility;System;TerminalEmulator;C Suite;
+Categories=Qt;Utility;System;TerminalEmulator;CSuite;
 Terminal=false
 StartupNotify=true
