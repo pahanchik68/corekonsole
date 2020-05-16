@@ -53,12 +53,14 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	newTabBtn->setIcon( QIcon::fromTheme( "tab-new" ) );
     newTabBtn->setIconSize(toolbarIconSize);
 	newTabBtn->setAutoRaise( true );
+	newTabBtn->setFocusPolicy( Qt::NoFocus );
 
 	/* Search button */
 	QToolButton *searchBtn = new QToolButton();
 	searchBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
     searchBtn->setIconSize(toolbarIconSize);
 	searchBtn->setAutoRaise( true );
+	searchBtn->setFocusPolicy( Qt::NoFocus );
 
 	QHBoxLayout *lyt = new QHBoxLayout();
 	lyt->setContentsMargins( QMargins() );
@@ -75,14 +77,28 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	setCornerWidget( cornerWidget, Qt::TopRightCorner );
 }
 
+void CTabWidget::renameTab( QString text, int idx ) {
+
+	emit changeWindowTitle( "CoreTerminal - " + text );
+	text = text.split( " ", QString::SkipEmptyParts ).at( 0 );
+	setTabText( idx, text );
+};
+
 int CTabWidget::newTerminal() {
 
 	CTermWidget *widget = new CTermWidget( this );
 	widget->setFocusPolicy( Qt::StrongFocus );
 
 	int idx = addTab( widget, QIcon::fromTheme( "utilities-terminal" ), "" );
-	setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
 	connect( widget, SIGNAL( finished() ), this, SLOT( closeTab() ) );
+
+	#ifndef OLD_QTERMWIDGET
+		connect(
+			widget, &QTermWidget::titleChanged, [=]() {
+				renameTab( widget->title(), idx );
+			}
+		);
+	#endif
 
 	setCurrentIndex( idx );
 
@@ -97,9 +113,15 @@ int CTabWidget::newTerminal( QString wDir, QString cmd ) {
 	widget->setFocusPolicy( Qt::StrongFocus );
 
 	int idx = addTab( widget, QIcon::fromTheme( "utilities-terminal" ), "" );
-	setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
-
 	connect( widget, SIGNAL( finished() ), this, SLOT( closeTab() ) );
+
+	#ifndef OLD_QTERMWIDGET
+		connect(
+			widget, &QTermWidget::titleChanged, [=]() {
+				renameTab( widget->title(), idx );
+			}
+		);
+	#endif
 
 	setCurrentIndex( idx );
 
@@ -140,11 +162,6 @@ void CTabWidget::closeTab( int tabIndex ) {
 
 	if ( count() == 0 )
 		emit close();
-
-	else {
-		for( int idx = 0; idx < count(); idx++ )
-			setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
-	}
 }
 
 void CTabWidget::prevTerminal() {
@@ -155,6 +172,8 @@ void CTabWidget::prevTerminal() {
 
 	else
 		setCurrentIndex( idx - 1 );
+
+	emit changeWindowTitle( "CoreTerminal - " + tabText( idx - 1 ) );
 }
 
 void CTabWidget::nextTerminal() {
@@ -165,6 +184,8 @@ void CTabWidget::nextTerminal() {
 
 	else
 		setCurrentIndex( idx + 1 );
+
+	emit changeWindowTitle( "CoreTerminal - " + tabText( idx + 1 ) );
 }
 
 void CTabWidget::closeTab() {
@@ -177,11 +198,6 @@ void CTabWidget::closeTab() {
 
 	if ( count() == 0 ) {
 		emit close();
-	}
-
-	else {
-		for( int idx = 0; idx < count(); idx++ )
-			setTabText( idx, QString( "Terminal %1" ).arg( idx + 1 ) );
 	}
 }
 

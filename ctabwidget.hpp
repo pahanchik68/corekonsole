@@ -61,9 +61,11 @@ private slots:
     void closeTab( int );
     void printSelection( bool );
 
+	void renameTab( QString text, int idx );
+
 Q_SIGNALS:
     void close();
-
+	void changeWindowTitle( QString );
 };
 
 #endif

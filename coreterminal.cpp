@@ -73,8 +73,9 @@ void CoreTerminal::loadSettings()
 
 void CoreTerminal::createGUI()
 {
-	/* Out tab widget */
+	/* Our tab widget */
 	TabWidget = new CTabWidget( this );
+	connect( TabWidget, &CTabWidget::changeWindowTitle, this, &QMainWindow::setWindowTitle );
 
 	/* Base Layout */
 	QHBoxLayout *lyt = new QHBoxLayout();
