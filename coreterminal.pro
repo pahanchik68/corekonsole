@@ -12,6 +12,9 @@ unix:!macx: LIBS += -lqtermwidget5
 # Disable warnings, enable threading support and c++11
 CONFIG  += thread silent build_all link_pkgconfig
 
+# Disable QDebug on Release build
+CONFIG(release, debug|release):DEFINES += QT_NO_DEBUG_OUTPUT
+
 # C++11
 QMAKE_CXXFLAGS += -std=c++11
 
@@ -54,8 +57,6 @@ OBJECTS_DIR   = $$BUILD_PREFIX/obj-qt5
 RCC_DIR	      = $$BUILD_PREFIX/qrc-qt5
 UI_DIR        = $$BUILD_PREFIX/uic-qt5
 
-# Disable Debug on Release
-CONFIG(release):DEFINES += QT_NO_DEBUG_OUTPUT
 
 unix {
         isEmpty(PREFIX) {
