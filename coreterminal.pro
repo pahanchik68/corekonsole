@@ -3,7 +3,7 @@ TEMPLATE = app
 
 QT      += core gui widgets
 
-VERSION  = 2.8.0
+VERSION  = 3.0.0
 
 # Library section
 unix:!macx: LIBS += -lcprime
