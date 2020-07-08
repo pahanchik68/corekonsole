@@ -29,7 +29,7 @@ isEmpty( BUILD_PREFIX ) {
 	BUILD_PREFIX = ./build
 }
 
-qtermver = $$system($$pkgConfigExecutable() --modversion qtermwidget5)
+qtermver = $$system(pkg-config --modversion qtermwidget5)
 
 !isEmpty( qtermver ) {
 	VERSIONS = $$split( qtermver, "." )
