@@ -2,7 +2,7 @@ image: archlinux:latest
 
 # before_script:
 before_script:
-    - pacman -Syu --noconfirm && pacman -S --noconfirm gcc make qt5-base qtermwidget
+    - pacman -Syu --noconfirm && pacman -S --noconfirm gcc make pkgconf qt5-base qtermwidget
 
 build_amd64:
   stage: build
