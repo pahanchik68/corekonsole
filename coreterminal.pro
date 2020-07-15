@@ -1,7 +1,13 @@
-TARGET   = coreterminal
-TEMPLATE = app
+#-------------------------------------------------
+#
+# Project created by QtCreator 2018-11-17T09:12:54
+#
+#-------------------------------------------------
 
 QT      += core gui widgets
+
+TARGET   = coreterminal
+TEMPLATE = app
 
 VERSION  = 3.0.0
 
@@ -9,8 +15,9 @@ VERSION  = 3.0.0
 unix:!macx: LIBS += -lcprime
 unix:!macx: LIBS += -lqtermwidget5
 
-# Disable warnings, enable threading support and c++11
-CONFIG  += thread silent build_all link_pkgconfig
+# thread - Enable threading support
+# silent - Do not print the compilation syntax
+CONFIG  += thread silent link_pkgconfig
 
 # Disable QDebug on Release build
 CONFIG(release, debug|release):DEFINES += QT_NO_DEBUG_OUTPUT
@@ -18,8 +25,11 @@ CONFIG(release, debug|release):DEFINES += QT_NO_DEBUG_OUTPUT
 # C++11
 QMAKE_CXXFLAGS += -std=c++11
 
-# Definetion section
+# Warn about deprecated features
 DEFINES += QT_DEPRECATED_WARNINGS
+# Disable all deprecated features before Qt 5.15
+DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x051500
+# Why do we need this?
 DEFINES += "HAVE_POSIX_OPENPT"
 
 # Build section
@@ -57,6 +67,8 @@ OBJECTS_DIR   = $$BUILD_PREFIX/obj-qt5
 RCC_DIR	      = $$BUILD_PREFIX/qrc-qt5
 UI_DIR        = $$BUILD_PREFIX/uic-qt5
 
+# C++17 Support for Qt5
+QMAKE_CXXFLAGS += -std=c++17
 
 unix {
         isEmpty(PREFIX) {
