@@ -1,5 +1,6 @@
 # CoreTerminal
-A terminal emulator for CuboCore Application Suite. Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
+A terminal emulator for C Suite.
+Based on [qtermwidget](https://github.com/lxqt/qtermwidget) .
 
 <img src="coreterminal.png" width="500">
 

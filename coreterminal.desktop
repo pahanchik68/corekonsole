@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=CoreTerminal
-Comment=A terminal emulator for CuboCore Application Suite.
+Comment=A terminal emulator for C Suite.
 TryExec=/usr/bin/coreterminal
 Exec=coreterminal
 Icon=/usr/share/icons/hicolor/scalable/apps/coreterminal.svg
