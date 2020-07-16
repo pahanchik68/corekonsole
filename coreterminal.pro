@@ -29,8 +29,6 @@ QMAKE_CXXFLAGS += -std=c++11
 DEFINES += QT_DEPRECATED_WARNINGS
 # Disable all deprecated features before Qt 5.15
 DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x051500
-# Why do we need this?
-DEFINES += "HAVE_POSIX_OPENPT"
 
 # Build section
 BUILD_PREFIX = $$(CA_BUILD_DIR)
