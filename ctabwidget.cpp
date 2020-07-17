@@ -80,7 +80,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 void CTabWidget::renameTab( QString text, int idx ) {
 
 	emit changeWindowTitle( "CoreTerminal - " + text );
-	text = text.split( " ", QString::SkipEmptyParts ).at( 0 );
+	text = text.split( " ", Qt::SkipEmptyParts ).at( 0 );
 	setTabText( idx, text );
 };
 
