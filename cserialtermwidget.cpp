@@ -1,0 +1,211 @@
+
+#include <QSerialPortInfo>
+#include <QLineEdit>
+#include <QIntValidator>
+
+#include "cserialtermwidget.h"
+#include "ui_CSerialTermWidget.h"
+
+CSerialTermWidget::CSerialTermWidget(QWidget *parent)
+	: QWidget(parent)
+	, ui(new Ui::CSerialTermWidget)
+{
+	ui->setupUi(this);
+
+	m_serial = new QSerialPort(this);
+	ui->outputtxt->setReadOnly(true);
+
+	/* Set mono font at input and output */
+	QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+	if (font.family().count())
+		font = QFont("monospace", 9);
+
+	ui->inputtxt->setFont(font);
+	ui->outputtxt->setFont(font);
+
+	/* Toggle controls */
+	ui->connect->setEnabled(true);
+	ui->disconnect->setEnabled(false);
+	ui->gInput->setEnabled(false);
+	ui->gOutput->setEnabled(false);
+
+	/* Serial port signal connect */
+	connect(m_serial, &QSerialPort::errorOccurred, this, &CSerialTermWidget::handleError);
+	connect(m_serial, &QSerialPort::readyRead, this, &CSerialTermWidget::readData);
+	connect(ui->inputtxt, &ConsoleText::inputData, this, &CSerialTermWidget::writeData);
+
+	/* Get ports Info */
+	ui->serialPorts->clear();
+	const auto info = QSerialPortInfo::availablePorts();
+	for (auto const &port : info) {
+		QString str =
+				(port.description().count() ? port.description() : "N/A") + "\n" +
+				(port.manufacturer().count() ? port.manufacturer() : "N/A") + "\n" +
+				(port.serialNumber().count() ? port.serialNumber() : "N/A") + "\n" +
+				port.systemLocation() + "\n" +
+				(port.vendorIdentifier() ? QString::number(port.vendorIdentifier(), 16) : "N/A") + "\n" +
+				(port.productIdentifier() ? QString::number(port.productIdentifier(), 16) : "N/A");
+
+		ui->serialPorts->addItem(port.portName(), str);
+	}
+
+	ui->serialPorts->addItem("Custom");
+
+	/* Set ports info */
+	ui->baudRate->addItem("1200", QSerialPort::Baud1200);
+	ui->baudRate->addItem("2400", QSerialPort::Baud2400);
+	ui->baudRate->addItem("4800", QSerialPort::Baud4800);
+	ui->baudRate->addItem("9600", QSerialPort::Baud9600);
+	ui->baudRate->addItem("19200", QSerialPort::Baud19200);
+	ui->baudRate->addItem("38400", QSerialPort::Baud38400);
+	ui->baudRate->addItem("57600", QSerialPort::Baud57600);
+	ui->baudRate->addItem("115200", QSerialPort::Baud115200);
+	ui->baudRate->addItem("Custom");
+	ui->baudRate->setCurrentIndex(3);
+
+	ui->dataBits->addItem("5", QSerialPort::Data5);
+	ui->dataBits->addItem("6", QSerialPort::Data6);
+	ui->dataBits->addItem("7", QSerialPort::Data7);
+	ui->dataBits->addItem("8", QSerialPort::Data8);
+	ui->dataBits->setCurrentIndex(3);
+
+	ui->parity->addItem("None", QSerialPort::NoParity);
+	ui->parity->addItem("Even", QSerialPort::EvenParity);
+	ui->parity->addItem("Odd", QSerialPort::OddParity);
+	ui->parity->addItem("Mark", QSerialPort::MarkParity);
+	ui->parity->addItem("Space", QSerialPort::SpaceParity);
+
+	ui->stopBits->addItem("1", QSerialPort::OneStop);
+	ui->stopBits->addItem("2", QSerialPort::TwoStop);
+
+	ui->flowControl->addItem("None", QSerialPort::NoFlowControl);
+	ui->flowControl->addItem("RTS/CTS", QSerialPort::HardwareControl);
+	ui->flowControl->addItem("XON/XOFF", QSerialPort::SoftwareControl);
+}
+
+CSerialTermWidget::~CSerialTermWidget()
+{
+	delete ui;
+}
+
+void CSerialTermWidget::on_serialPorts_currentIndexChanged(int index)
+{
+	if (index < 0) return;
+
+	QString str = "";
+	QVariant data = ui->serialPorts->itemData(index);
+	ui->serialPorts->setEditable(!data.isValid());
+
+	if (data.isValid()) {
+		str = ui->serialPorts->itemData(index).toString();
+	} else {
+		str = "N/A\nN/A\nN/A\nN/A\nN/A\nN/A";
+		ui->serialPorts->clearEditText();
+	}
+
+	ui->portInfotxt->setText(str);
+}
+
+void CSerialTermWidget::on_baudRate_currentIndexChanged(int index)
+{
+	if (index < 0) return;
+
+	bool isCustom = !ui->baudRate->itemData(index).isValid();
+	ui->baudRate->setEditable(isCustom);
+	if (isCustom) {
+		ui->baudRate->clearEditText();
+		QLineEdit *edit = ui->baudRate->lineEdit();
+		edit->setValidator(new QIntValidator(0, 4000000));
+	}
+}
+
+#include <QVariant>
+#include <QMessageBox>
+QVariant val(QComboBox *box)
+{
+	return box->itemData(box->currentIndex());
+}
+
+void CSerialTermWidget::on_connect_clicked()
+{
+	m_serial->setPortName(ui->serialPorts->currentText());
+	m_serial->setBaudRate(val(ui->baudRate).value<QSerialPort::BaudRate>());
+	m_serial->setDataBits(val(ui->dataBits).value<QSerialPort::DataBits>());
+	m_serial->setParity(val(ui->parity).value<QSerialPort::Parity>());
+	m_serial->setStopBits(val(ui->stopBits).value<QSerialPort::StopBits>());
+	m_serial->setFlowControl(val(ui->flowControl).value<QSerialPort::FlowControl>());
+
+	if (m_serial->open(QIODevice::ReadWrite)) {
+		ui->gInput->setEnabled(true);
+		ui->gOutput->setEnabled(true);
+		ui->connect->setEnabled(false);
+		ui->disconnect->setEnabled(true);
+	} else {
+		QMessageBox::critical(this, tr("Error"), m_serial->errorString());
+	}
+}
+
+
+void CSerialTermWidget::on_disconnect_clicked()
+{
+	if (m_serial->isOpen()) m_serial->close();
+
+	ui->gInput->setEnabled(false);
+	ui->gOutput->setEnabled(false);
+	ui->connect->setEnabled(true);
+	ui->disconnect->setEnabled(false);
+}
+
+void CSerialTermWidget::handleError(QSerialPort::SerialPortError error)
+{
+	if (error == QSerialPort::ResourceError) {
+		QMessageBox::critical(this, "Error", m_serial->errorString());
+		on_disconnect_clicked();
+	}
+}
+
+void CSerialTermWidget::readData()
+{
+	const QByteArray data = m_serial->readAll();
+	ui->inputtxt->insertPlainText(data);
+}
+
+void CSerialTermWidget::writeData(const QByteArray &data)
+{
+	m_serial->write(data);
+}
+
+ConsoleText::ConsoleText(QWidget *parent)
+	: QPlainTextEdit(parent)
+{
+}
+
+void ConsoleText::keyPressEvent(QKeyEvent *event)
+{
+	switch (event->key()) {
+	case Qt::Key_Backspace:
+	case Qt::Key_Left:
+	case Qt::Key_Right:
+	case Qt::Key_Up:
+	case Qt::Key_Down:
+		break;
+	default:
+		QPlainTextEdit::keyPressEvent(event);
+		emit inputData(event->text().toLocal8Bit());
+	}
+}
+
+void ConsoleText::mousePressEvent(QMouseEvent *event)
+{
+	Q_UNUSED(event)
+}
+
+void ConsoleText::mouseDoubleClickEvent(QMouseEvent *event)
+{
+	Q_UNUSED(event)
+}
+
+void ConsoleText::contextMenuEvent(QContextMenuEvent *event)
+{
+	Q_UNUSED(event)
+}

@@ -48,6 +48,8 @@ public slots:
     int newTerminal( QString, QString cmd );
     int newTerminalCWD();
 
+    int newSerialTerm();
+
     void clearTerminal();
     void copyToClipboard();
     void pasteClipboard();
