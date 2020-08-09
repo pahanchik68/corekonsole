@@ -4,7 +4,7 @@
 #
 #-------------------------------------------------
 
-QT      += core gui widgets
+QT      += core gui widgets serialport
 
 TARGET   = coreterminal
 TEMPLATE = app
@@ -69,30 +69,35 @@ UI_DIR        = $$BUILD_PREFIX/uic-qt5
 QMAKE_CXXFLAGS += -std=c++17
 
 unix {
-        isEmpty(PREFIX) {
-                PREFIX = /usr
-        }
-        BINDIR = $$PREFIX/bin
+		isEmpty(PREFIX) {
+				PREFIX = /usr
+		}
+		BINDIR = $$PREFIX/bin
 
-        target.path = $$BINDIR
+		target.path = $$BINDIR
 
-        desktop.path = $$PREFIX/share/applications/
-        desktop.files = "*.desktop"
+		desktop.path = $$PREFIX/share/applications/
+		desktop.files = "*.desktop"
 
-        icons.path = /usr/share/icons/hicolor/scalable/apps/
-        icons.files = coreterminal.svg
+		icons.path = /usr/share/icons/hicolor/scalable/apps/
+		icons.files = coreterminal.svg
 
-        INSTALLS += target icons desktop
+		INSTALLS += target icons desktop
 }
 
 HEADERS += \
-    coreterminal.hpp \
-    ctermwidget.hpp \
-    global.hpp \
-    ctabwidget.hpp
+	coreterminal.hpp \
+	cserialtermwidget.h \
+	ctermwidget.hpp \
+	global.hpp \
+	ctabwidget.hpp
 
 SOURCES += \
-    coreterminal.cpp \
-    ctermwidget.cpp \
-    main.cpp \
-    ctabwidget.cpp
+	coreterminal.cpp \
+	cserialtermwidget.cpp \
+	ctermwidget.cpp \
+	main.cpp \
+	ctabwidget.cpp
+
+FORMS += \
+	CSerialTermWidget.ui

@@ -1,8 +1,8 @@
 /*
 	*
-    * This file is a part of CoreTerminal.
-    * A terminal emulator for CuboCore Application Suite
-    * Copyright 2019 CuboCore Group
+	* This file is a part of CoreTerminal.
+	* A terminal emulator for CuboCore Application Suite
+	* Copyright 2019 CuboCore Group
 	*
 
 	*
@@ -33,7 +33,7 @@
 
 CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
-    QSize toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
+	QSize toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
 
 	setMovable( true );
 	setTabsClosable( true );
@@ -42,7 +42,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	setObjectName( "tabs" );
 
 	setFocusPolicy( Qt::NoFocus );
-    setIconSize(toolbarIconSize);
+	setIconSize(toolbarIconSize);
 
 	connect( this, SIGNAL( tabCloseRequested( int ) ), this, SLOT( closeTab( int ) ) );
 
@@ -51,26 +51,38 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	/* New tab button */
 	QToolButton *newTabBtn = new QToolButton();
 	newTabBtn->setIcon( QIcon::fromTheme( "tab-new" ) );
-    newTabBtn->setIconSize(toolbarIconSize);
+	newTabBtn->setIconSize(toolbarIconSize);
 	newTabBtn->setAutoRaise( true );
 	newTabBtn->setFocusPolicy( Qt::NoFocus );
+	newTabBtn->setToolTip("New Tab");
 
 	/* Search button */
 	QToolButton *searchBtn = new QToolButton();
 	searchBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
-    searchBtn->setIconSize(toolbarIconSize);
+	searchBtn->setIconSize(toolbarIconSize);
 	searchBtn->setAutoRaise( true );
 	searchBtn->setFocusPolicy( Qt::NoFocus );
+	searchBtn->setToolTip("Search here");
+
+	/* New Serial terminal */
+	QToolButton *serialTermBtn = new QToolButton();
+	serialTermBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
+	serialTermBtn->setIconSize(toolbarIconSize);
+	serialTermBtn->setAutoRaise( true );
+	serialTermBtn->setFocusPolicy( Qt::NoFocus );
+	serialTermBtn->setToolTip("New Serial terminal connection");
 
 	QHBoxLayout *lyt = new QHBoxLayout();
 	lyt->setContentsMargins( QMargins() );
 	lyt->setSpacing( 0 );
+	lyt->addWidget(serialTermBtn);
 	lyt->addWidget( newTabBtn );
 	lyt->addWidget( searchBtn );
 
 	QWidget *cornerWidget = new QWidget();
 	cornerWidget->setLayout( lyt );
 
+	connect(serialTermBtn, &QToolButton::clicked, this, &CTabWidget::newSerialTerm);
 	connect( newTabBtn, SIGNAL( clicked() ), this, SLOT( newTerminal() ) );
 	connect( searchBtn, SIGNAL( clicked() ), this, SLOT( toggleSearch() ) );
 
@@ -136,6 +148,18 @@ int CTabWidget::newTerminalCWD() {
 	QString cwd = curTerm->currentWorkingDirectory();
 
 	return newTerminal( cwd, "" );
+}
+#include "cserialtermwidget.h"
+int CTabWidget::newSerialTerm()
+{
+	CSerialTermWidget *sterm = new CSerialTermWidget(this);
+	sterm->setFocusPolicy(Qt::StrongFocus);
+
+	int idx = addTab(sterm, QIcon::fromTheme("utilities-terminal"), "Serial Port");
+	setCurrentIndex(idx);
+	sterm->setFocus();
+
+	return idx;
 }
 
 void CTabWidget::clearTerminal() {
