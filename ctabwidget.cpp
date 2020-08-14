@@ -29,7 +29,7 @@
 
 #include "ctabwidget.hpp"
 #include "ctermwidget.hpp"
-
+#include "cserialtermwidget.h"
 
 CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
@@ -45,6 +45,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	setIconSize(toolbarIconSize);
 
 	connect( this, SIGNAL( tabCloseRequested( int ) ), this, SLOT( closeTab( int ) ) );
+	connect(this, &CTabWidget::currentChanged, this, &CTabWidget::changeTitle);
 
 	setTabPosition( QTabWidget::North );
 
@@ -92,9 +93,14 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 void CTabWidget::renameTab( QString text, int idx ) {
 
 	emit changeWindowTitle( "CoreTerminal - " + text );
-	text = text.split( " ", Qt::SkipEmptyParts ).at( 0 );
+//	text = text.split( " ", Qt::SkipEmptyParts ).at( 0 );
 	setTabText( idx, text );
-};
+}
+
+void CTabWidget::changeTitle(int index)
+{
+	emit changeWindowTitle("CoreTerminal - " + tabText(index));
+}
 
 int CTabWidget::newTerminal() {
 
@@ -149,13 +155,18 @@ int CTabWidget::newTerminalCWD() {
 
 	return newTerminal( cwd, "" );
 }
-#include "cserialtermwidget.h"
+
 int CTabWidget::newSerialTerm()
 {
 	CSerialTermWidget *sterm = new CSerialTermWidget(this);
 	sterm->setFocusPolicy(Qt::StrongFocus);
 
-	int idx = addTab(sterm, QIcon::fromTheme("utilities-terminal"), "Serial Port");
+	int idx = addTab(sterm, QIcon::fromTheme("utilities-terminal"), sterm->title());
+	connect(sterm, &CSerialTermWidget::titleChanged, [=]() {
+		renameTab(sterm->title(), idx);
+	});
+
+	renameTab(sterm->title(), idx);
 	setCurrentIndex(idx);
 	sterm->setFocus();
 

@@ -1,8 +1,8 @@
 /*
 	*
-    * This file is a part of CoreTerminal.
-    * A terminal emulator for CuboCore Application Suite
-    * Copyright 2019 CuboCore Group
+	* This file is a part of CoreTerminal.
+	* A terminal emulator for CuboCore Application Suite
+	* Copyright 2019 CuboCore Group
 	*
 
 	*
@@ -35,38 +35,38 @@
 
 class CTabWidget : public QTabWidget {
 
-    Q_OBJECT
+	Q_OBJECT
 
 public :
-    CTabWidget( QWidget *parent );
+	CTabWidget( QWidget *parent );
 
 private:
-    QToolButton *cBtn;
+	QToolButton *cBtn;
 
 public slots:
-    int newTerminal();
-    int newTerminal( QString, QString cmd );
-    int newTerminalCWD();
+	int newTerminal();
+	int newTerminal( QString, QString cmd );
+	int newTerminalCWD();
 
-    int newSerialTerm();
+	int newSerialTerm();
 
-    void clearTerminal();
-    void copyToClipboard();
-    void pasteClipboard();
-    void prevTerminal();
-    void nextTerminal();
-    void closeTab();
+	void clearTerminal();
+	void copyToClipboard();
+	void pasteClipboard();
+	void prevTerminal();
+	void nextTerminal();
+	void closeTab();
 
-    void toggleSearch();
+	void toggleSearch();
 
 private slots:
-    void closeTab( int );
-    void printSelection( bool );
-
+	void closeTab( int );
+	void printSelection( bool );
 	void renameTab( QString text, int idx );
+	void changeTitle(int index);
 
 Q_SIGNALS:
-    void close();
+	void close();
 	void changeWindowTitle( QString );
 };
 

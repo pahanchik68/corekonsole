@@ -145,16 +145,12 @@ N/A</string>
          </spacer>
         </item>
         <item>
-         <widget class="QToolButton" name="disconnect">
-          <property name="text">
-           <string>Disconnect</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QToolButton" name="connect">
+         <widget class="QToolButton" name="toggleConnect">
           <property name="text">
            <string>Connect</string>
+          </property>
+          <property name="checkable">
+           <bool>true</bool>
           </property>
          </widget>
         </item>
@@ -187,7 +183,14 @@ N/A</string>
          <number>1</number>
         </property>
         <item>
-         <widget class="ConsoleText" name="inputtxt"/>
+         <widget class="ConsoleText" name="inputtxt">
+          <property name="undoRedoEnabled">
+           <bool>false</bool>
+          </property>
+          <property name="centerOnScroll">
+           <bool>true</bool>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
@@ -214,7 +217,14 @@ N/A</string>
          <number>1</number>
         </property>
         <item>
-         <widget class="QPlainTextEdit" name="outputtxt"/>
+         <widget class="ConsoleText" name="outputtxt">
+          <property name="undoRedoEnabled">
+           <bool>false</bool>
+          </property>
+          <property name="centerOnScroll">
+           <bool>true</bool>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>

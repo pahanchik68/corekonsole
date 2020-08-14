@@ -1,8 +1,8 @@
 /*
 	*
-    * This file is a part of CoreTerminal.
-    * A terminal emulator for CuboCore Application Suite
-    * Copyright 2019 CuboCore Group
+	* This file is a part of CoreTerminal.
+	* A terminal emulator for CuboCore Application Suite
+	* Copyright 2019 CuboCore Group
 	*
 
 	*
@@ -72,66 +72,66 @@ CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWi
 
 void CTermWidget::basicInit()
 {
-    loadSettings();
+	loadSettings();
 
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
 	setEnvironment( procEnv.toStringList() );
 
-    setColorScheme(terminalColorScheme);
-    setKeyBindings(terminalKeyTab);
+	setColorScheme(terminalColorScheme);
+	setKeyBindings(terminalKeyTab);
 
 	setScrollBarPosition( QTermWidget::ScrollBarRight );
 
-    setTerminalFont(terminalFont);
-    setHistorySize(terminalHistorySize);
+	setTerminalFont(terminalFont);
+	setHistorySize(terminalHistorySize);
 	#ifndef OLD_QTERMWIDGET
 		setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )( int )sm->value( "CoreTerminal", "CursorShape" ) );
 	#endif
 
-    setShellProgram(terminalShell);
+	setShellProgram(terminalShell);
 
 	setMotionAfterPasting( 2 );
 	setFlowControlEnabled( true );
 	setFlowControlWarningEnabled( true );
 
-    setTerminalOpacity( 1.0 * terminalOpacity / 100 );
+	setTerminalOpacity( 1.0 * terminalOpacity / 100 );
 
-    /* Actions */
-    copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
-    connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
+	/* Actions */
+	copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
+	connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
 
-    pasteSelAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Selection", this );
-    connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
+	pasteSelAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Selection", this );
+	connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
 
-    pasteClipAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Clipboard", this );
-    connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
+	pasteClipAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Clipboard", this );
+	connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
 
-    clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
-    connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
+	clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
+	connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
 
-    searchAct = new QAction( QIcon::fromTheme( "edit-find" ), "Search Terminal", this );
-    connect( searchAct, SIGNAL( triggered() ), this, SLOT( toggleShowSearchBar() ) );
+	searchAct = new QAction( QIcon::fromTheme( "edit-find" ), "Search Terminal", this );
+	connect( searchAct, SIGNAL( triggered() ), this, SLOT( toggleShowSearchBar() ) );
 
-    setContextMenuPolicy( Qt::CustomContextMenu );
-    connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
+	setContextMenuPolicy( Qt::CustomContextMenu );
+	connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
 }
 
 QString CTermWidget::currentWorkingDirectory()
 {
 	QString cwd = QString( "/proc/%1/cwd" ).arg( getShellPID() );
-    return QFileInfo( cwd ).symLinkTarget();
+	return QFileInfo( cwd ).symLinkTarget();
 }
 
 void CTermWidget::loadSettings()
 {
-    terminalFont = sm->value("CoreTerminal", "Font");
-    terminalOpacity = sm->value("CoreTerminal", "Opacity");
-    terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
-    terminalKeyTab = static_cast<QString>(sm->value("CoreTerminal", "KeyTab"));
-    terminalShell = static_cast<QString>(sm->value("CoreTerminal", "Shell"));
-    terminalColorScheme = static_cast<QString>(sm->value("CoreTerminal", "ColorScheme"));
+	terminalFont = sm->value("CoreTerminal", "Font");
+	terminalOpacity = sm->value("CoreTerminal", "Opacity");
+	terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
+	terminalKeyTab = static_cast<QString>(sm->value("CoreTerminal", "KeyTab"));
+	terminalShell = static_cast<QString>(sm->value("CoreTerminal", "Shell"));
+	terminalColorScheme = static_cast<QString>(sm->value("CoreTerminal", "ColorScheme"));
 }
 
 void CTermWidget::handleFSWSignals( QString )
