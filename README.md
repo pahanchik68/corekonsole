@@ -11,6 +11,7 @@ You can download latest release.
 
 ### Dependencies:
 * qt5-base
+* qt5-serialport
 * [libcprime](https://gitlab.com/cubocore/libcprime) 
 * [qtermwidget](https://github.com/lxqt/qtermwidget) 
 
