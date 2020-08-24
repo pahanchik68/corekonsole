@@ -48,6 +48,7 @@ public:
 	~CSerialTermWidget();
 
 	QString title();
+	void disconnectPort();
 
 signals:
 	void titleChanged();
@@ -66,7 +67,6 @@ private:
 	QSerialPort *m_serial;
 
 	void connectPort();
-	void disconnectPort();
 	void handleError(QSerialPort::SerialPortError error);
 	void readData();
     void writeData(const QByteArray &data);

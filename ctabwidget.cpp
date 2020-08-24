@@ -193,6 +193,11 @@ void CTabWidget::pasteClipboard() {
 
 void CTabWidget::closeTab( int tabIndex ) {
 
+	// Disconnect the serial port
+	CSerialTermWidget *sterm = qobject_cast<CSerialTermWidget*>(widget(tabIndex));
+	if (sterm)
+		sterm->disconnectPort();
+
 	removeTab( tabIndex );
 
 	if ( count() == 0 )

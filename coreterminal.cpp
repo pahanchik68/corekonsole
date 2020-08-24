@@ -32,6 +32,7 @@
 
 #include "coreterminal.hpp"
 #include "ctermwidget.hpp"
+#include "cserialtermwidget.h"
 
 
 CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
@@ -293,7 +294,15 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 {
     for( int i = 0; i < TabWidget->count(); i++ ) {
         CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
-        if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
+		if (tw) {
+			tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
+			return;
+		}
+
+		CSerialTermWidget *st = qobject_cast<CSerialTermWidget*>(TabWidget->widget(i));
+		if (st) {
+			st->disconnectPort();
+		}
     }
 
     sm->setValue("CoreTerminal", "Geometry", geometry() );
