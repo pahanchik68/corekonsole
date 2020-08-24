@@ -67,7 +67,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
 	/* New Serial terminal */
 	QToolButton *serialTermBtn = new QToolButton();
-	serialTermBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
+    serialTermBtn->setIcon( QIcon::fromTheme( "network-idle" ) );
 	serialTermBtn->setIconSize(toolbarIconSize);
 	serialTermBtn->setAutoRaise( true );
 	serialTermBtn->setFocusPolicy( Qt::NoFocus );

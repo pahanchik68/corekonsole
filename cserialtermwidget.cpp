@@ -59,9 +59,6 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 	ui->inputtxt->setFont(font);
 	ui->outputtxt->setFont(font);
 
-	/* Toggle controls */
-	toggleControls(false);
-
 	/* Serial port signal connect */
 	connect(m_serial, &QSerialPort::errorOccurred, this, &CSerialTermWidget::handleError);
 	connect(m_serial, &QSerialPort::readyRead, this, &CSerialTermWidget::readData);
@@ -114,6 +111,10 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 	ui->flowControl->addItem("None", QSerialPort::NoFlowControl);
 	ui->flowControl->addItem("RTS/CTS", QSerialPort::HardwareControl);
 	ui->flowControl->addItem("XON/XOFF", QSerialPort::SoftwareControl);
+
+    ui->inputtxt->setFixedHeight(30);
+    ui->gConnection->setVisible(true);
+    ui->gIO->setVisible(false);
 }
 
 CSerialTermWidget::~CSerialTermWidget()
@@ -167,8 +168,9 @@ void CSerialTermWidget::connectPort()
 	m_serial->setStopBits(val(ui->stopBits).value<QSerialPort::StopBits>());
 	m_serial->setFlowControl(val(ui->flowControl).value<QSerialPort::FlowControl>());
 
-	if (m_serial->open(QIODevice::ReadWrite)) {
-		toggleControls(true);
+    if (m_serial->open(QIODevice::ReadWrite)) {
+        ui->gConnection->setVisible(false);
+        ui->gIO->setVisible(true);
 	} else {
 		QMessageBox::critical(this, tr("Error"), m_serial->errorString());
 		ui->toggleConnect->setChecked(false);
@@ -180,8 +182,6 @@ void CSerialTermWidget::disconnectPort()
 {
 	qDebug() << "Closing Port";
 	if (m_serial->isOpen()) m_serial->close();
-
-	toggleControls(false);
 }
 
 void CSerialTermWidget::on_baudRate_currentIndexChanged(int index)
@@ -194,17 +194,6 @@ void CSerialTermWidget::on_baudRate_currentIndexChanged(int index)
 		ui->baudRate->clearEditText();
 		QLineEdit *edit = ui->baudRate->lineEdit();
 		edit->setValidator(new QIntValidator(0, 4000000));
-	}
-}
-
-void CSerialTermWidget::on_toggleConnect_clicked(bool checked)
-{
-	if (checked) {
-		ui->toggleConnect->setText("Disconnect");
-		connectPort();
-	} else {
-		ui->toggleConnect->setText("Connect");
-		disconnectPort();
 	}
 }
 
@@ -225,14 +214,6 @@ void CSerialTermWidget::readData()
 void CSerialTermWidget::writeData(const QByteArray &data)
 {
 	m_serial->write(data);
-}
-
-void CSerialTermWidget::toggleControls(bool toggle)
-{
-	ui->gInput->setEnabled(toggle);
-	ui->gOutput->setEnabled(toggle);
-	ui->gSerialPort->setEnabled(!toggle);
-	ui->gSetInfo->setEnabled(!toggle);
 }
 
 ConsoleText::ConsoleText(QWidget *parent)
@@ -272,4 +253,9 @@ void ConsoleText::mouseDoubleClickEvent(QMouseEvent *event)
 void ConsoleText::contextMenuEvent(QContextMenuEvent *event)
 {
 	Q_UNUSED(event)
+}
+
+void CSerialTermWidget::on_toggleConnect_clicked()
+{
+    connectPort();
 }
