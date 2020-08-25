@@ -49,20 +49,20 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 	ui->setupUi(this);
 
 	m_serial = new QSerialPort(this);
-	ui->outputtxt->setReadOnly(true);
+    ui->inputtxt->setReadOnly(true);
 
 	/* Set mono font at input and output */
 	QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
 	if (font.family().count())
 		font = QFont("monospace", 9);
 
-	ui->inputtxt->setFont(font);
-	ui->outputtxt->setFont(font);
+    ui->outputtxt->setFont(font);
+    ui->inputtxt->setFont(font);
 
 	/* Serial port signal connect */
 	connect(m_serial, &QSerialPort::errorOccurred, this, &CSerialTermWidget::handleError);
 	connect(m_serial, &QSerialPort::readyRead, this, &CSerialTermWidget::readData);
-	connect(ui->inputtxt, &ConsoleText::inputData, this, &CSerialTermWidget::writeData);
+    connect(ui->outputtxt, &ConsoleText::inputData, this, &CSerialTermWidget::writeData);
 
 	/* Get ports Info */
 	ui->serialPorts->clear();
@@ -208,7 +208,7 @@ void CSerialTermWidget::handleError(QSerialPort::SerialPortError error)
 void CSerialTermWidget::readData()
 {
 	const QByteArray data = m_serial->readAll();
-	ui->inputtxt->insertPlainText(data);
+    ui->outputtxt->insertPlainText(data);
 }
 
 void CSerialTermWidget::writeData(const QByteArray &data)
