@@ -33,6 +33,7 @@
 #include <QSerialPortInfo>
 #include <QLineEdit>
 #include <QIntValidator>
+#include <QScrollBar>
 
 #include "cserialtermwidget.h"
 #include "ui_CSerialTermWidget.h"
@@ -168,9 +169,9 @@ void CSerialTermWidget::connectPort()
 	m_serial->setStopBits(val(ui->stopBits).value<QSerialPort::StopBits>());
 	m_serial->setFlowControl(val(ui->flowControl).value<QSerialPort::FlowControl>());
 
-    if (m_serial->open(QIODevice::ReadWrite)) {
-        ui->gConnection->setVisible(false);
-        ui->gIO->setVisible(true);
+	if (m_serial->open(QIODevice::ReadWrite)) {
+		ui->gConnection->setVisible(false);
+		ui->gIO->setVisible(true);
 	} else {
 		QMessageBox::critical(this, tr("Error"), m_serial->errorString());
 		ui->toggleConnect->setChecked(false);
@@ -209,6 +210,7 @@ void CSerialTermWidget::readData()
 {
 	const QByteArray data = m_serial->readAll();
     ui->outputtxt->insertPlainText(data);
+	ui->outputtxt->verticalScrollBar()->setValue(ui->outputtxt->verticalScrollBar()->maximum());
 }
 
 void CSerialTermWidget::writeData(const QByteArray &data)
