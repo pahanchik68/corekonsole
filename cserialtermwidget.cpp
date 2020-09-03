@@ -208,9 +208,9 @@ void CSerialTermWidget::handleError(QSerialPort::SerialPortError error)
 
 void CSerialTermWidget::readData()
 {
-	const QByteArray data = m_serial->readAll();
+    const QByteArray data = m_serial->readAll();
     ui->outputtxt->insertPlainText(data);
-	ui->outputtxt->verticalScrollBar()->setValue(ui->outputtxt->verticalScrollBar()->maximum());
+    ui->outputtxt->ensureCursorVisible();
 }
 
 void CSerialTermWidget::writeData(const QByteArray &data)
