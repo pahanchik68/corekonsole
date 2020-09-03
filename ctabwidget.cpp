@@ -31,6 +31,8 @@
 #include "ctermwidget.hpp"
 #include "cserialtermwidget.h"
 
+#include <cprime/filefunc.h>
+
 CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
 	QSize toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
@@ -93,8 +95,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 void CTabWidget::renameTab( QString text, int idx ) {
 
 	emit changeWindowTitle( "CoreTerminal - " + text );
-//	text = text.split( " ", Qt::SkipEmptyParts ).at( 0 );
-	setTabText( idx, text );
+	setTabText( idx, CPrime::FileUtils::baseName( text ) );
 }
 
 void CTabWidget::changeTitle(int index)
