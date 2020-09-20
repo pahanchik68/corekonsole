@@ -73,6 +73,7 @@ unix {
 				PREFIX = /usr
 		}
 		BINDIR = $$PREFIX/bin
+                DEFINES += VERSION_TEXT=\"\\\"$${VERSION}\\\"\"
 
 		target.path = $$BINDIR
 
@@ -96,6 +97,7 @@ SOURCES += \
 	coreterminal.cpp \
 	cserialtermwidget.cpp \
 	ctermwidget.cpp \
+	global.cpp \
 	main.cpp \
 	ctabwidget.cpp
 

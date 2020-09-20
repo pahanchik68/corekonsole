@@ -27,11 +27,19 @@
 	*
 */
 
-#include "ctabwidget.hpp"
+#include <QApplication>
+#include <QToolButton>
+#include <QClipboard>
+#include <QHBoxLayout>
+#include <QDebug>
+
+#include <cprime/filefunc.h>
+
+#include "global.hpp"
 #include "ctermwidget.hpp"
 #include "cserialtermwidget.h"
 
-#include <cprime/filefunc.h>
+#include "ctabwidget.hpp"
 
 CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 

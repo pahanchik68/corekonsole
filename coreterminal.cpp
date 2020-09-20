@@ -27,12 +27,22 @@
     *
 */
 
+#include <QWidget>
+#include <QCloseEvent>
+#include <QHBoxLayout>
+#include <QApplication>
+#include <QDir>
+#include <QFileInfo>
+
 #include <cprime/appopenfunc.h>
 #include <cprime/cvariables.h>
 
-#include "coreterminal.hpp"
+#include "global.hpp"
+#include "ctabwidget.hpp"
 #include "ctermwidget.hpp"
 #include "cserialtermwidget.h"
+
+#include "coreterminal.hpp"
 
 
 CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
@@ -44,10 +54,11 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
 
     setWindowProperties();
 
-    if ( not watcher->files().contains( CPrime::Variables::CC_CoreApps_ConfigFilePath() ) )
-        watcher->addPath( CPrime::Variables::CC_CoreApps_ConfigFilePath() );
+	if ( not globalObj::watcher()->files().contains( CPrime::Variables::CC_CoreApps_ConfigFilePath() ) )
+		globalObj::watcher()->addPath( CPrime::Variables::CC_CoreApps_ConfigFilePath() );
 
-    connect( watcher, SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
+	setSettings();
+	connect( globalObj::watcher(), SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 }
 
 CoreTerminal::~CoreTerminal()
@@ -64,12 +75,31 @@ void CoreTerminal::loadSettings()
     terminalOpacity = sm->value("CoreTerminal", "Opacity");
     terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
     terminalKeyTab = QString(sm->value("CoreTerminal", "KeyTab"));
-    terminalShell = QString(sm->value("CoreTerminal", "Shell"));
+	terminalShell = QString(sm->value("CoreTerminal", "Shell"));
     terminalCursorShape = sm->value("CoreTerminal", "CursorShape");
-    terminalColorScheme = QString(sm->value("CoreTerminal", "ColorScheme"));
+	terminalColorScheme = QString(sm->value("CoreTerminal", "ColorScheme"));
     terminalGeometry = sm->value("CoreTerminal", "Geometry");
     showMaximized = sm->value("CoreTerminal", "Maximized");
-    touchMode = sm->value("CoreApps", "TouchMode");
+	touchMode = sm->value("CoreApps", "TouchMode");
+}
+
+void CoreTerminal::setSettings()
+{
+	if (terminalOpacity < 100 ) {
+		setAttribute( Qt::WA_TranslucentBackground );
+		setStyleSheet( "#base { background-color: palette(Window); }" );
+	}
+
+	Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
+		ctw->setColorScheme(terminalColorScheme);
+		ctw->setKeyBindings(terminalKeyTab);
+		ctw->setTerminalFont(terminalFont);
+		ctw->setTerminalOpacity( 1.0 * terminalOpacity / 100 );
+		ctw->setHistorySize(terminalHistorySize);
+		#ifndef OLD_QTERMWIDGET
+			ctw->setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)terminalCursorShape );
+		#endif
+	}
 }
 
 void CoreTerminal::createGUI()
@@ -272,22 +302,7 @@ void CoreTerminal::openFMgr()
 void CoreTerminal::reloadSettings()
 {
     loadSettings();
-
-    if (terminalOpacity < 100 ) {
-        setAttribute( Qt::WA_TranslucentBackground );
-        setStyleSheet( "#base { background-color: palette(Window); }" );
-    }
-
-    Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
-        ctw->setColorScheme(terminalColorScheme);
-        ctw->setKeyBindings(terminalKeyTab);
-        ctw->setTerminalFont(terminalFont);
-        ctw->setTerminalOpacity( 1.0 * terminalOpacity / 100 );
-        ctw->setHistorySize(terminalHistorySize);
-        #ifndef OLD_QTERMWIDGET
-            ctw->setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)terminalCursorShape );
-        #endif
-    }
+	setSettings();
 };
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent )

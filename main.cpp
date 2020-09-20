@@ -27,16 +27,12 @@
 	*
 */
 
-#include "global.hpp"
-#include "coreterminal.hpp"
+#include <QApplication>
 
 #include <sys/utsname.h>
-#include <getopt.h>
-#include <unistd.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <signal.h>
-#include <errno.h>
+#include <iostream>
+
+#include "coreterminal.hpp"
 
 
 const char* platform() {
@@ -52,15 +48,15 @@ const char* platform() {
 	return qPrintable( version );
 }
 
-int main( int argc, char **argv ) {
+int main( int argc, char **argv )
+{
+	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
 
-	#if QT_VERSION >= QT_VERSION_CHECK(5, 6, 0)
-		QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
-	#endif
+	QApplication app( argc, argv );
 
 	for( int i = 1; i < argc; i++ ) {
 		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
-			std::cout << "CoreTerminal v2.6.0\n" << std::endl;
+			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
 			std::cout << "Usage: CoreTerminal [options]" << std::endl;
 			std::cout << "Options:" << std::endl;
 			std::cout << "  -h|--help                         Print this help" << std::endl;
@@ -72,18 +68,15 @@ int main( int argc, char **argv ) {
 		}
 
 		if ( ( QString( argv[ i ] ) == QString( "--version" ) ) or ( QString( argv[ i ] ) == QString( "-v" ) ) ) {
-			std::cout << "CoreTerminal v2.6.0" << std::endl;
+			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
 			std::cout << platform() << std::endl;
 
 			return 0;
 		}
 	}
 
-	QApplication app( argc, argv );
-	QStringList args = qApp->arguments();
-
-    CoreTerminal Gui;
-    Gui.show();
+	CoreTerminal Gui;
+	Gui.show();
 
 	return app.exec();
 };

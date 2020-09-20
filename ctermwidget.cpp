@@ -27,6 +27,11 @@
 	*
 */
 
+#include <QFileInfo>
+#include <QMenu>
+#include <QProcessEnvironment>
+
+#include "global.hpp"
 #include "ctermwidget.hpp"
 
 
@@ -35,9 +40,9 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
 	basicInit();
 
 	startShellProgram();
-	watcher->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
+	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
-	connect( watcher, SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
+	connect( globalObj::watcher(), SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
 
 	setFocus();
 }
@@ -49,9 +54,9 @@ CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, pare
 	setWorkingDirectory( wDir );
 
 	startShellProgram();
-	watcher->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
+	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
-	connect( watcher, SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
+	connect( globalObj::watcher(), SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
 
 	setFocus();
 }

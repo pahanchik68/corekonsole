@@ -27,8 +27,7 @@
 	*
 */
 
-#ifndef CSERIALTERMWIDGET_H
-#define CSERIALTERMWIDGET_H
+#pragma once
 
 #include <QWidget>
 #include <QSerialPort>
@@ -89,5 +88,3 @@ protected:
 	void contextMenuEvent(QContextMenuEvent *event) override;
 
 };
-
-#endif // CSERIALTERMWIDGET_H

@@ -29,10 +29,7 @@
 
 #pragma once
 
-#include "global.hpp"
-
 #include <qtermwidget5/qtermwidget.h>
-
 
 class CTermWidget : public QTermWidget {
 

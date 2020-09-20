@@ -27,11 +27,11 @@
 	*
 */
 
-#ifndef TTYTABWIDGET_HPP
-#define TTYTABWIDGET_HPP
+#pragma once
 
-#include "global.hpp"
+#include <QTabWidget>
 
+class QToolButton;
 
 class CTabWidget : public QTabWidget {
 
@@ -69,5 +69,3 @@ Q_SIGNALS:
 	void close();
 	void changeWindowTitle( QString );
 };
-
-#endif

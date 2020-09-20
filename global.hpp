@@ -27,20 +27,27 @@
 	*
 */
 
-#ifndef GLOBAL_HPP
-#define GLOBAL_HPP
+#pragma once
 
-#include <iostream>
-#include <fstream>
-
-#include <QtGui>
-#include <QtCore>
-#include <QtWidgets>
-
+#include <QFileSystemWatcher>
 #include <cprime/settingsmanage.h>
 
 // CoreTerminal Preferences
 static settingsManage *sm = settingsManage::initialize();
-static QFileSystemWatcher *watcher = new QFileSystemWatcher();
 
-#endif
+//
+// The class is been used to provide a thread safe call for QFileSystemWatcher.
+// Connecting/creating QFileSystemWatcher as a static member without having a
+// class causes to initialize a non thread safe signals and slots.
+//
+// target was to remove this message from debug
+// "QSocketNotifier: Can only be used with threads started with QThread"
+//
+// ref1: https://forum.qt.io/topic/29587/solved-qsocketnotifier-can-only-be-used-with-threads-started-with-qthread
+// ref2: https://stackoverflow.com/questions/13888061/qsocketnotifier-can-only-be-used-with-threads-started-with-qthread-error/13977289#comment48180137_13977289
+//
+
+class globalObj {
+public:
+	static QFileSystemWatcher *watcher();
+};

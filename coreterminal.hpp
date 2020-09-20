@@ -29,48 +29,51 @@
 
 #pragma once
 
+#include <QMainWindow>
 #include <QFont>
 #include <QRect>
 
-#include "global.hpp"
-#include "ctabwidget.hpp"
+class QWidget;
+class QCloseEvent;
+class CTabWidget;
 
 class CoreTerminal : public QMainWindow {
 
-    Q_OBJECT
+	Q_OBJECT
 
 public :
-    CoreTerminal( QWidget *parent = nullptr);
-    ~CoreTerminal();
+	CoreTerminal(QWidget *parent = nullptr);
+	~CoreTerminal();
 
-    CTabWidget *TabWidget;
+	CTabWidget *TabWidget;
 
-private :
-    bool touchMode;
-    bool showMaximized;
-    int terminalOpacity;
-    int terminalCursorShape;
-    int terminalHistorySize;
-    QFont terminalFont;
-    QRect terminalGeometry;
-    QString terminalShell;
-    QString terminalKeyTab;
-    QString terminalColorScheme;
+private:
+	bool touchMode;
+	bool showMaximized;
+	int terminalOpacity;
+	int terminalCursorShape;
+	int terminalHistorySize;
+	QFont terminalFont;
+	QRect terminalGeometry;
+	QString terminalShell;
+	QString terminalKeyTab;
+	QString terminalColorScheme;
 
-    void loadSettings();
-    void createGUI();
-    void startTerminal();
-    void setupActions();
-    void setWindowProperties();
+	void loadSettings();
+	void setSettings();
+	void createGUI();
+	void startTerminal();
+	void setupActions();
+	void setWindowProperties();
 
-public slots :
-    void showHide();
+public slots:
+	void showHide();
 
 private slots:
-    void openFMgr();
-    void reloadSettings();
+	void openFMgr();
+	void reloadSettings();
 
-protected :
-    void closeEvent( QCloseEvent *cEVent );
+protected:
+	void closeEvent(QCloseEvent *cEVent);
 
 };
