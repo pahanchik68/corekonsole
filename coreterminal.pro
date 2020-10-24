@@ -22,9 +22,6 @@ CONFIG  += thread silent link_pkgconfig
 # Disable QDebug on Release build
 CONFIG(release, debug|release):DEFINES += QT_NO_DEBUG_OUTPUT
 
-# C++11
-QMAKE_CXXFLAGS += -std=c++11
-
 # Warn about deprecated features
 DEFINES += QT_DEPRECATED_WARNINGS
 # Disable all deprecated features before Qt 5.15
@@ -55,7 +52,6 @@ qtermver = $$system(pkg-config --modversion qtermwidget5)
 		message( "Using QTermWidget5, version $$qtermver" )
 	}
 }
-
 else {
 	error( "Please install the QTermWidget package." )
 }
@@ -80,7 +76,7 @@ unix {
 		desktop.path = $$PREFIX/share/applications/
 		desktop.files = "*.desktop"
 
-		icons.path = /usr/share/icons/hicolor/scalable/apps/
+                icons.path = $$PREFIX/share/icons/hicolor/scalable/apps/
 		icons.files = coreterminal.svg
 
 		INSTALLS += target icons desktop
