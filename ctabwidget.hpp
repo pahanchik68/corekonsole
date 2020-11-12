@@ -41,7 +41,11 @@ public :
 	CTabWidget( QWidget *parent );
 
 private:
-	QToolButton *cBtn;
+    QToolButton    *cBtn;
+    bool            touch, tablet;
+    QSize           toolbarIconSize;
+
+    void loadSettings();
 
 public slots:
 	int newTerminal();

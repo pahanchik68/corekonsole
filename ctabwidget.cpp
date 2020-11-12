@@ -43,7 +43,7 @@
 
 CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 
-	QSize toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
+    loadSettings();
 
 	setMovable( true );
 	setTabsClosable( true );
@@ -100,10 +100,29 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 	setCornerWidget( cornerWidget, Qt::TopRightCorner );
 }
 
+
+/**
+ * @brief Loads application settings
+ */
+void CTabWidget::loadSettings()
+{
+    toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
+    touch = sm->value("CoreApps", "TouchMode");
+    tablet = sm->value("CoreApps", "TabletMode");
+}
+
 void CTabWidget::renameTab( QString text, int idx ) {
 
 	emit changeWindowTitle( "CoreTerminal - " + text );
-	setTabText( idx, CPrime::FileUtils::baseName( text ) );
+
+    QString tabText = CPrime::FileUtils::baseName( text );
+
+    if (touch) {
+        if (not tablet) {
+            tabText = QString::number(idx); ;
+        }
+    }
+    setTabText( idx, tabText );
 }
 
 void CTabWidget::changeTitle(int index)
