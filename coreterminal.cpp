@@ -80,7 +80,7 @@ void CoreTerminal::loadSettings()
 	terminalColorScheme = QString(sm->value("CoreTerminal", "ColorScheme"));
     terminalGeometry = sm->value("CoreTerminal", "Geometry");
     showMaximized = sm->value("CoreTerminal", "Maximized");
-	touchMode = sm->value("CoreApps", "TouchMode");
+    uiMode = sm->value("CoreApps", "UIMode");
 }
 
 void CoreTerminal::setSettings()
@@ -252,13 +252,6 @@ void CoreTerminal::setupActions()
 
     connect( closeTabAct, SIGNAL( triggered() ), TabWidget, SLOT( closeTab() ) );
     addAction( closeTabAct );
-
-    // Quit CoreTerminal
-    // QAction *quitAct = new QAction( "&Quit", this );
-    // quitAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+Q" ) );
-
-    // connect( quitAct, SIGNAL( triggered() ), this, SLOT( close() ) );
-    // addAction( quitAct );
 }
 
 void CoreTerminal::setWindowProperties()
@@ -273,14 +266,13 @@ void CoreTerminal::setWindowProperties()
         setStyleSheet( "#base { background-color: palette(Window); }" );
     }
 
-    if (touchMode) {
+    resize( 800, 500 );
+
+    if (uiMode != 0) {
         setWindowFlags( windowFlags() );
         setWindowState( windowState() | Qt::WindowMaximized | Qt::WindowActive );
     }
-
-    else
-        resize( 800, 500 );
-};
+}
 
 void CoreTerminal::showHide()
 {
@@ -291,19 +283,19 @@ void CoreTerminal::showHide()
        show();
        activateWindow();
     }
-};
+}
 
 void CoreTerminal::openFMgr()
 {
     QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
     CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, QString(), this );
-};
+}
 
 void CoreTerminal::reloadSettings()
 {
     loadSettings();
 	setSettings();
-};
+}
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 {
@@ -323,4 +315,4 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
     sm->setValue("CoreTerminal", "Geometry", geometry() );
     sm->setValue("CoreTerminal", "Maximized", isMaximized() );
     cEvent->accept();
-};
+}

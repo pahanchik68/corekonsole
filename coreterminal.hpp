@@ -48,16 +48,12 @@ public :
 	CTabWidget *TabWidget;
 
 private:
-	bool touchMode;
-	bool showMaximized;
-	int terminalOpacity;
-	int terminalCursorShape;
-	int terminalHistorySize;
-	QFont terminalFont;
-	QRect terminalGeometry;
-	QString terminalShell;
-	QString terminalKeyTab;
-	QString terminalColorScheme;
+    int             uiMode;
+    bool            showMaximized;
+    int             terminalOpacity, terminalCursorShape, terminalHistorySize;
+    QFont           terminalFont;
+    QRect           terminalGeometry;
+    QString         terminalShell, terminalKeyTab, terminalColorScheme;
 
 	void loadSettings();
 	void setSettings();

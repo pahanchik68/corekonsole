@@ -107,8 +107,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
 void CTabWidget::loadSettings()
 {
     toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
-    touch = sm->value("CoreApps", "TouchMode");
-    tablet = sm->value("CoreApps", "TabletMode");
+    uiMode = sm->value("CoreApps", "UIMode");
 }
 
 void CTabWidget::renameTab( QString text, int idx ) {
@@ -117,10 +116,8 @@ void CTabWidget::renameTab( QString text, int idx ) {
 
     QString tabText = CPrime::FileUtils::baseName( text );
 
-    if (touch) {
-        if (not tablet) {
-            tabText = QString::number(idx); ;
-        }
+    if (uiMode == 2) {
+        tabText = QString::number(idx); ;
     }
     setTabText( idx, tabText );
 }

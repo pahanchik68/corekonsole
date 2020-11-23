@@ -42,7 +42,7 @@ public :
 
 private:
     QToolButton    *cBtn;
-    bool            touch, tablet;
+    int             uiMode;
     QSize           toolbarIconSize;
 
     void loadSettings();
