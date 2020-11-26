@@ -9,7 +9,7 @@ QT      += core gui widgets serialport
 TARGET   = coreterminal
 TEMPLATE = app
 
-VERSION  = 4.0.0
+VERSION  = 4.1.0
 
 # Library section
 unix:!macx: LIBS += -lcprime
