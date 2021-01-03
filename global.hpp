@@ -30,10 +30,7 @@
 #pragma once
 
 #include <QFileSystemWatcher>
-#include <cprime/settingsmanage.h>
-
-// CoreTerminal Preferences
-static settingsManage *sm = settingsManage::initialize();
+#include "settings.h"
 
 //
 // The class is been used to provide a thread safe call for QFileSystemWatcher.

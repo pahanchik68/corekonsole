@@ -51,7 +51,6 @@ const char* platform() {
 int main( int argc, char **argv )
 {
 	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
-
 	QApplication app( argc, argv );
 
 	for( int i = 1; i < argc; i++ ) {

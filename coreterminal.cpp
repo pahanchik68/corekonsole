@@ -35,7 +35,7 @@
 #include <QFileInfo>
 
 #include <cprime/appopenfunc.h>
-#include <cprime/cvariables.h>
+#include <cprime/variables.h>
 
 #include "global.hpp"
 #include "ctabwidget.hpp"
@@ -46,6 +46,7 @@
 
 
 CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
+  , smi(new settings)
 {
     createGUI();
     setupActions();
@@ -54,8 +55,9 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
 
     setWindowProperties();
 
-	if ( not globalObj::watcher()->files().contains( CPrime::Variables::CC_CoreApps_ConfigFilePath() ) )
-		globalObj::watcher()->addPath( CPrime::Variables::CC_CoreApps_ConfigFilePath() );
+    if ( not globalObj::watcher()->files().contains( smi->defaultSettingsFilePath())){
+         globalObj::watcher()->addPath( smi->defaultSettingsFilePath());
+    }
 
 	setSettings();
 	connect( globalObj::watcher(), SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
@@ -71,16 +73,15 @@ CoreTerminal::~CoreTerminal()
 
 void CoreTerminal::loadSettings()
 {
-    terminalFont = sm->value("CoreTerminal", "Font");
-    terminalOpacity = sm->value("CoreTerminal", "Opacity");
-    terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
-    terminalKeyTab = QString(sm->value("CoreTerminal", "KeyTab"));
-	terminalShell = QString(sm->value("CoreTerminal", "Shell"));
-    terminalCursorShape = sm->value("CoreTerminal", "CursorShape");
-	terminalColorScheme = QString(sm->value("CoreTerminal", "ColorScheme"));
-    terminalGeometry = sm->value("CoreTerminal", "Geometry");
-    showMaximized = sm->value("CoreTerminal", "Maximized");
-    uiMode = sm->value("CoreApps", "UIMode");
+    terminalFont = smi->getValue("CoreTerminal", "Font");
+    terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
+    terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
+    terminalKeyTab = QString(smi->getValue("CoreTerminal", "KeyTab"));
+    terminalShell = QString(smi->getValue("CoreTerminal", "Shell"));
+    terminalCursorShape = smi->getValue("CoreTerminal", "CursorShape");
+    terminalColorScheme = QString(smi->getValue("CoreTerminal", "ColorScheme"));
+    uiMode = smi->getValue("CoreApps", "UIMode");
+    listViewIconSize = smi->getValue("CoreApps", "ListViewIconSize");
 }
 
 void CoreTerminal::setSettings()
@@ -259,8 +260,6 @@ void CoreTerminal::setWindowProperties()
     setWindowTitle( "CoreTerminal" );
     setWindowIcon( QIcon::fromTheme( "coreterminal" ) );
 
-    setGeometry(terminalGeometry);
-
     if (terminalOpacity < 100 ) {
         setAttribute( Qt::WA_TranslucentBackground );
         setStyleSheet( "#base { background-color: palette(Window); }" );
@@ -288,7 +287,7 @@ void CoreTerminal::showHide()
 void CoreTerminal::openFMgr()
 {
     QString cwd = qobject_cast<CTermWidget*>( TabWidget->currentWidget() )->currentWorkingDirectory();
-    CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, QString(), this );
+    CPrime::AppOpenFunc::defaultAppEngine( CPrime::FileManager, cwd, QString(), listViewIconSize );
 }
 
 void CoreTerminal::reloadSettings()
@@ -312,7 +311,7 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 		}
     }
 
-    sm->setValue("CoreTerminal", "Geometry", geometry() );
-    sm->setValue("CoreTerminal", "Maximized", isMaximized() );
+//    smi->setValue("CoreTerminal", "Geometry", geometry() );
+//    smi->setValue("CoreTerminal", "Maximized", isMaximized() );
     cEvent->accept();
 }

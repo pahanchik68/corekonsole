@@ -35,8 +35,9 @@
 #include "ctermwidget.hpp"
 
 
-CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent ) {
-
+CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent )
+  , smi(new settings)
+{
 	basicInit();
 
 	startShellProgram();
@@ -92,7 +93,7 @@ void CTermWidget::basicInit()
 	setTerminalFont(terminalFont);
 	setHistorySize(terminalHistorySize);
 	#ifndef OLD_QTERMWIDGET
-		setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )( int )sm->value( "CoreTerminal", "CursorShape" ) );
+        setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )( int )smi->getValue( "CoreTerminal", "CursorShape" ) );
 	#endif
 
 	setShellProgram(terminalShell);
@@ -131,12 +132,12 @@ QString CTermWidget::currentWorkingDirectory()
 
 void CTermWidget::loadSettings()
 {
-	terminalFont = sm->value("CoreTerminal", "Font");
-	terminalOpacity = sm->value("CoreTerminal", "Opacity");
-	terminalHistorySize = sm->value("CoreTerminal", "HistorySize");
-	terminalKeyTab = static_cast<QString>(sm->value("CoreTerminal", "KeyTab"));
-	terminalShell = static_cast<QString>(sm->value("CoreTerminal", "Shell"));
-	terminalColorScheme = static_cast<QString>(sm->value("CoreTerminal", "ColorScheme"));
+    terminalFont = smi->getValue("CoreTerminal", "Font");
+    terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
+    terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
+    terminalKeyTab = static_cast<QString>(smi->getValue("CoreTerminal", "KeyTab"));
+    terminalShell = static_cast<QString>(smi->getValue("CoreTerminal", "Shell"));
+    terminalColorScheme = static_cast<QString>(smi->getValue("CoreTerminal", "ColorScheme"));
 }
 
 void CTermWidget::handleFSWSignals( QString )

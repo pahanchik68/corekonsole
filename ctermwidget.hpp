@@ -29,6 +29,8 @@
 
 #pragma once
 
+#include "settings.h"
+
 #include <qtermwidget5/qtermwidget.h>
 
 class CTermWidget : public QTermWidget {
@@ -48,6 +50,7 @@ private:
     QString terminalShell;
     QString terminalKeyTab;
     QString terminalColorScheme;
+    settings        *smi;
 
     void loadSettings();
 

@@ -33,6 +33,9 @@
 #include <QFont>
 #include <QRect>
 
+#include "settings.h"
+
+
 class QWidget;
 class QCloseEvent;
 class CTabWidget;
@@ -49,10 +52,10 @@ public :
 
 private:
     int             uiMode;
-    bool            showMaximized;
+    settings        *smi;
+    QSize           listViewIconSize;
     int             terminalOpacity, terminalCursorShape, terminalHistorySize;
     QFont           terminalFont;
-    QRect           terminalGeometry;
     QString         terminalShell, terminalKeyTab, terminalColorScheme;
 
 	void loadSettings();

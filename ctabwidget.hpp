@@ -31,6 +31,9 @@
 
 #include <QTabWidget>
 
+#include "settings.h"
+
+
 class QToolButton;
 
 class CTabWidget : public QTabWidget {
@@ -44,6 +47,7 @@ private:
     QToolButton    *cBtn;
     int             uiMode;
     QSize           toolbarIconSize;
+    settings        *smi;
 
     void loadSettings();
 

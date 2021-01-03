@@ -41,7 +41,9 @@
 
 #include "ctabwidget.hpp"
 
-CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
+CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
+  , smi(new settings)
+{
 
     loadSettings();
 
@@ -106,8 +108,8 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent ) {
  */
 void CTabWidget::loadSettings()
 {
-    toolbarIconSize = sm->value("CoreApps", "ToolBarIconSize");
-    uiMode = sm->value("CoreApps", "UIMode");
+    toolbarIconSize = smi->getValue("CoreApps", "ToolsIconSize");
+    uiMode = smi->getValue("CoreApps", "UIMode");
 }
 
 void CTabWidget::renameTab( QString text, int idx ) {

@@ -9,10 +9,11 @@ QT      += core gui widgets serialport
 TARGET   = coreterminal
 TEMPLATE = app
 
-VERSION  = 4.1.0
+VERSION  = 4.2.0
 
 # Library section
-unix:!macx: LIBS += -lcprime
+unix:!macx: LIBS += -lcprime-widgets
+unix:!macx: LIBS += -lcprime-core
 unix:!macx: LIBS += -lqtermwidget5
 
 # thread - Enable threading support
@@ -87,7 +88,8 @@ HEADERS += \
 	cserialtermwidget.h \
 	ctermwidget.hpp \
 	global.hpp \
-	ctabwidget.hpp
+	ctabwidget.hpp \
+	settings.h
 
 SOURCES += \
 	coreterminal.cpp \
@@ -95,7 +97,8 @@ SOURCES += \
 	ctermwidget.cpp \
 	global.cpp \
 	main.cpp \
-	ctabwidget.cpp
+	ctabwidget.cpp \
+	settings.cpp
 
 FORMS += \
 	CSerialTermWidget.ui
