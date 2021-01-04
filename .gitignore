@@ -1,6 +1,6 @@
 .qmake.stash
 Makefile
-*.pro.user
+*.txt.user
 update
 build
 coreterminal
