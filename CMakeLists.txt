@@ -7,6 +7,7 @@ set( PROJECT_VERSION_MINOR 2 )
 set( PROJECT_VERSION_PATCH 0 )
 
 set( PROJECT_VERSION_MAJOR_MINOR ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR} )
+add_compile_definitions(VERSION_TEXT="${PROJECT_VERSION}")
 
 set( CMAKE_CXX_STANDARD 17 )
 set( CMAKE_INCLUDE_CURRENT_DIR ON )
@@ -25,10 +26,8 @@ find_package ( qtermwidget5 REQUIRED )
 if ( qtermwidget5_VERSION VERSION_LESS_EQUAL 0.8.0 )
 	message( WARNING "Found an old version of QTermWidget5 ${qtermwidget5_VERSION}. Some functionality will be missing." )
 	add_compile_definitions(OLD_QTERMWIDGET)
-	add_compile_definitions(VERSION_TEXT="${qtermwidget5_VERSION}")
 else()
 	message( "Using QTermWidget5, version ${qtermwidget5_VERSION}." )
-	add_compile_definitions(VERSION_TEXT="${qtermwidget5_VERSION}")
 endif()
 
 set ( coreterminal_HDRS
