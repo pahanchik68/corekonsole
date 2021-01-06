@@ -8,3 +8,7 @@ Type=Application
 Categories=Qt;Utility;System;TerminalEmulator;CSuite;
 Terminal=false
 StartupNotify=true
+
+[Desktop Entry OpenHere]
+Name=Open CoreTerminal Here
+Exec=coreterminal --working-directory %F
