@@ -52,6 +52,10 @@ settings::settings()
     } else {
         cSetting = new QSettings(defaultSett, QSettings::NativeFormat);
     }
+
+	// Check whether coreterminal settings exists or not
+	if (!cSetting->childGroups().contains("CoreTerminal"))
+		setDefaultSettings();
 }
 
 void settings::setDefaultSettings()
@@ -88,11 +92,13 @@ void settings::setDefaultSettings()
     }
     cSetting->setValue("CoreTerminal/Font", monoFont);
     cSetting->setValue("CoreTerminal/Shell", "/usr/bin/bash");
-    cSetting->setValue("CoreTerminal/Opacity", 99);
-    cSetting->setValue("CoreTerminal/HistorySize", 100);
+	cSetting->setValue("CoreTerminal/Opacity", 70);
+	cSetting->setValue("CoreTerminal/HistorySize", 500);
     cSetting->setValue("CoreTerminal/KeyTab", "linux");
     cSetting->setValue("CoreTerminal/CursorShape", 0);
-    cSetting->setValue("CoreTerminal/ColorScheme", "BlackOnLightYellow");
+	cSetting->setValue("CoreTerminal/ColorScheme", "WhiteOnBlack");
+
+	cSetting->sync();
 }
 
 int settings::autoUIMode() const

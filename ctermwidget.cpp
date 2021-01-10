@@ -35,8 +35,9 @@
 #include "ctermwidget.hpp"
 
 
-CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent )
-  , smi(new settings)
+CTermWidget::CTermWidget( QWidget *parent )
+	: QTermWidget( 0, parent )
+	, smi(new settings)
 {
 	basicInit();
 
@@ -48,7 +49,9 @@ CTermWidget::CTermWidget( QWidget *parent ) : QTermWidget( 0, parent )
 	setFocus();
 }
 
-CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, parent )
+CTermWidget::CTermWidget( QString wDir, QWidget *parent )
+	: QTermWidget( 0, parent )
+	, smi(new settings)
 {
 	basicInit();
 
@@ -62,7 +65,9 @@ CTermWidget::CTermWidget( QString wDir, QWidget *parent ) : QTermWidget( 0, pare
 	setFocus();
 }
 
-CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent ) : QTermWidget( 0, parent )
+CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent )
+	: QTermWidget( 0, parent )
+	, smi(new settings)
 {
 	basicInit();
 
