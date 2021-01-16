@@ -258,7 +258,7 @@ void CoreTerminal::setupActions()
 void CoreTerminal::setWindowProperties()
 {
     setWindowTitle( "CoreTerminal" );
-    setWindowIcon( QIcon::fromTheme( "coreterminal" ) );
+    setWindowIcon( QIcon::fromTheme( "org.cubocore.CoreTerminal" ) );
 
     if (terminalOpacity < 100 ) {
         setAttribute( Qt::WA_TranslucentBackground );

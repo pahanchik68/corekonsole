@@ -65,5 +65,5 @@ target_link_libraries ( coreterminal  Qt5::Core Qt5::Gui Qt5::Widgets Qt5::Seria
 
 # Installation: Main Executable
 install( TARGETS coreterminal DESTINATION bin )
-install( PROGRAMS coreterminal.desktop DESTINATION share/applications )
-install( FILES coreterminal.svg DESTINATION share/icons/hicolor/scalable/apps/ )
+install( PROGRAMS org.cubocore.CoreTerminal.desktop DESTINATION share/applications )
+install( FILES org.cubocore.CoreTerminal.svg DESTINATION share/icons/hicolor/scalable/apps/ )
