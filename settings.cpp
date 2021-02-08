@@ -61,7 +61,6 @@ settings::settings()
 void settings::setDefaultSettings()
 {
     cSetting->setValue("CoreApps/KeepActivities", true);
-    cSetting->setValue("CoreApps/UseSystemNotification", true);
     cSetting->setValue("CoreApps/EnableExperimental", false);
     cSetting->setValue("CoreApps/AutoDetect", true);
 
