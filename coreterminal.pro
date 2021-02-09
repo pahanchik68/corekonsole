@@ -74,11 +74,13 @@ unix {
 
 		target.path = $$BINDIR
 
-		desktop.path = $$PREFIX/share/applications/
-		desktop.files = "*.desktop"
+        DEFINES += VERSION_TEXT=\"\\\"$${VERSION}\\\"\"
 
-                icons.path = $$PREFIX/share/icons/hicolor/scalable/apps/
-		icons.files = coreterminal.svg
+		desktop.path = $$PREFIX/share/applications/
+		desktop.files = "org.cubocore.CoreTerminal.desktop"
+
+		icons.path = $$PREFIX/share/icons/hicolor/scalable/apps/
+		icons.files = org.cubocore.CoreTerminal.svg
 
 		INSTALLS += target icons desktop
 }
