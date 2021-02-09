@@ -53,6 +53,13 @@ int main( int argc, char **argv )
 	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
 	QApplication app( argc, argv );
 
+    // Set application info
+    app.setOrganizationName("CuboCore");
+    app.setApplicationName("CoreTerminal");
+    app.setApplicationVersion(QStringLiteral(VERSION_TEXT));
+    app.setDesktopFileName("org.cubocore.CoreTerminal.desktop");
+    app.setQuitOnLastWindowClosed(true);
+
 	for( int i = 1; i < argc; i++ ) {
 		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
 			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
