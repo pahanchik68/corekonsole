@@ -65,14 +65,10 @@ void settings::setDefaultSettings()
     cSetting->setValue("CoreApps/AutoDetect", true);
 
     if (autoUIMode() == 2) {
-		cSetting->setValue("CoreKeyboard/Layout", 0);
-		cSetting->setValue("CoreKeyboard/Mode", 0);
         cSetting->setValue("CoreApps/IconViewIconSize", QSize(56, 56));
         cSetting->setValue("CoreApps/ListViewIconSize", QSize(48, 48));
         cSetting->setValue("CoreApps/ToolsIconSize", QSize(48, 48));
     } else {
-		cSetting->setValue("CoreKeyboard/Layout", 1);
-		cSetting->setValue("CoreKeyboard/Mode", 1);
         cSetting->setValue("CoreApps/IconViewIconSize", QSize(48, 48));
         cSetting->setValue("CoreApps/ListViewIconSize", QSize(32, 32));
         cSetting->setValue("CoreApps/ToolsIconSize", QSize(24, 24));
