@@ -5,7 +5,7 @@ TryExec=/usr/bin/coreterminal
 Exec=coreterminal
 Icon=org.cubocore.CoreTerminal
 Type=Application
-Categories=Qt;Utility;System;TerminalEmulator;CSuite;
+Categories=Qt;Utility;System;TerminalEmulator;X-CSuite;
 Terminal=false
 StartupNotify=true
 
