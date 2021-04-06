@@ -33,6 +33,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QMessageBox>
 
 #include <cprime/appopenfunc.h>
 #include <cprime/variables.h>
@@ -69,6 +70,7 @@ CoreTerminal::~CoreTerminal()
         CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
         if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
     }
+	delete smi;
 }
 
 void CoreTerminal::loadSettings()
@@ -298,11 +300,24 @@ void CoreTerminal::reloadSettings()
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 {
+	if (!TabWidget->count())
+		return;
+
+	QString msg = "Would you like to close %1 tab%2?\nThere might be some process opened right now.";
+	msg = msg.arg((TabWidget->count() > 1) ? QString::number(TabWidget->count()) : "current")
+			.arg((TabWidget->count() > 1) ? "s" : "");
+
+	int ret = QMessageBox::question(this, "Close", msg, QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+	if (ret == QMessageBox::No) {
+		cEvent->ignore();
+		return;
+	}
+
     for( int i = 0; i < TabWidget->count(); i++ ) {
         CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 		if (tw) {
 			tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
-			return;
+			continue;
 		}
 
 		CSerialTermWidget *st = qobject_cast<CSerialTermWidget*>(TabWidget->widget(i));
