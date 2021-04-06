@@ -154,7 +154,7 @@ int CTabWidget::newTerminal() {
 
 int CTabWidget::newTerminal( QString wDir, QString cmd ) {
 
-	CTermWidget *widget = new CTermWidget( wDir, cmd, this );
+	CTermWidget *widget = new CTermWidget( this, wDir, cmd );
 	widget->setFocusPolicy( Qt::StrongFocus );
 
 	int idx = addTab( widget, QIcon::fromTheme( "utilities-terminal" ), "" );

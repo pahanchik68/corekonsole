@@ -37,10 +37,10 @@ class CTermWidget : public QTermWidget {
 
     Q_OBJECT
 
-public :
-    CTermWidget( QWidget *parent = nullptr );
-    CTermWidget( QString, QWidget *parent = nullptr );
-    CTermWidget( QString, QString, QWidget *parent = nullptr );
+public:
+	explicit CTermWidget( QWidget *parent = nullptr,
+						  const QString &wDir = "",
+						  const QString &cmd = "" );
     QString currentWorkingDirectory();
 
 private:

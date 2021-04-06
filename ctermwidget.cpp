@@ -34,49 +34,23 @@
 #include "global.hpp"
 #include "ctermwidget.hpp"
 
-
-CTermWidget::CTermWidget( QWidget *parent )
+CTermWidget::CTermWidget(QWidget *parent, const QString &wDir, const QString &cmd)
 	: QTermWidget( 0, parent )
 	, smi(new settings)
 {
 	basicInit();
 
-	startShellProgram();
-	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
-	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
-	connect( globalObj::watcher(), SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
+	if (wDir.count())
+		setWorkingDirectory( wDir );
 
-	setFocus();
-}
-
-CTermWidget::CTermWidget( QString wDir, QWidget *parent )
-	: QTermWidget( 0, parent )
-	, smi(new settings)
-{
-	basicInit();
-
-	setWorkingDirectory( wDir );
-
-	startShellProgram();
-	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
-	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
-	connect( globalObj::watcher(), SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
-
-	setFocus();
-}
-
-CTermWidget::CTermWidget( QString wDir, QString cmd, QWidget *parent )
-	: QTermWidget( 0, parent )
-	, smi(new settings)
-{
-	basicInit();
-
-	setWorkingDirectory( wDir );
-
-	if ( not cmd.isEmpty() )
+	if (cmd.count())
 		setArgs( QStringList() << "-l" << "-c" << cmd );
 
 	startShellProgram();
+
+	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
+	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
+	connect( globalObj::watcher(), SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
 
 	setFocus();
 }
