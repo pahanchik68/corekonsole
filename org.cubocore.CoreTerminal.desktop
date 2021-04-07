@@ -5,10 +5,11 @@ TryExec=/usr/bin/coreterminal
 Exec=coreterminal
 Icon=org.cubocore.CoreTerminal
 Type=Application
-Categories=Qt;Utility;System;TerminalEmulator;X-CSuite;
+Categories=Qt;System;TerminalEmulator;X-CSuite;
 Terminal=false
 StartupNotify=true
+Actions=OpenHere;
 
-[Desktop Entry OpenHere]
+[Desktop Action OpenHere]
 Name=Open CoreTerminal Here
 Exec=coreterminal --working-directory %F
