@@ -42,6 +42,7 @@ class settings {
 
 public:
     explicit settings();
+	~settings();
 
     struct cProxy {
         QSettings *cSetting;

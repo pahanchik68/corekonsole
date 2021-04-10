@@ -39,7 +39,7 @@
 
 settings::settings()
 {
-	QString defaultSett = CPrime::Variables::CC_System_ConfigDir() + "coreapps/coreapps.conf";
+	defaultSett = QDir(CPrime::Variables::CC_System_ConfigDir()).filePath("coreapps/coreapps.conf");
 
     // set some default settings that are user specific
     if (!QFileInfo::exists(defaultSett)) {
@@ -56,6 +56,11 @@ settings::settings()
 	// Check whether coreterminal settings exists or not
 	if (!cSetting->childGroups().contains("CoreTerminal"))
 		setDefaultSettings();
+}
+
+settings::~settings()
+{
+	delete cSetting;
 }
 
 void settings::setDefaultSettings()
