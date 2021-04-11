@@ -75,6 +75,7 @@ unix {
 		target.path = $$BINDIR
 
         DEFINES += VERSION_TEXT=\"\\\"$${VERSION}\\\"\"
+        DEFINES += PREFIX_PATH=\"\\\"$${PREFIX}\\\"\"
 
 		desktop.path = $$PREFIX/share/applications/
 		desktop.files = "org.cubocore.CoreTerminal.desktop"

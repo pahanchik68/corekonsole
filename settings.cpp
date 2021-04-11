@@ -91,7 +91,7 @@ void settings::setDefaultSettings()
         monoFont = QFont("monospace", 9);
     }
     cSetting->setValue("CoreTerminal/Font", monoFont);
-    cSetting->setValue("CoreTerminal/Shell", "/usr/bin/bash");
+    cSetting->setValue("CoreTerminal/Shell", QDir(PREFIX_PATH).filePath("bin/bash"));
 	cSetting->setValue("CoreTerminal/Opacity", 70);
 	cSetting->setValue("CoreTerminal/HistorySize", 500);
     cSetting->setValue("CoreTerminal/KeyTab", "linux");

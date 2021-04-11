@@ -19,6 +19,8 @@ if ( CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT )
     set( CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Location for installing the project" FORCE )
 endif()
 
+add_compile_definitions(PREFIX_PATH="${CMAKE_INSTALL_PREFIX}")
+
 find_package ( Qt5Widgets REQUIRED )
 find_package ( Qt5Core REQUIRED )
 find_package ( Qt5Gui REQUIRED )
