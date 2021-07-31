@@ -35,6 +35,10 @@
 #include <cprime/themefunc.h>
 #include <cprime/filefunc.h>
 
+#include <sys/types.h> // getpwuid()
+#include <pwd.h>       // getpwuid()
+#include <unistd.h>    // getuid()
+
 #include "settings.h"
 
 settings::settings()
@@ -65,6 +69,7 @@ settings::~settings()
 
 void settings::setDefaultSettings()
 {
+
     cSetting->setValue("CoreApps/KeepActivities", true);
     cSetting->setValue("CoreApps/EnableExperimental", false);
     cSetting->setValue("CoreApps/AutoDetect", true);
@@ -91,7 +96,11 @@ void settings::setDefaultSettings()
         monoFont = QFont("monospace", 9);
     }
     cSetting->setValue("CoreTerminal/Font", monoFont);
-    cSetting->setValue("CoreTerminal/Shell", QDir(PREFIX_PATH).filePath("bin/bash"));
+
+	struct passwd *pwent;
+	pwent = getpwuid(getuid());
+	cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
+
 	cSetting->setValue("CoreTerminal/Opacity", 70);
 	cSetting->setValue("CoreTerminal/HistorySize", 500);
     cSetting->setValue("CoreTerminal/KeyTab", "linux");
