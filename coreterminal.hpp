@@ -54,8 +54,7 @@ private:
     int             uiMode;
     settings        *smi;
     QSize           listViewIconSize;
-    int             terminalOpacity, terminalCursorShape, terminalHistorySize;
-    QFont           terminalFont;
+    int             terminalOpacity, terminalCursorShape, terminalHistorySize, terminalFontSize;
     QString         terminalShell, terminalKeyTab, terminalColorScheme;
 
 	void loadSettings();

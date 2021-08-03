@@ -40,6 +40,7 @@
 #include <unistd.h>    // getuid()
 
 #include "settings.h"
+#include "ctermwidget.hpp"
 
 settings::settings()
 {
@@ -87,25 +88,44 @@ void settings::setDefaultSettings()
 
     // App specific settings
     // Add system font to CoreTerminal
-    QFont monoFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    cSetting->setValue("CoreTerminal/FontSize", 9);
 
-    if ( not monoFont.family().count() )
-        monoFont = QFont("monospace", 9);
+    QStringList cs = QTermWidget::availableColorSchemes();
+    QString colorScheme;
 
-    if (monoFont.styleHint() != QFont::Monospace) {
-        monoFont = QFont("monospace", 9);
+    Q_FOREACH (QString schema, cs) {
+        if(QString::compare(schema, "WhiteOnBlack", Qt::CaseInsensitive)){
+            colorScheme = schema;
+        }
     }
-    cSetting->setValue("CoreTerminal/Font", monoFont);
+
+    if(colorScheme.isEmpty()){
+        colorScheme = "WhiteOnBlack";
+    }
+
+    QStringList kt = QTermWidget::availableColorSchemes();
+    QString keyTab;
+
+    Q_FOREACH (QString tab, kt) {
+        if(QString::compare(keyTab, "linux", Qt::CaseInsensitive)){
+            keyTab = tab;
+        }
+    }
+
+    if(keyTab.isEmpty()){
+        keyTab = "linux";
+    }
+
+    qDebug()<< cs, kt;
 
 	struct passwd *pwent;
 	pwent = getpwuid(getuid());
 	cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
-
 	cSetting->setValue("CoreTerminal/Opacity", 70);
 	cSetting->setValue("CoreTerminal/HistorySize", 500);
-    cSetting->setValue("CoreTerminal/KeyTab", "linux");
+    cSetting->setValue("CoreTerminal/KeyTab", keyTab);
     cSetting->setValue("CoreTerminal/CursorShape", 0);
-	cSetting->setValue("CoreTerminal/ColorScheme", "WhiteOnBlack");
+    cSetting->setValue("CoreTerminal/ColorScheme", colorScheme);
 
 	cSetting->sync();
 }

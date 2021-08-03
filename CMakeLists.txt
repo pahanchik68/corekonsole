@@ -12,7 +12,7 @@ add_compile_definitions(VERSION_TEXT="${PROJECT_VERSION}")
 set( CMAKE_CXX_STANDARD 17 )
 set( CMAKE_INCLUDE_CURRENT_DIR ON )
 set( CMAKE_AUTOMOC ON )
-set( CMAKE_BUILD_TYPE Release )
+#set( CMAKE_BUILD_TYPE Release )
 
 add_definitions ( -Wall )
 if ( CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT )

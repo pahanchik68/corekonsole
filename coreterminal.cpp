@@ -75,7 +75,7 @@ CoreTerminal::~CoreTerminal()
 
 void CoreTerminal::loadSettings()
 {
-    terminalFont = smi->getValue("CoreTerminal", "Font");
+    terminalFontSize = smi->getValue("CoreTerminal", "FontSize");
     terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
     terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
     terminalKeyTab = QString(smi->getValue("CoreTerminal", "KeyTab"));
@@ -92,6 +92,15 @@ void CoreTerminal::setSettings()
 		setAttribute( Qt::WA_TranslucentBackground );
 		setStyleSheet( "#base { background-color: palette(Window); }" );
 	}
+
+    QFont terminalFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+
+    if ( not terminalFont.family().count() )
+        terminalFont = QFont("monospace", terminalFontSize);
+
+    if (terminalFont.styleHint() != QFont::Monospace) {
+        terminalFont = QFont("monospace", terminalFontSize);
+    }
 
 	Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
 		ctw->setColorScheme(terminalColorScheme);
