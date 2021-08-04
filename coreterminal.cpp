@@ -60,7 +60,7 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
          globalObj::watcher()->addPath( smi->defaultSettingsFilePath());
     }
 
-	setSettings();
+//	setSettings();
 	connect( globalObj::watcher(), SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 }
 
@@ -75,47 +75,7 @@ CoreTerminal::~CoreTerminal()
 
 void CoreTerminal::loadSettings()
 {
-    terminalFontSize = smi->getValue("CoreTerminal", "FontSize");
-    terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
-    terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
-    terminalKeyTab = QString(smi->getValue("CoreTerminal", "KeyTab"));
-    terminalShell = QString(smi->getValue("CoreTerminal", "Shell"));
-    terminalCursorShape = smi->getValue("CoreTerminal", "CursorShape");
-    terminalColorScheme = QString(smi->getValue("CoreTerminal", "ColorScheme"));
     uiMode = smi->getValue("CoreApps", "UIMode");
-    listViewIconSize = smi->getValue("CoreApps", "ListViewIconSize");
-}
-
-void CoreTerminal::setSettings()
-{
-	if (terminalOpacity < 100 ) {
-		setAttribute( Qt::WA_TranslucentBackground );
-		setStyleSheet( "#base { background-color: palette(Window); }" );
-	}
-
-    QFont terminalFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-
-    if ( not terminalFont.family().count() )
-        qDebug()<< "family"<< terminalFont;
-        terminalFont = QFont("monospace", terminalFontSize);
-
-    if (terminalFont.styleHint() != QFont::Monospace) {
-        qDebug()<< "styleHint"<< terminalFont;
-        terminalFont = QFont("monospace", terminalFontSize);
-    }
-
-    qDebug()<< "keyTab"<< terminalFont;
-
-	Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
-		ctw->setColorScheme(terminalColorScheme);
-		ctw->setKeyBindings(terminalKeyTab);
-		ctw->setTerminalFont(terminalFont);
-		ctw->setTerminalOpacity( 1.0 * terminalOpacity / 100 );
-		ctw->setHistorySize(terminalHistorySize);
-		#ifndef OLD_QTERMWIDGET
-			ctw->setKeyboardCursorShape( (QTermWidget::KeyboardCursorShape)terminalCursorShape );
-		#endif
-	}
 }
 
 void CoreTerminal::createGUI()
@@ -275,11 +235,6 @@ void CoreTerminal::setWindowProperties()
     setWindowTitle( "CoreTerminal" );
     setWindowIcon( QIcon::fromTheme( "org.cubocore.CoreTerminal" ) );
 
-    if (terminalOpacity < 100 ) {
-        setAttribute( Qt::WA_TranslucentBackground );
-        setStyleSheet( "#base { background-color: palette(Window); }" );
-    }
-
     resize( 800, 500 );
 
     if (uiMode != 0) {
@@ -308,7 +263,6 @@ void CoreTerminal::openFMgr()
 void CoreTerminal::reloadSettings()
 {
     loadSettings();
-	setSettings();
 }
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent )
@@ -339,7 +293,5 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 		}
     }
 
-//    smi->setValue("CoreTerminal", "Geometry", geometry() );
-//    smi->setValue("CoreTerminal", "Maximized", isMaximized() );
     cEvent->accept();
 }

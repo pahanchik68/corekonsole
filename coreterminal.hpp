@@ -53,12 +53,8 @@ public :
 private:
     int             uiMode;
     settings        *smi;
-    QSize           listViewIconSize;
-    int             terminalOpacity, terminalCursorShape, terminalHistorySize, terminalFontSize;
-    QString         terminalShell, terminalKeyTab, terminalColorScheme;
 
-	void loadSettings();
-	void setSettings();
+    void loadSettings();
 	void createGUI();
 	void startTerminal();
 	void setupActions();
