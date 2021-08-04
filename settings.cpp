@@ -122,8 +122,7 @@ void settings::setDefaultSettings()
 
 	struct passwd *pwent;
 	pwent = getpwuid(getuid());
-	cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
-	cSetting->setValue("CoreTerminal/Opacity", 70);
+    cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
 	cSetting->setValue("CoreTerminal/HistorySize", 500);
     cSetting->setValue("CoreTerminal/KeyTab", keyTab);
     cSetting->setValue("CoreTerminal/CursorShape", 0);
