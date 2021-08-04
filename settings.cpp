@@ -94,29 +94,31 @@ void settings::setDefaultSettings()
     QString colorScheme;
 
     Q_FOREACH (QString schema, cs) {
-        if(QString::compare(schema, "WhiteOnBlack", Qt::CaseInsensitive)){
+        if(schema == "Linux"){
             colorScheme = schema;
+            qDebug()<< "colorScheme"<< colorScheme;
         }
     }
 
     if(colorScheme.isEmpty()){
-        colorScheme = "WhiteOnBlack";
+        colorScheme = "Linux";
     }
 
     QStringList kt = QTermWidget::availableColorSchemes();
     QString keyTab;
 
     Q_FOREACH (QString tab, kt) {
-        if(QString::compare(keyTab, "linux", Qt::CaseInsensitive)){
+        if(keyTab == "Linux"){
             keyTab = tab;
+            qDebug()<< "keyTab"<< keyTab;
         }
     }
 
     if(keyTab.isEmpty()){
-        keyTab = "linux";
+        keyTab = "Linux";
     }
 
-    qDebug()<< cs, kt;
+    qDebug()<< colorScheme<< keyTab;
 
 	struct passwd *pwent;
 	pwent = getpwuid(getuid());

@@ -96,11 +96,15 @@ void CoreTerminal::setSettings()
     QFont terminalFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
 
     if ( not terminalFont.family().count() )
+        qDebug()<< "family"<< terminalFont;
         terminalFont = QFont("monospace", terminalFontSize);
 
     if (terminalFont.styleHint() != QFont::Monospace) {
+        qDebug()<< "styleHint"<< terminalFont;
         terminalFont = QFont("monospace", terminalFontSize);
     }
+
+    qDebug()<< "keyTab"<< terminalFont;
 
 	Q_FOREACH( CTermWidget *ctw, findChildren<CTermWidget *>() ) {
 		ctw->setColorScheme(terminalColorScheme);
