@@ -97,7 +97,7 @@ void CTermWidget::basicInit()
 	setFlowControlEnabled( true );
 	setFlowControlWarningEnabled( true );
 
-    setTerminalOpacity(100);
+	setTerminalOpacity(1); /* Opacity range is 0 to 1 */
 
 	/* Actions */
 	copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );

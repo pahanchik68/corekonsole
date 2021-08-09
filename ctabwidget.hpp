@@ -52,6 +52,7 @@ private:
     void loadSettings();
 
 public slots:
+	bool newTerminalWindow();
 	int newTerminal();
 	int newTerminal( QString, QString cmd );
 	int newTerminalCWD();

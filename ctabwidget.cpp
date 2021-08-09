@@ -32,6 +32,7 @@
 #include <QClipboard>
 #include <QHBoxLayout>
 #include <QDebug>
+#include <QProcess>
 
 #include <cprime/filefunc.h>
 
@@ -109,7 +110,16 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 void CTabWidget::loadSettings()
 {
     toolbarIconSize = smi->getValue("CoreApps", "ToolsIconSize");
-    uiMode = smi->getValue("CoreApps", "UIMode");
+	uiMode = smi->getValue("CoreApps", "UIMode");
+}
+
+bool CTabWidget::newTerminalWindow()
+{
+	QString program = qApp->arguments().at(0);
+	CTermWidget *curTerm = qobject_cast<CTermWidget *>( currentWidget() );
+	QString cwd = curTerm->currentWorkingDirectory();
+
+	return QProcess::startDetached(program, {"--working-directory", cwd}, cwd);
 }
 
 void CTabWidget::renameTab( QString text, int idx ) {

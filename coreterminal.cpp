@@ -170,7 +170,7 @@ void CoreTerminal::setupActions()
     QAction *newTermAct = new QAction( "&New Terminal", this );
     newTermAct->setShortcuts( QList<QKeySequence>() << tr( "Ctrl+Shift+N" ) );
 
-    connect( newTermAct, SIGNAL( triggered() ), TabWidget, SLOT( newTerminal() ) );
+	connect( newTermAct, SIGNAL( triggered() ), TabWidget, SLOT( newTerminalWindow() ) );
     addAction( newTermAct );
 
     // New Terminal in the current  directory
