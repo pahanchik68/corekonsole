@@ -30,15 +30,13 @@
 #include <QFileInfo>
 #include <QMenu>
 #include <QProcessEnvironment>
-#include <QFont>
-#include <QFontDatabase>
 
 #include "global.hpp"
 #include "ctermwidget.hpp"
 
 CTermWidget::CTermWidget(QWidget *parent, const QString &wDir, const QString &cmd)
 	: QTermWidget( 0, parent )
-    , smi(new settings)
+	, smi(new settings)
 {
 	basicInit();
 
@@ -59,45 +57,30 @@ CTermWidget::CTermWidget(QWidget *parent, const QString &wDir, const QString &cm
 
 void CTermWidget::basicInit()
 {
-    loadSettings();
+	loadSettings();
 
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 	procEnv.insert( "TERM", "xterm-256color" );
 	setEnvironment( procEnv.toStringList() );
 
-    setColorScheme(terminalColorScheme);
-    setKeyBindings(terminalKeyTab);
+	setColorScheme(terminalColorScheme);
+	setKeyBindings(terminalKeyTab);
+
 	setScrollBarPosition( QTermWidget::ScrollBarRight );
 
-    QFont terminalFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-
-    if ( not terminalFont.family().count() ){
-        qDebug()<< "family"<< terminalFont;
-        terminalFont = QFont("monospace", terminalFontSize);
-    }
-
-    if (terminalFont.styleHint() != QFont::Monospace) {
-        qDebug()<< "styleHint"<< terminalFont;
-        terminalFont = QFont("monospace", terminalFontSize);
-    }
-
-    qDebug()<< "keyTab"<< terminalFont;
-
-    setTerminalFont(terminalFont);
-    setHistorySize(terminalHistorySize);
-
-    #ifndef OLD_QTERMWIDGET
-        setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )( int )smi->getValue( "CoreTerminal", "CursorShape" ) );
-    #endif
-
-    setShellProgram(terminalShell);
+	setTerminalFont(terminalFont);
+	setHistorySize(terminalHistorySize);
+	#ifndef OLD_QTERMWIDGET
+		setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )( int )smi->getValue( "CoreTerminal", "CursorShape" ) );
+	#endif
+	setShellProgram(terminalShell);
 
 	setMotionAfterPasting( 2 );
 	setFlowControlEnabled( true );
 	setFlowControlWarningEnabled( true );
 
-	setTerminalOpacity(1); /* Opacity range is 0 to 1 */
+	setTerminalOpacity( 1.0 * terminalOpacity / 100 );
 
 	/* Actions */
 	copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
@@ -127,7 +110,8 @@ QString CTermWidget::currentWorkingDirectory()
 
 void CTermWidget::loadSettings()
 {
-    terminalFontSize = smi->getValue("CoreTerminal", "FontSize");
+    terminalFont = smi->getValue("CoreTerminal", "Font");
+    terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
     terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
     terminalKeyTab = static_cast<QString>(smi->getValue("CoreTerminal", "KeyTab"));
     terminalShell = static_cast<QString>(smi->getValue("CoreTerminal", "Shell"));

@@ -52,9 +52,9 @@ public :
 
 private:
     int             uiMode;
-    settings        *smi;
+	settings        *smi;
 
-    void loadSettings();
+	void loadSettings();
 	void createGUI();
 	void startTerminal();
 	void setupActions();

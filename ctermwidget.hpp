@@ -44,7 +44,9 @@ public:
     QString currentWorkingDirectory();
 
 private:
-    int terminalHistorySize, terminalFontSize;
+    int terminalOpacity;
+    int terminalHistorySize;
+    QFont terminalFont;
     QString terminalShell;
     QString terminalKeyTab;
     QString terminalColorScheme;

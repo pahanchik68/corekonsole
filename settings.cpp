@@ -34,33 +34,34 @@
 
 #include <cprime/themefunc.h>
 #include <cprime/filefunc.h>
+#include <qtermwidget.h>
 
 #include <sys/types.h> // getpwuid()
 #include <pwd.h>       // getpwuid()
 #include <unistd.h>    // getuid()
 
 #include "settings.h"
-#include "ctermwidget.hpp"
 
 settings::settings()
 {
 	defaultSett = QDir(CPrime::Variables::CC_System_ConfigDir()).filePath("coreapps/coreapps.conf");
 
-    // set some default settings that are user specific
-    if (!QFileInfo::exists(defaultSett)) {
-        cSetting = new QSettings("coreapps", "coreapps");
-        qDebug() << "Settings file " << cSetting->fileName();
+	// set some default settings that are user specific
+	if (!QFileInfo::exists(defaultSett)) {
+		cSetting = new QSettings("coreapps", "coreapps");
+		qDebug() << "Settings file " << cSetting->fileName();
 
-        CPrime::FileUtils::setupFolder(CPrime::FolderSetup::ConfigFolder);
+		CPrime::FileUtils::setupFolder(CPrime::FolderSetup::ConfigFolder);
 
-        setDefaultSettings();
-    } else {
-        cSetting = new QSettings(defaultSett, QSettings::NativeFormat);
-    }
+		setDefaultSettings();
+	} else {
+		cSetting = new QSettings(defaultSett, QSettings::NativeFormat);
+	}
 
 	// Check whether coreterminal settings exists or not
-	if (!cSetting->childGroups().contains("CoreTerminal"))
+	if (!cSetting->childGroups().contains("CoreTerminal")) {
 		setDefaultSettings();
+	}
 }
 
 settings::~settings()
@@ -71,92 +72,86 @@ settings::~settings()
 void settings::setDefaultSettings()
 {
 
-    cSetting->setValue("CoreApps/KeepActivities", true);
-    cSetting->setValue("CoreApps/EnableExperimental", false);
-    cSetting->setValue("CoreApps/AutoDetect", true);
+	cSetting->setValue("CoreApps/KeepActivities", true);
+	cSetting->setValue("CoreApps/EnableExperimental", false);
+	cSetting->setValue("CoreApps/AutoDetect", true);
 
-    if (autoUIMode() == 2) {
-        cSetting->setValue("CoreApps/IconViewIconSize", QSize(56, 56));
-        cSetting->setValue("CoreApps/ListViewIconSize", QSize(48, 48));
-        cSetting->setValue("CoreApps/ToolsIconSize", QSize(48, 48));
-    } else {
-        cSetting->setValue("CoreApps/IconViewIconSize", QSize(48, 48));
-        cSetting->setValue("CoreApps/ListViewIconSize", QSize(32, 32));
-        cSetting->setValue("CoreApps/ToolsIconSize", QSize(24, 24));
-    }
+	if (autoUIMode() == 2) {
+		cSetting->setValue("CoreApps/IconViewIconSize", QSize(56, 56));
+		cSetting->setValue("CoreApps/ListViewIconSize", QSize(48, 48));
+		cSetting->setValue("CoreApps/ToolsIconSize", QSize(48, 48));
+	} else {
+		cSetting->setValue("CoreApps/IconViewIconSize", QSize(48, 48));
+		cSetting->setValue("CoreApps/ListViewIconSize", QSize(32, 32));
+		cSetting->setValue("CoreApps/ToolsIconSize", QSize(24, 24));
+	}
 
 
-    // App specific settings
-    // Add system font to CoreTerminal
-    cSetting->setValue("CoreTerminal/FontSize", 9);
+	// App specific settings
+	// Add system font to CoreTerminal
+	QFont monoFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
 
-    QStringList cs = QTermWidget::availableColorSchemes();
-    QString colorScheme;
+	if (not monoFont.family().count()) {
+		monoFont = QFont("monospace", 9);
+	}
 
-    Q_FOREACH (QString schema, cs) {
-        if(schema == "Linux"){
-            colorScheme = schema;
-            qDebug()<< "colorScheme"<< colorScheme;
-        }
-    }
+	if (monoFont.styleHint() != QFont::Monospace) {
+		monoFont = QFont("monospace", 9);
+	}
 
-    if(colorScheme.isEmpty()){
-        colorScheme = "Linux";
-    }
+	cSetting->setValue("CoreTerminal/Font", monoFont);
 
-    QStringList kt = QTermWidget::availableColorSchemes();
-    QString keyTab;
+	QStringList cs = QTermWidget::availableColorSchemes();
+	QString colorScheme = "Linux";
+	if (cs.contains("WhiteOnBlack", Qt::CaseInsensitive)) {
+		colorScheme = "WhiteOnBlack";
+	}
 
-    Q_FOREACH (QString tab, kt) {
-        if(keyTab == "Linux"){
-            keyTab = tab;
-            qDebug()<< "keyTab"<< keyTab;
-        }
-    }
-
-    if(keyTab.isEmpty()){
-        keyTab = "Linux";
-    }
-
-    qDebug()<< colorScheme<< keyTab;
+	QStringList kt = QTermWidget::availableKeyBindings();
+	QString keyTab = "default";
+	if (kt.contains("default", Qt::CaseInsensitive)) {
+		keyTab = "default";
+	}
 
 	struct passwd *pwent;
 	pwent = getpwuid(getuid());
-    cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
+	cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
+
+	cSetting->setValue("CoreTerminal/Opacity", 100);
 	cSetting->setValue("CoreTerminal/HistorySize", 500);
-    cSetting->setValue("CoreTerminal/KeyTab", keyTab);
-    cSetting->setValue("CoreTerminal/CursorShape", 0);
-    cSetting->setValue("CoreTerminal/ColorScheme", colorScheme);
+	cSetting->setValue("CoreTerminal/KeyTab", keyTab);
+	cSetting->setValue("CoreTerminal/CursorShape", 0);
+	cSetting->setValue("CoreTerminal/ColorScheme", colorScheme);
 
 	cSetting->sync();
 }
 
 int settings::autoUIMode() const
 {
-    int formFactor = CPrime::ThemeFunc::getFormFactor();
-    int touchMode = CPrime::ThemeFunc::getTouchMode();
+	int formFactor = CPrime::ThemeFunc::getFormFactor();
+	int touchMode = CPrime::ThemeFunc::getTouchMode();
 
-    if (formFactor == 2) {
-        return 2; // Mobile
-    } else if (formFactor == 1 && touchMode == 1) {
-        return 1; // Tablet
-    } else {
-        return 0; // Desktop
-    }
+	if (formFactor == 2) {
+		return 2; // Mobile
+	} else if (formFactor == 1 && touchMode == 1) {
+		return 1; // Tablet
+	} else {
+		return 0; // Desktop
+	}
 }
 
 settings::cProxy settings::getValue(const QString &appName, const QString &key,
                                     const QVariant &defaultValue)
 {
-    if (appName == "CoreApps" && key == "UIMode") { // Wants to get CoreApps/UIMode
-        // Check whether CoreApps/AutoDetect is On
+	if (appName == "CoreApps" && key == "UIMode") { // Wants to get CoreApps/UIMode
+		// Check whether CoreApps/AutoDetect is On
 		bool isAutoDetect = cSetting->value("CoreApps/AutoDetect").toBool();
 
-        if (isAutoDetect)
-            return cProxy { cSetting, "Dummy", autoUIMode() };
-    }
+		if (isAutoDetect)
+			return cProxy { cSetting, "Dummy", autoUIMode() };
+	}
 
-    return cProxy{ cSetting, appName + "/" + key, defaultValue };
+	return cProxy{ cSetting, appName + "/" + key, defaultValue };
 }
 
 QString settings::defaultSettingsFilePath() const

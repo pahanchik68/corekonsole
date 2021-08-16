@@ -110,7 +110,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 void CTabWidget::loadSettings()
 {
     toolbarIconSize = smi->getValue("CoreApps", "ToolsIconSize");
-	uiMode = smi->getValue("CoreApps", "UIMode");
+    uiMode = smi->getValue("CoreApps", "UIMode");
 }
 
 bool CTabWidget::newTerminalWindow()

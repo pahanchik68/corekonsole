@@ -60,7 +60,6 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
          globalObj::watcher()->addPath( smi->defaultSettingsFilePath());
     }
 
-//	setSettings();
 	connect( globalObj::watcher(), SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
 }
 
@@ -75,7 +74,7 @@ CoreTerminal::~CoreTerminal()
 
 void CoreTerminal::loadSettings()
 {
-    uiMode = smi->getValue("CoreApps", "UIMode");
+	uiMode = smi->getValue("CoreApps", "UIMode");
 }
 
 void CoreTerminal::createGUI()
@@ -235,6 +234,11 @@ void CoreTerminal::setWindowProperties()
     setWindowTitle( "CoreTerminal" );
     setWindowIcon( QIcon::fromTheme( "org.cubocore.CoreTerminal" ) );
 
+//    if (terminalOpacity < 100 ) {
+//        setAttribute( Qt::WA_TranslucentBackground );
+//        setStyleSheet( "#base { background-color: palette(Window); }" );
+//    }
+
     resize( 800, 500 );
 
     if (uiMode != 0) {
@@ -262,7 +266,7 @@ void CoreTerminal::openFMgr()
 
 void CoreTerminal::reloadSettings()
 {
-    loadSettings();
+	loadSettings();
 }
 
 void CoreTerminal::closeEvent( QCloseEvent *cEvent )
@@ -293,5 +297,7 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 		}
     }
 
+//    smi->setValue("CoreTerminal", "Geometry", geometry() );
+//    smi->setValue("CoreTerminal", "Maximized", isMaximized() );
     cEvent->accept();
 }
