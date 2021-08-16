@@ -50,6 +50,7 @@ private:
     QString terminalShell;
     QString terminalKeyTab;
     QString terminalColorScheme;
+	QString termEnv;
     settings        *smi;
 
     void loadSettings();

@@ -122,6 +122,7 @@ void settings::setDefaultSettings()
 	cSetting->setValue("CoreTerminal/KeyTab", keyTab);
 	cSetting->setValue("CoreTerminal/CursorShape", 0);
 	cSetting->setValue("CoreTerminal/ColorScheme", colorScheme);
+	cSetting->setValue("CoreTerminal/TERM", "xterm-256color");
 
 	cSetting->sync();
 }

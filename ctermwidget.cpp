@@ -61,7 +61,10 @@ void CTermWidget::basicInit()
 
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
-	procEnv.insert( "TERM", "xterm-256color" );
+	if (!termEnv.count()) {
+		termEnv = "xterm-256color";
+	}
+	procEnv.insert( "TERM", termEnv );
 	setEnvironment( procEnv.toStringList() );
 
 	setColorScheme(terminalColorScheme);
@@ -116,6 +119,7 @@ void CTermWidget::loadSettings()
     terminalKeyTab = static_cast<QString>(smi->getValue("CoreTerminal", "KeyTab"));
     terminalShell = static_cast<QString>(smi->getValue("CoreTerminal", "Shell"));
     terminalColorScheme = static_cast<QString>(smi->getValue("CoreTerminal", "ColorScheme"));
+	termEnv = smi->getValue("CoreTerminal", "TERM");
 }
 
 void CTermWidget::handleFSWSignals( QString )
