@@ -119,7 +119,7 @@ void CTermWidget::loadSettings()
     terminalKeyTab = static_cast<QString>(smi->getValue("CoreTerminal", "KeyTab"));
     terminalShell = static_cast<QString>(smi->getValue("CoreTerminal", "Shell"));
     terminalColorScheme = static_cast<QString>(smi->getValue("CoreTerminal", "ColorScheme"));
-	termEnv = smi->getValue("CoreTerminal", "TERM");
+    termEnv = static_cast<QString>(smi->getValue("CoreTerminal", "TERM"));
 }
 
 void CTermWidget::handleFSWSignals( QString )
