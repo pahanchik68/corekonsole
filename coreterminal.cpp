@@ -37,6 +37,7 @@
 
 #include <cprime/appopenfunc.h>
 #include <cprime/variables.h>
+#include <cprime/themefunc.h>
 
 #include "global.hpp"
 #include "ctabwidget.hpp"
@@ -187,14 +188,14 @@ void CoreTerminal::setupActions()
     addAction( clearTermAct );
 
     // Copy Selection
-    QAction *copyAct = new QAction( QIcon( ":/icons/edit-copy.png" ), "&Copy", this );
+    QAction *copyAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-copy-symbolic", "edit-copy", "edit-copy" ), "&Copy", this );
     copyAct->setShortcut( tr( "Ctrl+Shift+C" ) );
 
     connect( copyAct, SIGNAL( triggered() ), TabWidget, SLOT( copyToClipboard() ) );
     addAction( copyAct );
 
     // Paste Clipboard
-    QAction *pasteAct = new QAction( QIcon( ":/icons/edit-paste.png" ), "&Paste", this );
+    QAction *pasteAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-paste-symbolic", "edit-paste", "edit-paste" ), "&Paste", this );
     pasteAct->setShortcut( tr( "Ctrl+Shift+V" ) );
 
     connect( pasteAct, SIGNAL( triggered() ), TabWidget, SLOT( pasteClipboard() ) );

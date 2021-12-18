@@ -30,6 +30,8 @@
 #include <QFileInfo>
 #include <QMenu>
 #include <QProcessEnvironment>
+#include <cprime/themefunc.h>
+
 
 #include "global.hpp"
 #include "ctermwidget.hpp"
@@ -86,19 +88,19 @@ void CTermWidget::basicInit()
 	setTerminalOpacity( 1.0 * terminalOpacity / 100 );
 
 	/* Actions */
-	copyAct = new QAction( QIcon::fromTheme( "edit-copy" ), "Copy", this );
+    copyAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-copy-symbolic", "edit-copy", "edit-copy" ), "Copy", this );
 	connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
 
-	pasteSelAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Selection", this );
+    pasteSelAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-paste-symbolic", "edit-paste", "edit-paste" ), "Paste Selection", this );
 	connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
 
-	pasteClipAct = new QAction( QIcon::fromTheme( "edit-paste" ), "Paste Clipboard", this );
+    pasteClipAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-paste-symbolic", "edit-paste", "edit-paste" ), "Paste Clipboard", this );
 	connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
 
-	clearAct = new QAction( QIcon::fromTheme( "edit-clear" ), "Clear Terminal", this );
+    clearAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-clear-symbolic", "edit-clear", "edit-clear" ), "Clear Terminal", this );
 	connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
 
-	searchAct = new QAction( QIcon::fromTheme( "edit-find" ), "Search Terminal", this );
+    searchAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-find-symbolic", "edit-find", "edit-find" ), "Search Terminal", this );
 	connect( searchAct, SIGNAL( triggered() ), this, SLOT( toggleShowSearchBar() ) );
 
 	setContextMenuPolicy( Qt::CustomContextMenu );

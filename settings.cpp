@@ -129,16 +129,13 @@ void settings::setDefaultSettings()
 
 int settings::autoUIMode() const
 {
-	int formFactor = CPrime::ThemeFunc::getFormFactor();
-	int touchMode = CPrime::ThemeFunc::getTouchMode();
-
-	if (formFactor == 2) {
-		return 2; // Mobile
-	} else if (formFactor == 1 && touchMode == 1) {
-		return 1; // Tablet
-	} else {
-		return 0; // Desktop
-	}
+    if (CPrime::ThemeFunc::getFormFactor() == CPrime::FormFactor::Mobile) {
+        return 2; // Mobile
+    } else if (CPrime::ThemeFunc::getFormFactor() == CPrime::FormFactor::Tablet &&  CPrime::ThemeFunc::getTouchMode() == true) {
+        return 1; // Tablet
+    } else {
+        return 0; // Desktop
+    }
 }
 
 settings::cProxy settings::getValue(const QString &appName, const QString &key,

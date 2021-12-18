@@ -35,6 +35,7 @@
 #include <QProcess>
 
 #include <cprime/filefunc.h>
+#include <cprime/themefunc.h>
 
 #include "global.hpp"
 #include "ctermwidget.hpp"
@@ -64,7 +65,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 
 	/* New tab button */
 	QToolButton *newTabBtn = new QToolButton();
-	newTabBtn->setIcon( QIcon::fromTheme( "tab-new" ) );
+    newTabBtn->setIcon( CPrime::ThemeFunc::themeIcon( "utilities-terminal-symbolic", "utilities-terminal", "utilities-terminal" ) );
 	newTabBtn->setIconSize(toolbarIconSize);
 	newTabBtn->setAutoRaise( true );
 	newTabBtn->setFocusPolicy( Qt::NoFocus );
@@ -72,7 +73,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 
 	/* Search button */
 	QToolButton *searchBtn = new QToolButton();
-	searchBtn->setIcon( QIcon::fromTheme( "edit-find" ) );
+    searchBtn->setIcon( CPrime::ThemeFunc::themeIcon( "edit-find-symbolic", "edit-find", "edit-find" ) );
 	searchBtn->setIconSize(toolbarIconSize);
 	searchBtn->setAutoRaise( true );
 	searchBtn->setFocusPolicy( Qt::NoFocus );
@@ -80,7 +81,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 
 	/* New Serial terminal */
 	QToolButton *serialTermBtn = new QToolButton();
-	serialTermBtn->setIcon( QIcon::fromTheme( "network-connect" ) );
+    serialTermBtn->setIcon( CPrime::ThemeFunc::themeIcon( "network-wired-symbolic", "network-wired", "network-wired" ) );
 	serialTermBtn->setIconSize(toolbarIconSize);
 	serialTermBtn->setAutoRaise( true );
 	serialTermBtn->setFocusPolicy( Qt::NoFocus );
@@ -144,7 +145,7 @@ int CTabWidget::newTerminal() {
 	CTermWidget *widget = new CTermWidget( this );
 	widget->setFocusPolicy( Qt::StrongFocus );
 
-	int idx = addTab( widget, QIcon::fromTheme( "utilities-terminal" ), "" );
+    int idx = addTab( widget, CPrime::ThemeFunc::themeIcon( "utilities-terminal-symbolic", "utilities-terminal", "utilities-terminal" ), "" );
 	connect( widget, SIGNAL( finished() ), this, SLOT( closeTab() ) );
 
 	#ifndef OLD_QTERMWIDGET
@@ -167,7 +168,7 @@ int CTabWidget::newTerminal( QString wDir, QString cmd ) {
 	CTermWidget *widget = new CTermWidget( this, wDir, cmd );
 	widget->setFocusPolicy( Qt::StrongFocus );
 
-	int idx = addTab( widget, QIcon::fromTheme( "utilities-terminal" ), "" );
+    int idx = addTab( widget, CPrime::ThemeFunc::themeIcon( "utilities-terminal-symbolic", "utilities-terminal", "eutilities-terminal" ), "" );
 	connect( widget, SIGNAL( finished() ), this, SLOT( closeTab() ) );
 
 	#ifndef OLD_QTERMWIDGET
@@ -198,7 +199,7 @@ int CTabWidget::newSerialTerm()
 	CSerialTermWidget *sterm = new CSerialTermWidget(this);
 	sterm->setFocusPolicy(Qt::StrongFocus);
 
-	int idx = addTab(sterm, QIcon::fromTheme("utilities-terminal"), sterm->title());
+    int idx = addTab(sterm, CPrime::ThemeFunc::themeIcon( "network-wired-symbolic", "network-wired", "network-wired" ), sterm->title());
 	connect(sterm, &CSerialTermWidget::titleChanged, [=]() {
 		renameTab(sterm->title(), idx);
 	});
@@ -279,7 +280,6 @@ void CTabWidget::closeTab() {
 }
 
 void CTabWidget::toggleSearch() {
-
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->toggleShowSearchBar();
 }
