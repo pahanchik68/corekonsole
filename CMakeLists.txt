@@ -1,5 +1,5 @@
 project( coreterminal )
-cmake_minimum_required( VERSION 3.8 )
+cmake_minimum_required( VERSION 3.16 )
 
 set( PROJECT_VERSION 4.3.0 )
 set( PROJECT_VERSION_MAJOR 4 )
