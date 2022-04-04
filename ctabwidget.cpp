@@ -281,7 +281,9 @@ void CTabWidget::closeTab() {
 
 void CTabWidget::toggleSearch() {
 	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
-	widget->toggleShowSearchBar();
+    if(widget != nullptr){
+        widget->toggleShowSearchBar();
+    }
 }
 
 void CTabWidget::printSelection( bool selection ) {
