@@ -34,6 +34,10 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QMessageBox>
+#include <QTabBar>
+#include <QFontMetrics>
+#include <QStyle>
+#include <cmath>
 
 #include <cprime/appopenfunc.h>
 #include <cprime/variables.h>
@@ -71,11 +75,15 @@ CoreTerminal::~CoreTerminal()
         if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
     }
 	delete smi;
+	delete fm;
 }
 
 void CoreTerminal::loadSettings()
 {
 	uiMode = smi->getValue("CoreApps", "UIMode");
+
+	QFont terminalFont = smi->getValue("CoreTerminal", "Font");
+	fm = new QFontMetrics(terminalFont);
 }
 
 void CoreTerminal::createGUI()
@@ -240,12 +248,45 @@ void CoreTerminal::setWindowProperties()
 //        setStyleSheet( "#base { background-color: palette(Window); }" );
 //    }
 
-    resize( 800, 500 );
+	int rows = smi->getValue("CoreTerminal", "Rows", 30);
+	int cols = smi->getValue("CoreTerminal", "Columns", 120);
+
+	resize(getWidthByColumn(cols), getHeightByRow(rows));
+
+//    resize( 800, 500 );
 
     if (uiMode != 0) {
         setWindowFlags( windowFlags() );
         setWindowState( windowState() | Qt::WindowMaximized | Qt::WindowActive );
-    }
+	}
+}
+
+/*
+ * @outpaddling
+ * Perfect size =
+ * tabBar->height() +7 for Fusion, +4 for QtCurve, +3 for Windows
+ * tabBar->tabRect(0).height() seems to align:
+ * 36 for Fusion, 33 for QtCurve, 32 for Windows using 12pt font
+ * Also verified with several other styles and font sizes
+ */
+int CoreTerminal::getHeightByRow(int row)
+{
+	return fm->height() * row + TabWidget->tabBar()->tabRect(0).height() + 1;
+}
+
+int CoreTerminal::getWidthByColumn(int column)
+{
+	return fm->averageCharWidth() * column + qApp->style()->pixelMetric(QStyle::PM_ScrollBarExtent) + 2;
+}
+
+int CoreTerminal::getRowsCount()
+{
+	return std::ceil((size().height() - TabWidget->tabBar()->tabRect(0).height() - 1) / fm->height());
+}
+
+int CoreTerminal::getColumnsCount()
+{
+	return std::ceil((1.0 * size().width() - qApp->style()->pixelMetric(QStyle::PM_ScrollBarExtent) - 2) / fm->averageCharWidth());
 }
 
 void CoreTerminal::showHide()
@@ -276,8 +317,7 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 		return;
 
 	QString msg = "Would you like to close %1 tab%2?\nThere might be some process opened right now.";
-	msg = msg.arg((TabWidget->count() > 1) ? QString::number(TabWidget->count()) : "current")
-			.arg((TabWidget->count() > 1) ? "s" : "");
+	msg = msg.arg((TabWidget->count() > 1) ? QString::number(TabWidget->count()) : "current", (TabWidget->count() > 1) ? "s" : "");
 
 	int ret = QMessageBox::question(this, "Close", msg, QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
 	if (ret == QMessageBox::No) {
@@ -297,6 +337,9 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 			st->disconnectPort();
 		}
     }
+
+	smi->setValue("CoreTerminal", "Rows", getRowsCount());
+	smi->setValue("CoreTerminal", "Columns", getColumnsCount());
 
 //    smi->setValue("CoreTerminal", "Geometry", geometry() );
 //    smi->setValue("CoreTerminal", "Maximized", isMaximized() );

@@ -41,6 +41,7 @@ public:
 	explicit CTermWidget( QWidget *parent = nullptr,
 						  const QString &wDir = "",
 						  const QString &cmd = "" );
+	~CTermWidget();
     QString currentWorkingDirectory();
 
 private:

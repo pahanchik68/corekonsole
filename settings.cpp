@@ -133,6 +133,8 @@ void settings::setDefaultSettings()
     cSetting->setValue("CoreTerminal/CursorShape", 0);
     cSetting->setValue("CoreTerminal/ColorScheme", "WhiteOnBlack");
 	cSetting->setValue("CoreTerminal/TERM", "xterm-256color");
+	cSetting->setValue("CoreTerminal/Rows", 30);
+	cSetting->setValue("CoreTerminal/Columns", 120);
 
 
     // CorePDF
@@ -180,6 +182,11 @@ settings::cProxy settings::getValue(const QString &appName, const QString &key,
 	}
 
 	return cProxy{ cSetting, appName + "/" + key, defaultValue };
+}
+
+void settings::setValue(const QString &appName, const QString &key, QVariant value)
+{
+	cSetting->setValue(appName + "/" + key, value);
 }
 
 QString settings::defaultSettingsFilePath() const

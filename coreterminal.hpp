@@ -39,6 +39,7 @@
 class QWidget;
 class QCloseEvent;
 class CTabWidget;
+class QFontMetrics;
 
 class CoreTerminal : public QMainWindow {
 
@@ -53,12 +54,18 @@ public :
 private:
     int             uiMode;
 	settings        *smi;
+	QFontMetrics *fm;
 
 	void loadSettings();
 	void createGUI();
 	void startTerminal();
 	void setupActions();
 	void setWindowProperties();
+
+	int getHeightByRow(int row);
+	int getWidthByColumn(int column);
+	int getRowsCount();
+	int getColumnsCount();
 
 public slots:
 	void showHide();

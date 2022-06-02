@@ -79,6 +79,7 @@ public:
     };
 
     settings::cProxy getValue(const QString &appName, const QString &key, const QVariant &defaultValue = QVariant());
+	void setValue(const QString &appName, const QString &key, QVariant value);
 
 	QString defaultSettingsFilePath() const;
 

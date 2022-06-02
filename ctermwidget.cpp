@@ -57,6 +57,11 @@ CTermWidget::CTermWidget(QWidget *parent, const QString &wDir, const QString &cm
 	setFocus();
 }
 
+CTermWidget::~CTermWidget()
+{
+	delete smi;
+}
+
 void CTermWidget::basicInit()
 {
 	loadSettings();
