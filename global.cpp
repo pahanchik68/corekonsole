@@ -39,3 +39,8 @@ QFileSystemWatcher *globalObj::watcher()
 	m_watcher = new QFileSystemWatcher;
 	return m_watcher;
 }
+
+globalObj::~globalObj()
+{
+	delete m_watcher;
+}

@@ -33,28 +33,26 @@
 #include <QFont>
 #include <QRect>
 
-#include "settings.h"
-
 
 class QWidget;
 class QCloseEvent;
 class CTabWidget;
 class QFontMetrics;
+class settings;
 
 class CoreTerminal : public QMainWindow {
 
 	Q_OBJECT
 
 public :
-	CoreTerminal(QWidget *parent = nullptr);
+	CoreTerminal(settings *s, QWidget *parent = nullptr);
 	~CoreTerminal();
-
-	CTabWidget *TabWidget;
 
 private:
     int             uiMode;
 	settings        *smi;
-	QFontMetrics *fm;
+	CTabWidget *TabWidget{};
+	QFontMetrics *fm{};
 
 	void loadSettings();
 	void createGUI();

@@ -47,4 +47,5 @@
 class globalObj {
 public:
 	static QFileSystemWatcher *watcher();
+	~globalObj();
 };

@@ -36,9 +36,9 @@
 #include "global.hpp"
 #include "ctermwidget.hpp"
 
-CTermWidget::CTermWidget(QWidget *parent, const QString &wDir, const QString &cmd)
+CTermWidget::CTermWidget(settings *s, QWidget *parent, const QString &wDir, const QString &cmd)
 	: QTermWidget( 0, parent )
-	, smi(new settings)
+	, smi(s)
 {
 	basicInit();
 
@@ -52,14 +52,9 @@ CTermWidget::CTermWidget(QWidget *parent, const QString &wDir, const QString &cm
 
 	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
 	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
-	connect( globalObj::watcher(), SIGNAL( directoryChanged( const QString& ) ), this, SLOT( handleFSWSignals( QString ) ) );
+	connect(globalObj::watcher(), &QFileSystemWatcher::directoryChanged, this, &CTermWidget::handleFSWSignals);
 
 	setFocus();
-}
-
-CTermWidget::~CTermWidget()
-{
-	delete smi;
 }
 
 void CTermWidget::basicInit()
@@ -109,7 +104,8 @@ void CTermWidget::basicInit()
 	connect( searchAct, SIGNAL( triggered() ), this, SLOT( toggleShowSearchBar() ) );
 
 	setContextMenuPolicy( Qt::CustomContextMenu );
-	connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
+	connect(this, &QTermWidget::customContextMenuRequested, this, &CTermWidget::showCustomContextMenu);
+//	connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
 }
 
 QString CTermWidget::currentWorkingDirectory()
@@ -129,7 +125,7 @@ void CTermWidget::loadSettings()
     termEnv = static_cast<QString>(smi->getValue("CoreTerminal", "TERM"));
 }
 
-void CTermWidget::handleFSWSignals( QString )
+void CTermWidget::handleFSWSignals(const QString & )
 {
 	if ( QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget() == oldCWD )
 		return;

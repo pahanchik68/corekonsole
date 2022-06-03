@@ -79,7 +79,7 @@ public:
     };
 
     settings::cProxy getValue(const QString &appName, const QString &key, const QVariant &defaultValue = QVariant());
-	void setValue(const QString &appName, const QString &key, QVariant value);
+	void setValue(const QString &appName, const QString &key, const QVariant& value);
 
 	QString defaultSettingsFilePath() const;
 
@@ -87,6 +87,6 @@ private:
     QSettings *cSetting;
 
 	QString defaultSett;
-    int autoUIMode() const;
+    static int autoUIMode() ;
     void setDefaultSettings();
 };

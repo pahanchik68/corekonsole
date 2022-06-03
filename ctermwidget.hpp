@@ -38,10 +38,10 @@ class CTermWidget : public QTermWidget {
     Q_OBJECT
 
 public:
-	explicit CTermWidget( QWidget *parent = nullptr,
+	explicit CTermWidget( settings *s, QWidget *parent = nullptr,
 						  const QString &wDir = "",
 						  const QString &cmd = "" );
-	~CTermWidget();
+
     QString currentWorkingDirectory();
 
 private:
@@ -58,12 +58,12 @@ private:
 
     QString oldCWD;
     void basicInit();
-    QAction *copyAct, *pasteSelAct, *pasteClipAct, *clearAct, *searchAct;
+    QAction *copyAct{}, *pasteSelAct{}, *pasteClipAct{}, *clearAct{}, *searchAct{};
 
 private slots:
-    void handleFSWSignals( QString );
+	void handleFSWSignals( const QString & );
     void showCustomContextMenu( const QPoint & );
 
 Q_SIGNALS:
-    void chDir( QString );
+	void chDir( const QString & );
 };

@@ -36,7 +36,7 @@
 #include <cprime/filefunc.h>
 #include <qtermwidget.h>
 
-#include <sys/types.h> // getpwuid()
+//#include <sys/types.h> // getpwuid()
 #include <pwd.h>       // getpwuid()
 #include <unistd.h>    // getuid()
 
@@ -159,11 +159,11 @@ void settings::setDefaultSettings()
     cSetting->sync();
 }
 
-int settings::autoUIMode() const
+int settings::autoUIMode()
 {
     if (CPrime::ThemeFunc::getFormFactor() == CPrime::FormFactor::Mobile) {
         return 2; // Mobile
-    } else if (CPrime::ThemeFunc::getFormFactor() == CPrime::FormFactor::Tablet &&  CPrime::ThemeFunc::getTouchMode() == true) {
+    } else if (CPrime::ThemeFunc::getFormFactor() == CPrime::FormFactor::Tablet && CPrime::ThemeFunc::getTouchMode()) {
         return 1; // Tablet
     } else {
         return 0; // Desktop
@@ -184,7 +184,7 @@ settings::cProxy settings::getValue(const QString &appName, const QString &key,
 	return cProxy{ cSetting, appName + "/" + key, defaultValue };
 }
 
-void settings::setValue(const QString &appName, const QString &key, QVariant value)
+void settings::setValue(const QString &appName, const QString &key, const QVariant& value)
 {
 	cSetting->setValue(appName + "/" + key, value);
 }

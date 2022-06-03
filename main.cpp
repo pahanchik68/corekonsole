@@ -1,8 +1,8 @@
 /*
 	*
-    * This file is a part of CoreTerminal.
-    * A terminal emulator for C Suite.
-    * Copyright 2019 CuboCore Group
+	* This file is a part of CoreTerminal.
+	* A terminal emulator for C Suite.
+	* Copyright 2019 CuboCore Group
 	*
 
 	*
@@ -33,11 +33,12 @@
 #include <iostream>
 
 #include "coreterminal.hpp"
+#include "settings.h"
 
 
 const char* platform() {
 
-	struct utsname buffer;
+	struct utsname buffer{};
 	uname( &buffer );
 
 	QString Qt4Version = QString( "Powered by Qt " ) + QT_VERSION_STR + " on Linux " + buffer.release;
@@ -53,12 +54,12 @@ int main( int argc, char **argv )
 	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
 	QApplication app( argc, argv );
 
-    // Set application info
-    app.setOrganizationName("CuboCore");
-    app.setApplicationName("CoreTerminal");
-    app.setApplicationVersion(QStringLiteral(VERSION_TEXT));
-    app.setDesktopFileName("org.cubocore.CoreTerminal.desktop");
-    app.setQuitOnLastWindowClosed(true);
+	// Set application info
+	app.setOrganizationName("CuboCore");
+	app.setApplicationName("CoreTerminal");
+	app.setApplicationVersion(QStringLiteral(VERSION_TEXT));
+	app.setDesktopFileName("org.cubocore.CoreTerminal.desktop");
+	app.setQuitOnLastWindowClosed(true);
 
 	for( int i = 1; i < argc; i++ ) {
 		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
@@ -81,8 +82,9 @@ int main( int argc, char **argv )
 		}
 	}
 
-	CoreTerminal Gui;
+	settings smi;
+	CoreTerminal Gui(&smi);
 	Gui.show();
 
 	return app.exec();
-};
+}

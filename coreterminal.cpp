@@ -40,7 +40,6 @@
 #include <cmath>
 
 #include <cprime/appopenfunc.h>
-#include <cprime/variables.h>
 #include <cprime/themefunc.h>
 
 #include "global.hpp"
@@ -51,8 +50,10 @@
 #include "coreterminal.hpp"
 
 
-CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
-  , smi(new settings)
+CoreTerminal::CoreTerminal( settings *s, QWidget *parent )
+	: QMainWindow( parent )
+	, uiMode(0)
+	, smi(s)
 {
     createGUI();
     setupActions();
@@ -65,17 +66,17 @@ CoreTerminal::CoreTerminal( QWidget *parent ) : QMainWindow( parent )
          globalObj::watcher()->addPath( smi->defaultSettingsFilePath());
     }
 
-	connect( globalObj::watcher(), SIGNAL( fileChanged( QString ) ), this, SLOT( reloadSettings() ) );
+	connect(globalObj::watcher(), &QFileSystemWatcher::fileChanged, this, &CoreTerminal::reloadSettings);
 }
 
 CoreTerminal::~CoreTerminal()
 {
-    for( int i = 0; i < TabWidget->count(); i++ ) {
-        CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
-        if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
-    }
-	delete smi;
+//    for( int i = 0; i < TabWidget->count(); i++ ) {
+//        CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
+//		if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
+//    }
 	delete fm;
+	delete TabWidget;
 }
 
 void CoreTerminal::loadSettings()
@@ -89,7 +90,7 @@ void CoreTerminal::loadSettings()
 void CoreTerminal::createGUI()
 {
     /* Our tab widget */
-    TabWidget = new CTabWidget( this );
+	TabWidget = new CTabWidget( smi, this );
     connect( TabWidget, &CTabWidget::changeWindowTitle, this, &QMainWindow::setWindowTitle );
 
     /* Base Layout */
@@ -326,13 +327,13 @@ void CoreTerminal::closeEvent( QCloseEvent *cEvent )
 	}
 
     for( int i = 0; i < TabWidget->count(); i++ ) {
-        CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
+        auto tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 		if (tw) {
 			tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
 			continue;
 		}
 
-		CSerialTermWidget *st = qobject_cast<CSerialTermWidget*>(TabWidget->widget(i));
+		auto st = qobject_cast<CSerialTermWidget*>(TabWidget->widget(i));
 		if (st) {
 			st->disconnectPort();
 		}

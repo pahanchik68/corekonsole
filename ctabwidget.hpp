@@ -41,10 +41,10 @@ class CTabWidget : public QTabWidget {
 	Q_OBJECT
 
 public :
-	CTabWidget( QWidget *parent );
+	CTabWidget(settings *s, QWidget *parent);
+	~CTabWidget();
 
 private:
-    QToolButton    *cBtn;
     int             uiMode;
     QSize           toolbarIconSize;
     settings        *smi;
@@ -54,7 +54,7 @@ private:
 public slots:
 	bool newTerminalWindow();
 	int newTerminal();
-	int newTerminal( QString, QString cmd );
+	int newTerminal(const QString &, const QString &cmd );
 	int newTerminalCWD();
 
 	int newSerialTerm();
@@ -71,7 +71,7 @@ public slots:
 private slots:
 	void closeTab( int );
 	void printSelection( bool );
-	void renameTab( QString text, int idx );
+	void renameTab( const QString &text, int idx );
 	void changeTitle(int index);
 
 Q_SIGNALS:

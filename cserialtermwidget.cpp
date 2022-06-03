@@ -132,7 +132,7 @@ void CSerialTermWidget::on_serialPorts_currentIndexChanged(int index)
 {
 	if (index < 0) return;
 
-	QString str = "";
+	QString str;
 	QVariant data = ui->serialPorts->itemData(index);
 	ui->serialPorts->setEditable(!data.isValid());
 
@@ -155,7 +155,7 @@ void CSerialTermWidget::on_serialPorts_currentTextChanged(const QString &arg1)
 void CSerialTermWidget::closeEvent(QCloseEvent *event)
 {
 	qDebug() << "Closing " << title();
-	if (m_serial->isOpen()) m_serial->close();
+	disconnectPort();
 
 	event->accept();
 }

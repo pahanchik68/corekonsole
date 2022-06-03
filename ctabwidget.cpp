@@ -31,7 +31,6 @@
 #include <QToolButton>
 #include <QClipboard>
 #include <QHBoxLayout>
-#include <QDebug>
 #include <QProcess>
 
 #include <cprime/filefunc.h>
@@ -43,10 +42,11 @@
 
 #include "ctabwidget.hpp"
 
-CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
-  , smi(new settings)
+CTabWidget::CTabWidget(settings *s, QWidget *parent )
+	: QTabWidget( parent )
+	, uiMode(0)
+	, smi(s)
 {
-
     loadSettings();
 
 	setMovable( true );
@@ -58,7 +58,7 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 	setFocusPolicy( Qt::NoFocus );
 	setIconSize(toolbarIconSize);
 
-	connect( this, SIGNAL( tabCloseRequested( int ) ), this, SLOT( closeTab( int ) ) );
+	connect(this, &QTabWidget::tabCloseRequested, this, QOverload<int>::of(&CTabWidget::closeTab));
 	connect(this, &CTabWidget::currentChanged, this, &CTabWidget::changeTitle);
 
 	setTabPosition( QTabWidget::North );
@@ -104,6 +104,13 @@ CTabWidget::CTabWidget( QWidget *parent ) : QTabWidget( parent )
 	setCornerWidget( cornerWidget, Qt::TopRightCorner );
 }
 
+CTabWidget::~CTabWidget()
+{
+	for (int i = 0; i < count(); i++) {
+		closeTab(i);
+	}
+}
+
 
 /**
  * @brief Loads application settings
@@ -117,20 +124,20 @@ void CTabWidget::loadSettings()
 bool CTabWidget::newTerminalWindow()
 {
 	QString program = qApp->arguments().at(0);
-	CTermWidget *curTerm = qobject_cast<CTermWidget *>( currentWidget() );
+	auto curTerm = qobject_cast<CTermWidget *>( currentWidget() );
 	QString cwd = curTerm->currentWorkingDirectory();
 
 	return QProcess::startDetached(program, {"--working-directory", cwd}, cwd);
 }
 
-void CTabWidget::renameTab( QString text, int idx ) {
+void CTabWidget::renameTab(const QString &text, int idx ) {
 
 	emit changeWindowTitle( "CoreTerminal - " + text );
 
     QString tabText = CPrime::FileUtils::baseName( text );
 
     if (uiMode == 2) {
-        tabText = QString::number(idx); ;
+        tabText = QString::number(idx);
     }
     setTabText( idx, tabText );
 }
@@ -142,7 +149,7 @@ void CTabWidget::changeTitle(int index)
 
 int CTabWidget::newTerminal() {
 
-	CTermWidget *widget = new CTermWidget( this );
+	CTermWidget *widget = new CTermWidget( smi, this );
 	widget->setFocusPolicy( Qt::StrongFocus );
 
     int idx = addTab( widget, CPrime::ThemeFunc::themeIcon( "utilities-terminal-symbolic", "utilities-terminal", "utilities-terminal" ), "" );
@@ -163,9 +170,9 @@ int CTabWidget::newTerminal() {
 	return idx;
 }
 
-int CTabWidget::newTerminal( QString wDir, QString cmd ) {
+int CTabWidget::newTerminal( const QString &wDir, const QString& cmd ) {
 
-	CTermWidget *widget = new CTermWidget( this, wDir, cmd );
+	CTermWidget *widget = new CTermWidget( smi, this, wDir, cmd );
 	widget->setFocusPolicy( Qt::StrongFocus );
 
     int idx = addTab( widget, CPrime::ThemeFunc::themeIcon( "utilities-terminal-symbolic", "utilities-terminal", "eutilities-terminal" ), "" );
@@ -213,28 +220,34 @@ int CTabWidget::newSerialTerm()
 
 void CTabWidget::clearTerminal() {
 
-	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
+	auto widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->clear();
 }
 
 void CTabWidget::copyToClipboard() {
 
-	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
+	auto widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->copyClipboard();
 }
 
 void CTabWidget::pasteClipboard() {
 
-	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
+	auto widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->pasteClipboard();
 }
 
 void CTabWidget::closeTab( int tabIndex ) {
 
 	// Disconnect the serial port
-	CSerialTermWidget *sterm = qobject_cast<CSerialTermWidget*>(widget(tabIndex));
-	if (sterm)
+	auto sterm = qobject_cast<CSerialTermWidget*>(widget(tabIndex));
+	if (sterm) {
 		sterm->disconnectPort();
+	}
+
+	auto tw = qobject_cast<CTermWidget*>(widget(tabIndex));
+	if (tw) {
+		tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
+	}
 
 	removeTab( tabIndex );
 
@@ -280,7 +293,7 @@ void CTabWidget::closeTab() {
 }
 
 void CTabWidget::toggleSearch() {
-	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
+	auto widget = qobject_cast<CTermWidget *>( currentWidget() );
     if(widget != nullptr){
         widget->toggleShowSearchBar();
     }
@@ -288,7 +301,7 @@ void CTabWidget::toggleSearch() {
 
 void CTabWidget::printSelection( bool selection ) {
 
-	CTermWidget *widget = qobject_cast<CTermWidget *>( currentWidget() );
+	auto widget = qobject_cast<CTermWidget *>( currentWidget() );
 	widget->copyClipboard();
 
 	QClipboard *klipper = qApp->clipboard();
