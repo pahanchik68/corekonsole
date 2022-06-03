@@ -242,7 +242,7 @@ void CoreTerminal::setupActions()
 	connect(closeTabAct, SIGNAL(triggered()), TabWidget, SLOT(closeTab()));
 	addAction(closeTabAct);
 }
-
+#include <QScreen>
 void CoreTerminal::setWindowProperties()
 {
 	setWindowTitle("CoreTerminal");
@@ -256,7 +256,10 @@ void CoreTerminal::setWindowProperties()
 	int rows = smi->getValue("CoreTerminal", "Rows", 30);
 	int cols = smi->getValue("CoreTerminal", "Columns", 120);
 
-	resize(getWidthByColumn(cols), getHeightByRow(rows));
+	auto screenSize = QApplication::primaryScreen()->availableSize();
+	int w = qMin(screenSize.width(), getWidthByColumn(cols));
+	int h = qMin(screenSize.height(), getHeightByRow(rows));
+	resize(w, h);
 
 //    resize( 800, 500 );
 
