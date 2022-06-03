@@ -37,24 +37,23 @@
 class QToolButton;
 
 class CTabWidget : public QTabWidget {
-
 	Q_OBJECT
 
-public :
+public:
 	CTabWidget(settings *s, QWidget *parent);
 	~CTabWidget();
 
 private:
-    int             uiMode;
-    QSize           toolbarIconSize;
-    settings        *smi;
+	int uiMode;
+	QSize toolbarIconSize;
+	settings *smi;
 
-    void loadSettings();
+	void loadSettings();
 
 public slots:
 	bool newTerminalWindow();
 	int newTerminal();
-	int newTerminal(const QString &, const QString &cmd );
+	int newTerminal(const QString &, const QString &cmd);
 	int newTerminalCWD();
 
 	int newSerialTerm();
@@ -69,12 +68,12 @@ public slots:
 	void toggleSearch();
 
 private slots:
-	void closeTab( int );
-	void printSelection( bool );
-	void renameTab( const QString &text, int idx );
+	void closeTab(int);
+	void printSelection(bool);
+	void renameTab(const QString &text, int idx);
 	void changeTitle(int index);
 
 Q_SIGNALS:
 	void close();
-	void changeWindowTitle( QString );
+	void changeWindowTitle(QString);
 };

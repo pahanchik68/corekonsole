@@ -41,52 +41,52 @@
 class settings {
 
 public:
-    explicit settings();
+	explicit settings();
 	~settings();
 
-    struct cProxy {
-        QSettings *cSetting;
-        QString data;
-        QVariant defaultValue;
+	struct cProxy {
+		QSettings *cSetting;
+		QString data;
+		QVariant defaultValue;
 
-        operator int() const {
-            return cSetting->value(data, defaultValue).toInt();
-        }
+		operator int() const {
+			return cSetting->value(data, defaultValue).toInt();
+		}
 
-        operator bool() const {
-            return cSetting->value(data, defaultValue).toBool();
-        }
+		operator bool() const {
+			return cSetting->value(data, defaultValue).toBool();
+		}
 
-        operator QString() const {
-            return cSetting->value(data, defaultValue).toString();
-        }
+		operator QString() const {
+			return cSetting->value(data, defaultValue).toString();
+		}
 
-        operator QStringList() const {
-            return cSetting->value(data, defaultValue).value<QStringList>();
-        }
+		operator QStringList() const {
+			return cSetting->value(data, defaultValue).value<QStringList>();
+		}
 
-        operator QSize() const {
-            return cSetting->value(data, defaultValue).toSize();
-        }
+		operator QSize() const {
+			return cSetting->value(data, defaultValue).toSize();
+		}
 
-        operator QFont() const {
-            return cSetting->value(data, defaultValue).value<QFont>();
-        }
+		operator QFont() const {
+			return cSetting->value(data, defaultValue).value<QFont>();
+		}
 
-        operator QRect() const {
-            return cSetting->value(data, defaultValue).toRect();
-        }
-    };
+		operator QRect() const {
+			return cSetting->value(data, defaultValue).toRect();
+		}
+	};
 
-    settings::cProxy getValue(const QString &appName, const QString &key, const QVariant &defaultValue = QVariant());
-	void setValue(const QString &appName, const QString &key, const QVariant& value);
+	settings::cProxy getValue(const QString &appName, const QString &key, const QVariant &defaultValue = QVariant());
+	void setValue(const QString &appName, const QString &key, const QVariant &value);
 
 	QString defaultSettingsFilePath() const;
 
 private:
-    QSettings *cSetting;
+	QSettings *cSetting;
 
 	QString defaultSett;
-    static int autoUIMode() ;
-    void setDefaultSettings();
+	static int autoUIMode() ;
+	void setDefaultSettings();
 };

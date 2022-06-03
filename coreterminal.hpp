@@ -49,7 +49,7 @@ public :
 	~CoreTerminal();
 
 private:
-    int             uiMode;
+	int             uiMode;
 	settings        *smi;
 	CTabWidget *TabWidget{};
 	QFontMetrics *fm{};

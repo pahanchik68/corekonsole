@@ -55,8 +55,8 @@ signals:
 private slots:
 	void on_serialPorts_currentIndexChanged(int index);
 	void on_baudRate_currentIndexChanged(int index);
-    void on_serialPorts_currentTextChanged(const QString &arg1);
-    void on_toggleConnect_clicked();
+	void on_serialPorts_currentTextChanged(const QString &arg1);
+	void on_toggleConnect_clicked();
 
 protected:
 	void closeEvent(QCloseEvent *event) override;
@@ -68,11 +68,10 @@ private:
 	void connectPort();
 	void handleError(QSerialPort::SerialPortError error);
 	void readData();
-    void writeData(const QByteArray &data);
+	void writeData(const QByteArray &data);
 };
 
-class ConsoleText : public QPlainTextEdit
-{
+class ConsoleText : public QPlainTextEdit {
 	Q_OBJECT
 
 public:

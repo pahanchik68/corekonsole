@@ -37,21 +37,23 @@
 #include "ctermwidget.hpp"
 
 CTermWidget::CTermWidget(settings *s, QWidget *parent, const QString &wDir, const QString &cmd)
-	: QTermWidget( 0, parent )
+	: QTermWidget(0, parent)
 	, smi(s)
 {
 	basicInit();
 
-	if (wDir.count())
-		setWorkingDirectory( wDir );
+	if (wDir.count()) {
+		setWorkingDirectory(wDir);
+	}
 
-	if (cmd.count())
-		setArgs( QStringList() << "-l" << "-c" << cmd );
+	if (cmd.count()) {
+		setArgs(QStringList() << "-l" << "-c" << cmd);
+	}
 
 	startShellProgram();
 
-	globalObj::watcher()->addPath( QString( "/proc/%1/" ).arg( getShellPID() ) );
-	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
+	globalObj::watcher()->addPath(QString("/proc/%1/").arg(getShellPID()));
+	oldCWD = QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget();
 	connect(globalObj::watcher(), &QFileSystemWatcher::directoryChanged, this, &CTermWidget::handleFSWSignals);
 
 	setFocus();
@@ -63,87 +65,89 @@ void CTermWidget::basicInit()
 
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
+
 	if (!termEnv.count()) {
 		termEnv = "xterm-256color";
 	}
-	procEnv.insert( "TERM", termEnv );
-	setEnvironment( procEnv.toStringList() );
+
+	procEnv.insert("TERM", termEnv);
+	setEnvironment(procEnv.toStringList());
 
 	setColorScheme(terminalColorScheme);
 	setKeyBindings(terminalKeyTab);
 
-	setScrollBarPosition( QTermWidget::ScrollBarRight );
+	setScrollBarPosition(QTermWidget::ScrollBarRight);
 
 	setTerminalFont(terminalFont);
 	setHistorySize(terminalHistorySize);
-	#ifndef OLD_QTERMWIDGET
-		setKeyboardCursorShape( ( QTermWidget::KeyboardCursorShape )( int )smi->getValue( "CoreTerminal", "CursorShape" ) );
-	#endif
+#ifndef OLD_QTERMWIDGET
+	setKeyboardCursorShape((QTermWidget::KeyboardCursorShape)(int)smi->getValue("CoreTerminal", "CursorShape"));
+#endif
 	setShellProgram(terminalShell);
 
-	setMotionAfterPasting( 2 );
-	setFlowControlEnabled( true );
-	setFlowControlWarningEnabled( true );
+	setMotionAfterPasting(2);
+	setFlowControlEnabled(true);
+	setFlowControlWarningEnabled(true);
 
-	setTerminalOpacity( 1.0 * terminalOpacity / 100 );
+	setTerminalOpacity(1.0 * terminalOpacity / 100);
 
 	/* Actions */
-    copyAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-copy-symbolic", "edit-copy", "edit-copy" ), "Copy", this );
-	connect( copyAct, SIGNAL( triggered() ), this, SLOT( copyClipboard() ) );
+	copyAct = new QAction(CPrime::ThemeFunc::themeIcon("edit-copy-symbolic", "edit-copy", "edit-copy"), "Copy", this);
+	connect(copyAct, SIGNAL(triggered()), this, SLOT(copyClipboard()));
 
-    pasteSelAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-paste-symbolic", "edit-paste", "edit-paste" ), "Paste Selection", this );
-	connect( pasteSelAct, SIGNAL( triggered() ), this, SLOT( pasteSelection() ) );
+	pasteSelAct = new QAction(CPrime::ThemeFunc::themeIcon("edit-paste-symbolic", "edit-paste", "edit-paste"), "Paste Selection", this);
+	connect(pasteSelAct, SIGNAL(triggered()), this, SLOT(pasteSelection()));
 
-    pasteClipAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-paste-symbolic", "edit-paste", "edit-paste" ), "Paste Clipboard", this );
-	connect( pasteClipAct, SIGNAL( triggered() ), this, SLOT( pasteClipboard() ) );
+	pasteClipAct = new QAction(CPrime::ThemeFunc::themeIcon("edit-paste-symbolic", "edit-paste", "edit-paste"), "Paste Clipboard", this);
+	connect(pasteClipAct, SIGNAL(triggered()), this, SLOT(pasteClipboard()));
 
-    clearAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-clear-symbolic", "edit-clear", "edit-clear" ), "Clear Terminal", this );
-	connect( clearAct, SIGNAL( triggered() ), this, SLOT( clear() ) );
+	clearAct = new QAction(CPrime::ThemeFunc::themeIcon("edit-clear-symbolic", "edit-clear", "edit-clear"), "Clear Terminal", this);
+	connect(clearAct, SIGNAL(triggered()), this, SLOT(clear()));
 
-    searchAct = new QAction( CPrime::ThemeFunc::themeIcon( "edit-find-symbolic", "edit-find", "edit-find" ), "Search Terminal", this );
-	connect( searchAct, SIGNAL( triggered() ), this, SLOT( toggleShowSearchBar() ) );
+	searchAct = new QAction(CPrime::ThemeFunc::themeIcon("edit-find-symbolic", "edit-find", "edit-find"), "Search Terminal", this);
+	connect(searchAct, SIGNAL(triggered()), this, SLOT(toggleShowSearchBar()));
 
-	setContextMenuPolicy( Qt::CustomContextMenu );
+	setContextMenuPolicy(Qt::CustomContextMenu);
 	connect(this, &QTermWidget::customContextMenuRequested, this, &CTermWidget::showCustomContextMenu);
-//	connect( this, SIGNAL( customContextMenuRequested( const QPoint & ) ), this, SLOT( showCustomContextMenu( const QPoint & ) ) );
 }
 
 QString CTermWidget::currentWorkingDirectory()
 {
-	QString cwd = QString( "/proc/%1/cwd" ).arg( getShellPID() );
-	return QFileInfo( cwd ).symLinkTarget();
+	QString cwd = QString("/proc/%1/cwd").arg(getShellPID());
+	return QFileInfo(cwd).symLinkTarget();
 }
 
 void CTermWidget::loadSettings()
 {
-    terminalFont = smi->getValue("CoreTerminal", "Font");
-    terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
-    terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
-    terminalKeyTab = static_cast<QString>(smi->getValue("CoreTerminal", "KeyTab"));
-    terminalShell = static_cast<QString>(smi->getValue("CoreTerminal", "Shell"));
-    terminalColorScheme = static_cast<QString>(smi->getValue("CoreTerminal", "ColorScheme"));
-    termEnv = static_cast<QString>(smi->getValue("CoreTerminal", "TERM"));
+	terminalFont = smi->getValue("CoreTerminal", "Font");
+	terminalOpacity = smi->getValue("CoreTerminal", "Opacity");
+	terminalHistorySize = smi->getValue("CoreTerminal", "HistorySize");
+	terminalKeyTab = static_cast<QString>(smi->getValue("CoreTerminal", "KeyTab"));
+	terminalShell = static_cast<QString>(smi->getValue("CoreTerminal", "Shell"));
+	terminalColorScheme = static_cast<QString>(smi->getValue("CoreTerminal", "ColorScheme"));
+	termEnv = static_cast<QString>(smi->getValue("CoreTerminal", "TERM"));
 }
 
-void CTermWidget::handleFSWSignals(const QString & )
+void CTermWidget::handleFSWSignals(const QString &)
 {
-	if ( QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget() == oldCWD )
+	if (QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget() == oldCWD) {
 		return;
+	}
 
-	oldCWD = QFileInfo( QString( "/proc/%1/cwd" ).arg( getShellPID() ) ).symLinkTarget();
-	emit chDir( oldCWD );
+	oldCWD = QFileInfo(QString("/proc/%1/cwd").arg(getShellPID())).symLinkTarget();
+	emit chDir(oldCWD);
 }
 
-void CTermWidget::showCustomContextMenu( const QPoint &pos )
+void CTermWidget::showCustomContextMenu(const QPoint &pos)
 {
-	QMenu *menu = new QMenu( this );
+	QMenu *menu = new QMenu(this);
 
-	menu->addAction( copyAct );
-	menu->addAction( pasteSelAct );
-	menu->addAction( pasteClipAct );
+	menu->addAction(copyAct);
+	menu->addAction(pasteSelAct);
+	menu->addAction(pasteClipAct);
 	menu->addSeparator();
-	menu->addAction( clearAct );
+	menu->addAction(clearAct);
 	menu->addSeparator();
-	menu->addAction( searchAct );
-	menu->exec( mapToGlobal( pos ) );
+	menu->addAction(searchAct);
+	menu->exec(mapToGlobal(pos));
 }

@@ -35,35 +35,35 @@
 
 class CTermWidget : public QTermWidget {
 
-    Q_OBJECT
+	Q_OBJECT
 
 public:
-	explicit CTermWidget( settings *s, QWidget *parent = nullptr,
-						  const QString &wDir = "",
-						  const QString &cmd = "" );
+	explicit CTermWidget(settings *s, QWidget *parent = nullptr,
+						 const QString &wDir = "",
+						 const QString &cmd = "");
 
-    QString currentWorkingDirectory();
+	QString currentWorkingDirectory();
 
 private:
-    int terminalOpacity;
-    int terminalHistorySize;
-    QFont terminalFont;
-    QString terminalShell;
-    QString terminalKeyTab;
-    QString terminalColorScheme;
+	int terminalOpacity;
+	int terminalHistorySize;
+	QFont terminalFont;
+	QString terminalShell;
+	QString terminalKeyTab;
+	QString terminalColorScheme;
 	QString termEnv;
-    settings        *smi;
+	settings *smi;
 
-    void loadSettings();
+	void loadSettings();
 
-    QString oldCWD;
-    void basicInit();
-    QAction *copyAct{}, *pasteSelAct{}, *pasteClipAct{}, *clearAct{}, *searchAct{};
+	QString oldCWD;
+	void basicInit();
+	QAction *copyAct{}, *pasteSelAct{}, *pasteClipAct{}, *clearAct{}, *searchAct{};
 
 private slots:
-	void handleFSWSignals( const QString & );
-    void showCustomContextMenu( const QPoint & );
+	void handleFSWSignals(const QString &);
+	void showCustomContextMenu(const QPoint &);
 
 Q_SIGNALS:
-	void chDir( const QString & );
+	void chDir(const QString &);
 };

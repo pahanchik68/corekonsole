@@ -50,32 +50,35 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 	ui->setupUi(this);
 
 	m_serial = new QSerialPort(this);
-    ui->inputtxt->setReadOnly(true);
+	ui->inputtxt->setReadOnly(true);
 
 	/* Set mono font at input and output */
 	QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-	if (font.family().count())
-		font = QFont("monospace", 9);
 
-    ui->outputtxt->setFont(font);
-    ui->inputtxt->setFont(font);
+	if (font.family().count()) {
+		font = QFont("monospace", 9);
+	}
+
+	ui->outputtxt->setFont(font);
+	ui->inputtxt->setFont(font);
 
 	/* Serial port signal connect */
 	connect(m_serial, &QSerialPort::errorOccurred, this, &CSerialTermWidget::handleError);
 	connect(m_serial, &QSerialPort::readyRead, this, &CSerialTermWidget::readData);
-    connect(ui->outputtxt, &ConsoleText::inputData, this, &CSerialTermWidget::writeData);
+	connect(ui->outputtxt, &ConsoleText::inputData, this, &CSerialTermWidget::writeData);
 
 	/* Get ports Info */
 	ui->serialPorts->clear();
 	const auto info = QSerialPortInfo::availablePorts();
+
 	for (auto const &port : info) {
 		QString str =
-				(port.description().count() ? port.description() : "N/A") + "\n" +
-				(port.manufacturer().count() ? port.manufacturer() : "N/A") + "\n" +
-				(port.serialNumber().count() ? port.serialNumber() : "N/A") + "\n" +
-				port.systemLocation() + "\n" +
-				(port.vendorIdentifier() ? QString::number(port.vendorIdentifier(), 16) : "N/A") + "\n" +
-				(port.productIdentifier() ? QString::number(port.productIdentifier(), 16) : "N/A");
+			(port.description().count() ? port.description() : "N/A") + "\n" +
+			(port.manufacturer().count() ? port.manufacturer() : "N/A") + "\n" +
+			(port.serialNumber().count() ? port.serialNumber() : "N/A") + "\n" +
+			port.systemLocation() + "\n" +
+			(port.vendorIdentifier() ? QString::number(port.vendorIdentifier(), 16) : "N/A") + "\n" +
+			(port.productIdentifier() ? QString::number(port.productIdentifier(), 16) : "N/A");
 
 		ui->serialPorts->addItem(port.portName(), str);
 	}
@@ -113,9 +116,9 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 	ui->flowControl->addItem("RTS/CTS", QSerialPort::HardwareControl);
 	ui->flowControl->addItem("XON/XOFF", QSerialPort::SoftwareControl);
 
-    ui->inputtxt->setFixedHeight(30);
-    ui->gConnection->setVisible(true);
-    ui->gIO->setVisible(false);
+	ui->inputtxt->setFixedHeight(30);
+	ui->gConnection->setVisible(true);
+	ui->gIO->setVisible(false);
 }
 
 CSerialTermWidget::~CSerialTermWidget()
@@ -130,7 +133,9 @@ QString CSerialTermWidget::title()
 
 void CSerialTermWidget::on_serialPorts_currentIndexChanged(int index)
 {
-	if (index < 0) return;
+	if (index < 0) {
+		return;
+	}
 
 	QString str;
 	QVariant data = ui->serialPorts->itemData(index);
@@ -182,15 +187,21 @@ void CSerialTermWidget::connectPort()
 void CSerialTermWidget::disconnectPort()
 {
 	qDebug() << "Closing Port";
-	if (m_serial->isOpen()) m_serial->close();
+
+	if (m_serial->isOpen()) {
+		m_serial->close();
+	}
 }
 
 void CSerialTermWidget::on_baudRate_currentIndexChanged(int index)
 {
-	if (index < 0) return;
+	if (index < 0) {
+		return;
+	}
 
 	bool isCustom = !ui->baudRate->itemData(index).isValid();
 	ui->baudRate->setEditable(isCustom);
+
 	if (isCustom) {
 		ui->baudRate->clearEditText();
 		QLineEdit *edit = ui->baudRate->lineEdit();
@@ -208,9 +219,9 @@ void CSerialTermWidget::handleError(QSerialPort::SerialPortError error)
 
 void CSerialTermWidget::readData()
 {
-    const QByteArray data = m_serial->readAll();
-    ui->outputtxt->insertPlainText(data);
-    ui->outputtxt->ensureCursorVisible();
+	const QByteArray data = m_serial->readAll();
+	ui->outputtxt->insertPlainText(data);
+	ui->outputtxt->ensureCursorVisible();
 }
 
 void CSerialTermWidget::writeData(const QByteArray &data)
@@ -230,15 +241,16 @@ ConsoleText::ConsoleText(QWidget *parent)
 void ConsoleText::keyPressEvent(QKeyEvent *event)
 {
 	switch (event->key()) {
-	case Qt::Key_Backspace:
-	case Qt::Key_Left:
-	case Qt::Key_Right:
-	case Qt::Key_Up:
-	case Qt::Key_Down:
-		break;
-	default:
-		QPlainTextEdit::keyPressEvent(event);
-		emit inputData(event->text().toLocal8Bit());
+		case Qt::Key_Backspace:
+		case Qt::Key_Left:
+		case Qt::Key_Right:
+		case Qt::Key_Up:
+		case Qt::Key_Down:
+			break;
+
+		default:
+			QPlainTextEdit::keyPressEvent(event);
+			emit inputData(event->text().toLocal8Bit());
 	}
 }
 
@@ -259,5 +271,5 @@ void ConsoleText::contextMenuEvent(QContextMenuEvent *event)
 
 void CSerialTermWidget::on_toggleConnect_clicked()
 {
-    connectPort();
+	connectPort();
 }

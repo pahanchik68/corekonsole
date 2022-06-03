@@ -36,23 +36,23 @@
 #include "settings.h"
 
 
-const char* platform() {
+const char *platform()
+{
+	struct utsname buffer {};
+	uname(&buffer);
 
-	struct utsname buffer{};
-	uname( &buffer );
-
-	QString Qt4Version = QString( "Powered by Qt " ) + QT_VERSION_STR + " on Linux " + buffer.release;
-	QString GCCVersion = QString( "Compiled with GCC " ) + __VERSION__;
+	QString Qt4Version = QString("Powered by Qt ") + QT_VERSION_STR + " on Linux " + buffer.release;
+	QString GCCVersion = QString("Compiled with GCC ") + __VERSION__;
 
 	QString version = Qt4Version + '\n' + GCCVersion;
 
-	return qPrintable( version );
+	return qPrintable(version);
 }
 
-int main( int argc, char **argv )
+int main(int argc, char **argv)
 {
-	QApplication::setAttribute( Qt::AA_EnableHighDpiScaling );
-	QApplication app( argc, argv );
+	QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
+	QApplication app(argc, argv);
 
 	// Set application info
 	app.setOrganizationName("CuboCore");
@@ -61,8 +61,8 @@ int main( int argc, char **argv )
 	app.setDesktopFileName("org.cubocore.CoreTerminal.desktop");
 	app.setQuitOnLastWindowClosed(true);
 
-	for( int i = 1; i < argc; i++ ) {
-		if ( ( QString( argv[ i ] ) == QString( "--help" ) ) or ( QString( argv[ i ] ) == QString( "-h" ) ) ) {
+	for (int i = 1; i < argc; i++) {
+		if ((QString(argv[ i ]) == QString("--help")) or (QString(argv[ i ]) == QString("-h"))) {
 			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
 			std::cout << "Usage: CoreTerminal [options]" << std::endl;
 			std::cout << "Options:" << std::endl;
@@ -74,7 +74,7 @@ int main( int argc, char **argv )
 			return 0;
 		}
 
-		if ( ( QString( argv[ i ] ) == QString( "--version" ) ) or ( QString( argv[ i ] ) == QString( "-v" ) ) ) {
+		if ((QString(argv[ i ]) == QString("--version")) or (QString(argv[ i ]) == QString("-v"))) {
 			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
 			std::cout << platform() << std::endl;
 
