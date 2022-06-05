@@ -50,6 +50,8 @@ public :
 
 private:
 	int             uiMode;
+	int mRows, mCols;
+//	QSize mWindowSize;
 	settings        *smi;
 	CTabWidget *TabWidget{};
 	QFontMetrics *fm{};

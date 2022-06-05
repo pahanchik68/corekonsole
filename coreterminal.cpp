@@ -37,6 +37,7 @@
 #include <QTabBar>
 #include <QFontMetrics>
 #include <QStyle>
+#include <QScreen>
 #include <cmath>
 
 #include <cprime/appopenfunc.h>
@@ -53,6 +54,8 @@
 CoreTerminal::CoreTerminal(settings *s, QWidget *parent)
 	: QMainWindow(parent)
 	, uiMode(0)
+	, mRows(30)
+	, mCols(120)
 	, smi(s)
 {
 	createGUI();
@@ -82,6 +85,8 @@ CoreTerminal::~CoreTerminal()
 void CoreTerminal::loadSettings()
 {
 	uiMode = smi->getValue("CoreApps", "UIMode");
+	mRows = smi->getValue("CoreTerminal", "Rows", 30);
+	mCols = smi->getValue("CoreTerminal", "Columns", 120);
 
 	QFont terminalFont = smi->getValue("CoreTerminal", "Font");
 
@@ -242,7 +247,7 @@ void CoreTerminal::setupActions()
 	connect(closeTabAct, SIGNAL(triggered()), TabWidget, SLOT(closeTab()));
 	addAction(closeTabAct);
 }
-#include <QScreen>
+
 void CoreTerminal::setWindowProperties()
 {
 	setWindowTitle("CoreTerminal");
@@ -253,15 +258,17 @@ void CoreTerminal::setWindowProperties()
 //        setStyleSheet( "#base { background-color: palette(Window); }" );
 //    }
 
-	int rows = smi->getValue("CoreTerminal", "Rows", 30);
-	int cols = smi->getValue("CoreTerminal", "Columns", 120);
+	setBaseSize((QApplication::style()->styleHint(QStyle::SH_ScrollBar_Transient)
+				 ? 3 : QApplication::style()->pixelMetric(QStyle::PM_ScrollBarExtent) + 2),
+				TabWidget->tabBar()->tabRect(0).height() + 3);
 
 	auto screenSize = QApplication::primaryScreen()->availableSize();
-	int w = qMin(screenSize.width(), getWidthByColumn(cols));
-	int h = qMin(screenSize.height(), getHeightByRow(rows));
+	int w = qMin(screenSize.width(), getWidthByColumn(mCols) + baseSize().width());
+	int h = qMin(screenSize.height(), getHeightByRow(mRows) + baseSize().height());
+
 	resize(w, h);
 
-//    resize( 800, 500 );
+	setSizeIncrement(fm->averageCharWidth(), fm->height());
 
 	if (uiMode != 0) {
 		setWindowFlags(windowFlags());
@@ -277,24 +284,27 @@ void CoreTerminal::setWindowProperties()
   * 36 for Fusion, 33 for QtCurve, 32 for Windows using 12pt font
   * Also verified with several other styles and font sizes
   */
+/*
+ * Tab bar height and scroll bar width is handled by base size
+ */
 int CoreTerminal::getHeightByRow(int row)
 {
-	return fm->height() * row + TabWidget->tabBar()->tabRect(0).height() + 1;
+	return fm->height() * row;
 }
 
 int CoreTerminal::getWidthByColumn(int column)
 {
-	return fm->averageCharWidth() * column + qApp->style()->pixelMetric(QStyle::PM_ScrollBarExtent) + 2;
+	return fm->averageCharWidth() * column;
 }
 
 int CoreTerminal::getRowsCount()
 {
-	return std::ceil((size().height() - TabWidget->tabBar()->tabRect(0).height() - 1) / fm->height());
+	return (size().height() - baseSize().height()) / fm->height();
 }
 
 int CoreTerminal::getColumnsCount()
 {
-	return std::ceil((1.0 * size().width() - qApp->style()->pixelMetric(QStyle::PM_ScrollBarExtent) - 2) / fm->averageCharWidth());
+	return (size().width() - baseSize().width()) / fm->averageCharWidth();
 }
 
 void CoreTerminal::showHide()

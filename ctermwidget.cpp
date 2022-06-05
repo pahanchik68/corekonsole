@@ -91,6 +91,9 @@ void CTermWidget::basicInit()
 
 	setTerminalOpacity(1.0 * terminalOpacity / 100);
 
+	setTerminalSizeHint(false);
+	setBlinkingCursor(true);
+
 	/* Actions */
 	copyAct = new QAction(CPrime::ThemeFunc::themeIcon("edit-copy-symbolic", "edit-copy", "edit-copy"), "Copy", this);
 	connect(copyAct, SIGNAL(triggered()), this, SLOT(copyClipboard()));
