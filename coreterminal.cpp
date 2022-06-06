@@ -253,10 +253,8 @@ void CoreTerminal::setWindowProperties()
 	setWindowTitle("CoreTerminal");
 	setWindowIcon(QIcon::fromTheme("org.cubocore.CoreTerminal"));
 
-//    if (terminalOpacity < 100 ) {
-//        setAttribute( Qt::WA_TranslucentBackground );
-//        setStyleSheet( "#base { background-color: palette(Window); }" );
-//    }
+	setAttribute( Qt::WA_TranslucentBackground );
+	setStyleSheet( "#base { background-color: palette(Window); }" );
 
 	setBaseSize((QApplication::style()->styleHint(QStyle::SH_ScrollBar_Transient)
 				 ? 3 : QApplication::style()->pixelMetric(QStyle::PM_ScrollBarExtent) + 2),
