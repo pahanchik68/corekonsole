@@ -359,9 +359,6 @@ void CoreTerminal::closeEvent(QCloseEvent *cEvent)
 		}
 	}
 
-	smi->setValue("CoreTerminal", "Rows", getRowsCount());
-	smi->setValue("CoreTerminal", "Columns", getColumnsCount());
-
 //    smi->setValue("CoreTerminal", "Geometry", geometry() );
 //    smi->setValue("CoreTerminal", "Maximized", isMaximized() );
 	cEvent->accept();
