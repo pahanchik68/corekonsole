@@ -30,6 +30,7 @@
 #include <QFileInfo>
 #include <QMenu>
 #include <QProcessEnvironment>
+#include <QShortcut>
 #include <cprime/themefunc.h>
 
 
@@ -112,12 +113,35 @@ void CTermWidget::basicInit()
 
 	setContextMenuPolicy(Qt::CustomContextMenu);
 	connect(this, &QTermWidget::customContextMenuRequested, this, &CTermWidget::showCustomContextMenu);
+
+	/* Shortcuts */
+	QShortcut *shortcut;
+	shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_Plus), this);
+	connect(shortcut, &QShortcut::activated, this, &CTermWidget::zoomIn);
+
+	shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_Minus), this);
+	connect(shortcut, &QShortcut::activated, this, &CTermWidget::zoomOut);
 }
 
 QString CTermWidget::currentWorkingDirectory()
 {
 	QString cwd = QString("/proc/%1/cwd").arg(getShellPID());
 	return QFileInfo(cwd).symLinkTarget();
+}
+
+void CTermWidget::wheelEvent(QWheelEvent *event)
+{
+	QPoint wheelScroll = event->angleDelta();
+	if (event->modifiers() & Qt::ControlModifier) {
+		if (wheelScroll.x() > 0 || wheelScroll.y() > 0) {
+			this->zoomIn();
+		} else {
+			this->zoomOut();
+
+		}
+		return;
+	}
+	QTermWidget::wheelEvent(event);
 }
 
 void CTermWidget::loadSettings()
@@ -153,4 +177,22 @@ void CTermWidget::showCustomContextMenu(const QPoint &pos)
 	menu->addSeparator();
 	menu->addAction(searchAct);
 	menu->exec(mapToGlobal(pos));
+}
+
+void CTermWidget::zoomIn()
+{
+	setTerminalSizeHint(true);
+	if (getTerminalFont().pointSize() < 48) {
+		QTermWidget::zoomIn();
+	}
+	setTerminalSizeHint(false);
+}
+
+void CTermWidget::zoomOut()
+{
+	setTerminalSizeHint(true);
+	if (getTerminalFont().pointSize() > 7) {
+		QTermWidget::zoomOut();
+	}
+	setTerminalSizeHint(false);
 }

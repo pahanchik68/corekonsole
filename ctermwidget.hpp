@@ -44,6 +44,9 @@ public:
 
 	QString currentWorkingDirectory();
 
+protected:
+	void wheelEvent(QWheelEvent *event);
+
 private:
 	int terminalOpacity;
 	int terminalHistorySize;
@@ -63,6 +66,8 @@ private:
 private slots:
 	void handleFSWSignals(const QString &);
 	void showCustomContextMenu(const QPoint &);
+	void zoomIn();
+	void zoomOut();
 
 Q_SIGNALS:
 	void chDir(const QString &);
