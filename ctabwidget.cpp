@@ -90,8 +90,8 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	QHBoxLayout *lyt = new QHBoxLayout();
 	lyt->setContentsMargins(QMargins());
 	lyt->setSpacing(0);
-	lyt->addWidget(serialTermBtn);
-	lyt->addWidget(newTabBtn);
+    lyt->addWidget(newTabBtn);
+    lyt->addWidget(serialTermBtn);
 	lyt->addWidget(searchBtn);
 
 	QWidget *cornerWidget = new QWidget();

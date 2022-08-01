@@ -30,7 +30,6 @@
 #pragma once
 
 #include <QFileSystemWatcher>
-#include "settings.h"
 
 //
 // The class is been used to provide a thread safe call for QFileSystemWatcher.
