@@ -72,93 +72,95 @@ settings::~settings()
 // As default settings not exist we should contain to set value for default
 void settings::setDefaultSettings()
 {
-	// C-Suite
-	cSetting->setValue("CoreApps/KeepActivities", true);
-	cSetting->setValue("CoreApps/EnableExperimental", false);
-	cSetting->setValue("CoreApps/AutoDetect", true);
+    // C Suite
+    cSetting->setValue("CoreApps/KeepActivities", true);
+    cSetting->setValue("CoreApps/EnableExperimental", false);
+    cSetting->setValue("CoreApps/AutoDetect", true);
 
-	if (autoUIMode() == 2) {
-		cSetting->setValue("CoreApps/IconViewIconSize", QSize(56, 56));
-		cSetting->setValue("CoreApps/ListViewIconSize", QSize(48, 48));
-		cSetting->setValue("CoreApps/ToolsIconSize", QSize(48, 48));
-	} else {
-		cSetting->setValue("CoreApps/IconViewIconSize", QSize(48, 48));
-		cSetting->setValue("CoreApps/ListViewIconSize", QSize(32, 32));
-		cSetting->setValue("CoreApps/ToolsIconSize", QSize(24, 24));
-	}
+    if (autoUIMode() == 2) {
+        cSetting->setValue("CoreApps/IconViewIconSize", QSize(56, 56));
+        cSetting->setValue("CoreApps/ListViewIconSize", QSize(48, 48));
+        cSetting->setValue("CoreApps/ToolsIconSize", QSize(48, 48));
+        cSetting->setValue("CoreKeyboard/Type", true);
+    } else {
+        cSetting->setValue("CoreApps/IconViewIconSize", QSize(48, 48));
+        cSetting->setValue("CoreApps/ListViewIconSize", QSize(32, 32));
+        cSetting->setValue("CoreApps/ToolsIconSize", QSize(24, 24));
+        cSetting->setValue("CoreKeyboard/Type", false);
+    }
 
 
-	// Add system font to CorePad, CoreTerminal
-	QFont monoFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    // Add system font to CorePad, CoreTerminal
+    QFont monoFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
 
-	if (not monoFont.family().count()) {
-		monoFont = QFont("monospace", 9);
-	}
+    if ( not monoFont.family().count() )
+        monoFont = QFont("monospace", 9);
 
-	if (monoFont.styleHint() != QFont::Monospace) {
-		monoFont = QFont("monospace", 9);
-	}
+    if (monoFont.styleHint() != QFont::Monospace) {
+        monoFont = QFont("monospace", 9);
+    }
 
 
 	// CoreAction
 	cSetting->setValue("CoreAction/PluginsFolders", {"/usr/lib/coreapps/plugins"});
 	cSetting->setValue("CoreAction/SelectedPlugins",
 					   QStringList() << "/usr/lib/coreapps/plugins/libbacklight.so"
-					   << "/usr/lib/coreapps/plugins/libcalendar.so"
-					   << "/usr/lib/coreapps/plugins/libnetwork.so"
-					   << "/usr/lib/coreapps/plugins/libsystem.so");
+									 << "/usr/lib/coreapps/plugins/libcalendar.so"
+									 << "/usr/lib/coreapps/plugins/libnetwork.so"
+									 << "/usr/lib/coreapps/plugins/libsystem.so");
 
-	// CorePad
-	cSetting->setValue("CorePad/Font", monoFont);
-
-
-	// CoreFM
-	cSetting->setValue("CoreFM/ViewMode", 1);
-	cSetting->setValue("CoreFM/ShowHidden", false);
-	cSetting->setValue("CoreFM/ShowThumb", true);
+    // CorePad
+    cSetting->setValue("CorePad/Font", monoFont);
 
 
-	// CoreKeyboard
-	cSetting->setValue("CoreKeyboard/Mode", false);
-	cSetting->setValue("CoreKeyboard/AutoSuggest", false);
+    // CoreFM
+    cSetting->setValue("CoreFM/ViewMode", 1);
+    cSetting->setValue("CoreFM/ShowHidden", false);
+    cSetting->setValue("CoreFM/ShowThumb", true);
 
 
-	// CoreTerminal
-	struct passwd *pwent;
-	pwent = getpwuid(getuid());
-	cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
-	cSetting->setValue("CoreTerminal/Font", monoFont);
-	cSetting->setValue("CoreTerminal/Opacity", 100);
-	cSetting->setValue("CoreTerminal/HistorySize", 500);
-	cSetting->setValue("CoreTerminal/KeyTab", "default");
-	cSetting->setValue("CoreTerminal/CursorShape", 0);
-	cSetting->setValue("CoreTerminal/ColorScheme", "WhiteOnBlack");
-	cSetting->setValue("CoreTerminal/TERM", "xterm-256color");
-	cSetting->setValue("CoreTerminal/Rows", 30);
-	cSetting->setValue("CoreTerminal/Columns", 120);
+    // CoreKeyboard
+    cSetting->setValue("CoreKeyboard/Mode", true);
+    cSetting->setValue("CoreKeyboard/AutoSuggest", false);
+    cSetting->setValue("CoreKeyboard/DaemonMode", false);
+    cSetting->setValue("CoreKeyboard/KeymapNumber", 1);
 
 
-	// CorePDF
-	cSetting->setValue("CorePDF/ZoomMode", 1);
-	cSetting->setValue("CorePDF/PageMode", 0);
+    // CoreTerminall
+    struct passwd *pwent;
+    pwent = getpwuid(getuid());
+    cSetting->setValue("CoreTerminal/Shell", pwent->pw_shell);
+    cSetting->setValue("CoreTerminal/Font", monoFont);
+    cSetting->setValue("CoreTerminal/Opacity", 100);
+    cSetting->setValue("CoreTerminal/HistorySize", 500);
+    cSetting->setValue("CoreTerminal/KeyTab", "default");
+    cSetting->setValue("CoreTerminal/CursorShape", 0);
+    cSetting->setValue("CoreTerminal/ColorScheme", "WhiteOnBlack");
+    cSetting->setValue("CoreTerminal/TERM", "xterm-256color");
+    cSetting->setValue("CoreTerminal/Rows", 30);
+    cSetting->setValue("CoreTerminal/Columns", 120);
 
 
-	// CoreShot
-	cSetting->setValue("CoreShot/AfterShootTaken", 2);
-
-	if (!cSetting->value("CoreShot/SaveLocation").toString().count()) {
-		QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
-		cSetting->setValue("CoreShot/SaveLocation", QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
-	}
+    // CorePDF
+    cSetting->setValue("CorePDF/ZoomMode", 1);
+    cSetting->setValue("CorePDF/PageMode", 0);
 
 
-	// CoreStuff
-	QString s = "/usr/share/coreapps/background/default.svg";
-	cSetting->setValue("CoreStuff/Background", s);
-	cSetting->setValue("CoreStuff/WallpaperPositon", 1);
+    // CoreShot
+    cSetting->setValue("CoreShot/AfterShootTaken", 2);
+    if (!cSetting->value("CoreShot/SaveLocation").toString().count()) {
+        QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
+        cSetting->setValue("CoreShot/SaveLocation", QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
+    }
 
 
-	cSetting->sync();
+    // CoreStuff
+    QString s = "/usr/share/coreapps/background/default.svg";
+    cSetting->setValue("CoreStuff/Background", s);
+    cSetting->setValue("CoreStuff/WallpaperPositon", 1);
+
+
+    cSetting->sync();
 }
 
 int settings::autoUIMode()
