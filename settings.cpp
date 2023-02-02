@@ -148,10 +148,7 @@ void settings::setDefaultSettings()
 
     // CoreShot
     cSetting->setValue("CoreShot/AfterShootTaken", 2);
-    if (!cSetting->value("CoreShot/SaveLocation").toString().count()) {
-        QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
-        cSetting->setValue("CoreShot/SaveLocation", QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
-    }
+    cSetting->setValue("CoreShot/SaveLocation", QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) + "/Screen Shots");
 
 
     // CoreStuff
