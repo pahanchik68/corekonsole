@@ -44,11 +44,11 @@
 
 settings::settings()
 {
-	defaultSett = QDir(CPrime::Variables::CC_System_ConfigDir()).filePath("coreapps/coreapps.conf");
+	defaultSett = QDir(CPrime::Variables::CC_Library_ConfigDir()).filePath("coreapps.conf");
 
-	// set some default settings that are user specific
-	if (!QFileInfo::exists(defaultSett)) {
-		cSetting = new QSettings("coreapps", "coreapps");
+    // set some default settings that are user specific
+    if (!CPrime::FileUtils::exists(defaultSett)) {
+        cSetting = new QSettings(defaultSett, QSettings::NativeFormat);
 		qDebug() << "Settings file " << cSetting->fileName();
 
 		CPrime::FileUtils::setupFolder(CPrime::FolderSetup::ConfigFolder);
