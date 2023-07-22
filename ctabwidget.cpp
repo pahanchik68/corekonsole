@@ -56,7 +56,7 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	setObjectName("tabs");
 
 	setFocusPolicy(Qt::NoFocus);
-	setIconSize(toolbarIconSize);
+    setIconSize(toolsIconSize);
 
 	connect(this, &QTabWidget::tabCloseRequested, this, QOverload<int>::of(&CTabWidget::closeTab));
 	connect(this, &CTabWidget::currentChanged, this, &CTabWidget::changeTitle);
@@ -66,7 +66,7 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	/* New tab button */
 	QToolButton *newTabBtn = new QToolButton();
 	newTabBtn->setIcon(CPrime::ThemeFunc::themeIcon("utilities-terminal-symbolic", "utilities-terminal", "utilities-terminal"));
-	newTabBtn->setIconSize(toolbarIconSize);
+    newTabBtn->setIconSize(toolsIconSize);
 	newTabBtn->setAutoRaise(true);
 	newTabBtn->setFocusPolicy(Qt::NoFocus);
 	newTabBtn->setToolTip("New Tab");
@@ -74,7 +74,7 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	/* Search button */
 	QToolButton *searchBtn = new QToolButton();
 	searchBtn->setIcon(CPrime::ThemeFunc::themeIcon("edit-find-symbolic", "edit-find", "edit-find"));
-	searchBtn->setIconSize(toolbarIconSize);
+    searchBtn->setIconSize(toolsIconSize);
 	searchBtn->setAutoRaise(true);
 	searchBtn->setFocusPolicy(Qt::NoFocus);
 	searchBtn->setToolTip("Search here");
@@ -82,7 +82,7 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	/* New Serial terminal */
 	QToolButton *serialTermBtn = new QToolButton();
 	serialTermBtn->setIcon(CPrime::ThemeFunc::themeIcon("network-wired-symbolic", "network-wired", "network-wired"));
-	serialTermBtn->setIconSize(toolbarIconSize);
+    serialTermBtn->setIconSize(toolsIconSize);
 	serialTermBtn->setAutoRaise(true);
 	serialTermBtn->setFocusPolicy(Qt::NoFocus);
 	serialTermBtn->setToolTip("New Serial terminal connection");
@@ -116,8 +116,9 @@ CTabWidget::~CTabWidget()
  */
 void CTabWidget::loadSettings()
 {
-	toolbarIconSize = smi->getValue("CoreApps", "ToolsIconSize");
-	uiMode = smi->getValue("CoreApps", "UIMode");
+    // get CSuite's settings
+    toolsIconSize = smi->getValue("CoreStats", "ToolsIconSize");
+    uiMode = smi->getValue("CoreStats", "UIMode");
 }
 
 bool CTabWidget::newTerminalWindow()

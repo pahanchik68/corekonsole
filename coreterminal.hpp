@@ -49,10 +49,10 @@ public :
 	~CoreTerminal();
 
 private:
-	int             uiMode;
-	int mRows, mCols;
-//	QSize mWindowSize;
-	settings        *smi;
+    int uiMode, mRows, mCols;
+    QSize windowSize;
+    settings *smi;
+    bool windowMaximized;
 	CTabWidget *TabWidget{};
 	QFontMetrics *fm{};
 

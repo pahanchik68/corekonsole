@@ -74,6 +74,10 @@ CoreTerminal::CoreTerminal(settings *s, QWidget *parent)
 
 CoreTerminal::~CoreTerminal()
 {
+    smi->setValue("CoreTerminal", "Rows", getRowsCount());
+    smi->setValue("CoreTerminal", "Columns", getColumnsCount());
+    smi->setValue("CoreTerminal", "WindowMaximized", this->isMaximized());
+
 //    for( int i = 0; i < TabWidget->count(); i++ ) {
 //        CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
 //		if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
@@ -84,13 +88,16 @@ CoreTerminal::~CoreTerminal()
 
 void CoreTerminal::loadSettings()
 {
-	uiMode = smi->getValue("CoreApps", "UIMode");
+    // get CSuite's settings
+    uiMode = smi->getValue("CoreStats", "UIMode");
+
+    // get app's settings
+    windowMaximized = smi->getValue("CoreTerminal", "WindowMaximized");
 	mRows = smi->getValue("CoreTerminal", "Rows", 30);
 	mCols = smi->getValue("CoreTerminal", "Columns", 120);
 
-	QFont terminalFont = smi->getValue("CoreTerminal", "Font");
-
-	fm = new QFontMetrics(terminalFont);
+    QFont tFont = smi->getValue("CoreTerminal", "Font");
+    fm = new QFontMetrics(tFont);
 }
 
 void CoreTerminal::createGUI()
@@ -357,9 +364,7 @@ void CoreTerminal::closeEvent(QCloseEvent *cEvent)
 		if (st) {
 			st->disconnectPort();
 		}
-	}
+    }
 
-//    smi->setValue("CoreTerminal", "Geometry", geometry() );
-//    smi->setValue("CoreTerminal", "Maximized", isMaximized() );
 	cEvent->accept();
 }

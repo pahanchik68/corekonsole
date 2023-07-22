@@ -45,7 +45,7 @@ public:
 
 private:
 	int uiMode;
-	QSize toolbarIconSize;
+    QSize toolsIconSize;
 	settings *smi;
 
 	void loadSettings();

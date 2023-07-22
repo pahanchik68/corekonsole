@@ -87,6 +87,7 @@ private:
 	QSettings *cSetting;
 
 	QString defaultSett;
-	static int autoUIMode() ;
-	void setDefaultSettings();
+    static int autoUIMode() ;
+    void setAppDefaultSettings(QSettings &settings);
+    void checkAndSetCSuiteEntries(QSettings &settings);
 };
