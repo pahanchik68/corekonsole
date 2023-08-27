@@ -75,6 +75,6 @@ private slots:
 	void reloadSettings();
 
 protected:
-	void closeEvent(QCloseEvent *cEVent);
+    void closeEvent(QCloseEvent *cEVent) override;
 
 };

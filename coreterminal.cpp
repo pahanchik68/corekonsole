@@ -74,14 +74,6 @@ CoreTerminal::CoreTerminal(settings *s, QWidget *parent)
 
 CoreTerminal::~CoreTerminal()
 {
-    smi->setValue("CoreTerminal", "Rows", getRowsCount());
-    smi->setValue("CoreTerminal", "Columns", getColumnsCount());
-    smi->setValue("CoreTerminal", "WindowMaximized", this->isMaximized());
-
-//    for( int i = 0; i < TabWidget->count(); i++ ) {
-//        CTermWidget *tw = qobject_cast<CTermWidget*>( TabWidget->widget( i ) );
-//		if (tw) tw->sendText( QString::fromLocal8Bit( "exit\n" ) );
-//    }
 	delete fm;
 	delete TabWidget;
 }
@@ -336,6 +328,11 @@ void CoreTerminal::reloadSettings()
 
 void CoreTerminal::closeEvent(QCloseEvent *cEvent)
 {
+    qDebug()<< "save window stats"<< getRowsCount()<< getColumnsCount()<< this->isMaximized();
+    smi->setValue("CoreTerminal", "Rows", getRowsCount());
+    smi->setValue("CoreTerminal", "Columns", getColumnsCount());
+    smi->setValue("CoreTerminal", "WindowMaximized", this->isMaximized());
+
 	if (!TabWidget->count()) {
 		return;
 	}
