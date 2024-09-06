@@ -43,11 +43,11 @@ CTermWidget::CTermWidget(settings *s, QWidget *parent, const QString &wDir, cons
 {
 	basicInit();
 
-	if (wDir.count()) {
+    if (wDir.length()) {
 		setWorkingDirectory(wDir);
 	}
 
-	if (cmd.count()) {
+    if (cmd.length()) {
 		setArgs(QStringList() << "-l" << "-c" << cmd);
 	}
 
@@ -67,7 +67,7 @@ void CTermWidget::basicInit()
 	/* Set the enivronment variable TERM as xterm */
 	QProcessEnvironment procEnv = QProcessEnvironment::systemEnvironment();
 
-	if (!termEnv.count()) {
+    if (!termEnv.length()) {
 		termEnv = "xterm-256color";
 	}
 

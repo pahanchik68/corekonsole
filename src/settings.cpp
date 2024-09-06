@@ -136,7 +136,7 @@ void settings::setAppDefaultSettings(QSettings &settings)
 
     // Add system font to CoreTerminal
     QFont monoFont = QFontDatabase::systemFont(QFontDatabase::FixedFont);
-    if ( not monoFont.family().count() ) {
+    if ( not monoFont.family().length() ) {
         monoFont = QFont("monospace", 9);}
     if (monoFont.styleHint() != QFont::Monospace) {
         monoFont = QFont("monospace", 9);}
@@ -146,7 +146,7 @@ void settings::setAppDefaultSettings(QSettings &settings)
 
     // Check if "CoreTerminal/Shell" exists
     if (!settings.contains("CoreTerminal/Shell")) {
-        settings.setValue("CoreTerminal/Shell", pwent->pw_shell);}
+        settings.setValue("CoreTerminal/Shell", QString( pwent->pw_shell ));}
 
     // Check if "CoreTerminal/Font" exists
     if (!settings.contains("CoreTerminal/Font")) {

@@ -31,7 +31,7 @@
 
 #include "settings.h"
 
-#include <qtermwidget5/qtermwidget.h>
+#include <qtermwidget6/qtermwidget.h>
 
 class CTermWidget : public QTermWidget {
 
