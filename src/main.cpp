@@ -57,7 +57,7 @@ int main(int argc, char **argv)
 	app.setOrganizationName("CuboCore");
 	app.setApplicationName("CoreTerminal");
 	app.setApplicationVersion(QStringLiteral(VERSION_TEXT));
-	app.setDesktopFileName("org.cubocore.CoreTerminal.desktop");
+	app.setDesktopFileName("cc.cubocore.CoreTerminal.desktop");
 	app.setQuitOnLastWindowClosed(true);
 
 	for (int i = 1; i < argc; i++) {

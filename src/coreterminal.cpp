@@ -250,7 +250,7 @@ void CoreTerminal::setupActions()
 void CoreTerminal::setWindowProperties()
 {
 	setWindowTitle("CoreTerminal");
-	setWindowIcon(QIcon::fromTheme("org.cubocore.CoreTerminal"));
+	setWindowIcon(QIcon::fromTheme("cc.cubocore.CoreTerminal"));
 
 	setAttribute( Qt::WA_TranslucentBackground );
 	setStyleSheet( "#base { background-color: palette(Window); }" );
