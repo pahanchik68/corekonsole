@@ -14,8 +14,8 @@ You can download latest release.
 * [Flatpak](https://flathub.org/apps/details/org.cubocore.CoreTerminal)
 
 ### Dependencies:
-* qt5-base
-* qt5-serialport
+* qt6-base
+* qt6-serialport
 * [libcprime](https://gitlab.com/cubocore/libcprime) 
 * [qtermwidget](https://github.com/lxqt/qtermwidget) 
 
