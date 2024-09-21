@@ -11,7 +11,6 @@ You can download latest release.
 * [DebPackages](https://gitlab.com/cubocore/wiki/-/tree/master/DebPackages)
 * [Gentoo](https://gitweb.gentoo.org/repo/proj/guru.git/tree/gui-apps/coreterminal)
 * [AppImages](https://gitlab.com/cubocore/wiki/-/tree/master/AppImages)
-* [Flatpak](https://flathub.org/apps/details/org.cubocore.CoreTerminal)
 
 ### Dependencies:
 * qt6-base

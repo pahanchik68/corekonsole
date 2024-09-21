@@ -11,8 +11,11 @@ add_compile_definitions(VERSION_TEXT="${PROJECT_VERSION}")
 
 set( CMAKE_CXX_STANDARD 17 )
 set( CMAKE_INCLUDE_CURRENT_DIR ON )
-set( CMAKE_AUTOMOC ON )
 set( CMAKE_BUILD_TYPE Release )
+set( CMAKE_AUTOMOC ON )
+set( CMAKE_AUTORCC ON )
+set( CMAKE_AUTOUIC ON )
+
 
 add_definitions ( -Wall )
 if ( CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT )
@@ -25,44 +28,28 @@ find_package ( Qt6Widgets REQUIRED )
 find_package ( Qt6Core REQUIRED )
 find_package ( Qt6Gui REQUIRED )
 find_package ( Qt6SerialPort REQUIRED )
-
 find_package ( qtermwidget6 REQUIRED )
-# if ( qtermwidget5_VERSION VERSION_LESS_EQUAL 0.8.0 )
-# 	message( WARNING "Found an old version of QTermWidget5 ${qtermwidget5_VERSION}. Some functionality will be missing." )
-# 	add_compile_definitions(OLD_QTERMWIDGET)
-# else()
-# 	message( "Using QTermWidget5, version ${qtermwidget5_VERSION}." )
-# endif()
 
-set ( coreterminal_HDRS
-    src/global.hpp
-    src/settings.h
-)
-
-set ( coreterminal_SRCS
-    src/coreterminal.cpp
-    src/cserialtermwidget.cpp
-    src/ctermwidget.cpp
+set ( SOURCES
     src/global.cpp
     src/main.cpp
+    src/coreterminal.h
+    src/coreterminal.cpp
+    src/cserialtermwidget.h
+    src/cserialtermwidget.cpp
+    src/ctermwidget.h
+    src/ctermwidget.cpp
+    src/ctabwidget.h
     src/ctabwidget.cpp
+    src/settings.h
     src/settings.cpp
 )
 
-set ( coreterminal_UIS
+set ( UIS
     src/CSerialTermWidget.ui
 )
-QT6_WRAP_UI(UIS ${coreterminal_UIS})
 
-set ( coreterminal_MOCS
-    src/coreterminal.hpp
-    src/cserialtermwidget.h
-    src/ctermwidget.hpp
-    src/ctabwidget.hpp
-)
-QT6_WRAP_CPP(MOCS ${coreterminal_MOCS})
-
-add_executable ( coreterminal ${coreterminal_SRCS} ${UIS} ${MOCS} )
+add_executable ( coreterminal ${SOURCES} ${UIS} )
 target_link_libraries ( coreterminal  Qt6::Core Qt6::Gui Qt6::Widgets Qt6::SerialPort qtermwidget6 cprime-widgets cprime-core )
 
 # Installation: Main Executable

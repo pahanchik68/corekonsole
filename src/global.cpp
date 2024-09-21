@@ -27,7 +27,7 @@
 	*
 */
 
-#include "global.hpp"
+#include "global.h"
 
 static QFileSystemWatcher *m_watcher = nullptr;
 

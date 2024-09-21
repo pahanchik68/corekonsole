@@ -34,8 +34,8 @@
 #include <cprime/themefunc.h>
 
 
-#include "global.hpp"
-#include "ctermwidget.hpp"
+#include "global.h"
+#include "ctermwidget.h"
 
 CTermWidget::CTermWidget(settings *s, QWidget *parent, const QString &wDir, const QString &cmd)
 	: QTermWidget(0, parent)

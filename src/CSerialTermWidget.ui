@@ -39,7 +39,7 @@
         </property>
         <layout class="QFormLayout" name="formLayout">
          <property name="labelAlignment">
-          <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
          </property>
          <property name="horizontalSpacing">
           <number>1</number>
@@ -149,7 +149,7 @@ Vendor ID:
 Product ID:</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -178,7 +178,7 @@ N/A</string>
         <item>
          <spacer name="horizontalSpacer">
           <property name="orientation">
-           <enum>Qt::Horizontal</enum>
+           <enum>Qt::Orientation::Horizontal</enum>
           </property>
           <property name="sizeHint" stdset="0">
            <size>
@@ -203,7 +203,7 @@ N/A</string>
       <item row="1" column="0" colspan="2">
        <spacer name="verticalSpacer">
         <property name="orientation">
-         <enum>Qt::Vertical</enum>
+         <enum>Qt::Orientation::Vertical</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
@@ -289,7 +289,7 @@ N/A</string>
   <customwidget>
    <class>ConsoleText</class>
    <extends>QPlainTextEdit</extends>
-   <header>cserialtermwidget.h</header>
+   <header>src/cserialtermwidget.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

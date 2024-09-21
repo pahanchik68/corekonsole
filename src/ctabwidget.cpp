@@ -36,11 +36,11 @@
 #include <cprime/filefunc.h>
 #include <cprime/themefunc.h>
 
-#include "global.hpp"
-#include "ctermwidget.hpp"
+#include "global.h"
+#include "ctermwidget.h"
 #include "cserialtermwidget.h"
 
-#include "ctabwidget.hpp"
+#include "ctabwidget.h"
 
 CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	: QTabWidget(parent)

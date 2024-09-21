@@ -43,12 +43,12 @@
 #include <cprime/appopenfunc.h>
 #include <cprime/themefunc.h>
 
-#include "global.hpp"
-#include "ctabwidget.hpp"
-#include "ctermwidget.hpp"
+#include "global.h"
+#include "ctabwidget.h"
+#include "ctermwidget.h"
 #include "cserialtermwidget.h"
 
-#include "coreterminal.hpp"
+#include "coreterminal.h"
 
 
 CoreTerminal::CoreTerminal(settings *s, QWidget *parent)

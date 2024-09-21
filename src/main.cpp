@@ -32,7 +32,7 @@
 #include <sys/utsname.h>
 #include <iostream>
 
-#include "coreterminal.hpp"
+#include "coreterminal.h"
 #include "settings.h"
 
 
