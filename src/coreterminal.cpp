@@ -337,30 +337,60 @@ void CoreTerminal::closeEvent(QCloseEvent *cEvent)
 		return;
 	}
 
-	QString msg = "Would you like to close %1 tab%2?\nThere might be some process opened right now.";
+    // QString msg = "Would you like to close %1 tab%2?\nThere might be some process opened right now.";
 
-	msg = msg.arg((TabWidget->count() > 1) ? QString::number(TabWidget->count()) : "current", (TabWidget->count() > 1) ? "s" : "");
+    // msg = msg.arg((TabWidget->count() > 1) ? QString::number(TabWidget->count()) : "current", (TabWidget->count() > 1) ? "s" : "");
 
-	int ret = QMessageBox::question(this, "Close", msg, QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+    // int ret = QMessageBox::question(this, "Close", msg, QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
 
-	if (ret == QMessageBox::No) {
-		cEvent->ignore();
-		return;
-	}
+    // if (ret == QMessageBox::No) {
+    //    	cEvent->ignore();
+    //    	return;
+    // }
 
-	for (int i = 0; i < TabWidget->count(); i++) {
-		auto tw = qobject_cast<CTermWidget *>(TabWidget->widget(i));
+    // for (int i = 0; i < TabWidget->count(); i++) {
+    //    	auto tw = qobject_cast<CTermWidget *>(TabWidget->widget(i));
 
-		if (tw) {
-			tw->sendText(QString::fromLocal8Bit("exit\n"));
-			continue;
-		}
+    //    	if (tw) {
+    //        	tw->sendText(QString::fromLocal8Bit("exit\n"));
+    //        	continue;
+    //    	}
 
-		auto st = qobject_cast<CSerialTermWidget *>(TabWidget->widget(i));
+    //    	auto st = qobject_cast<CSerialTermWidget *>(TabWidget->widget(i));
 
-		if (st) {
-			st->disconnectPort();
-		}
+    //    	if (st) {
+    //     	   st->disconnectPort();
+    //    	}
+    // }
+
+    /** Collect the term widgets */
+    QList<CTermWidget *> terms;
+    QList<CSerialTermWidget *> serials;
+
+    bool isSafeToClose = false;
+
+    for ( int i = 0; i < TabWidget->count(); i++ ) {
+        isSafeToClose |= TabWidget->isSafeToClose( i );
+    }
+
+    if ( !isSafeToClose ) {
+        int reply = QMessageBox::question(
+            this,
+            "CoreTerminal | Close Running Processes?",
+            "One or more of the tabs have a foreground process running in them or have an active serial connection open. Closing these tabs will kill the process and/or close the connection. "
+            "<p>Kill the running processes and close active connections?</p>",
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No
+        );
+
+        if ( reply == QMessageBox::No ) {
+            cEvent->ignore();
+            return;
+        }
+    }
+
+    for ( int i = 0; i < TabWidget->count(); i++ ) {
+        /** No confirmation needed */
+        TabWidget->closeTab( i, false );
     }
 
 	cEvent->accept();

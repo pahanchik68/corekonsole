@@ -47,6 +47,8 @@ public:
 	~CSerialTermWidget();
 
 	QString title();
+
+	bool isConnected();
 	void disconnectPort();
 
 signals:
@@ -64,6 +66,7 @@ protected:
 private:
 	Ui::CSerialTermWidget *ui;
 	QSerialPort *m_serial;
+	bool mIsConnected = false;
 
 	void connectPort();
 	void handleError(QSerialPort::SerialPortError error);

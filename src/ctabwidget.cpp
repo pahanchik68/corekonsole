@@ -31,6 +31,7 @@
 #include <QToolButton>
 #include <QClipboard>
 #include <QHBoxLayout>
+#include <QMessageBox>
 #include <QProcess>
 
 #include <cprime/filefunc.h>
@@ -58,7 +59,13 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 	setFocusPolicy(Qt::NoFocus);
     setIconSize(toolsIconSize);
 
-	connect(this, &QTabWidget::tabCloseRequested, this, QOverload<int>::of(&CTabWidget::closeTab));
+	connect(
+	    this, &QTabWidget::tabCloseRequested, [=] ( int idx ) {
+			// Confirm that this tab can be closed safely
+			closeTab( idx, true );
+		}
+	);
+
 	connect(this, &CTabWidget::currentChanged, this, &CTabWidget::changeTitle);
 
 	setTabPosition(QTabWidget::North);
@@ -109,6 +116,28 @@ CTabWidget::~CTabWidget()
 	for (int i = 0; i < count(); i++) {
 		closeTab(i);
 	}
+}
+
+/**
+ * @brief Check if there is an active connection or running process.
+ */
+bool CTabWidget::isSafeToClose( int idx )
+{
+    CTermWidget *term         = qobject_cast<CTermWidget *>( widget( idx ) );
+
+    if ( term ) {
+        /** true when the shell is the foreground process */
+        return ( term->getForegroundProcessId() == term->getShellPID() );
+    }
+
+    CSerialTermWidget *serial = qobject_cast<CSerialTermWidget *>( widget( idx ) );
+
+    if ( serial ) {
+        /** true when serial is not connected */
+        return (serial->isConnected() == false);
+    }
+
+    return true;
 }
 
 /**
@@ -233,28 +262,6 @@ void CTabWidget::pasteClipboard()
 	widget->pasteClipboard();
 }
 
-void CTabWidget::closeTab(int tabIndex)
-{
-	// Disconnect the serial port
-	auto sterm = qobject_cast<CSerialTermWidget *>(widget(tabIndex));
-
-	if (sterm) {
-		sterm->disconnectPort();
-	}
-
-	auto tw = qobject_cast<CTermWidget *>(widget(tabIndex));
-
-	if (tw) {
-		tw->sendText(QString::fromLocal8Bit("exit\n"));
-	}
-
-	removeTab(tabIndex);
-
-	if (count() == 0) {
-		emit close();
-	}
-}
-
 void CTabWidget::prevTerminal()
 {
 	int idx = currentIndex();
@@ -283,6 +290,55 @@ void CTabWidget::nextTerminal()
 	}
 
 	emit changeWindowTitle("CoreTerminal - " + tabText(idx + 1));
+}
+
+void CTabWidget::closeTab(int tabIndex, bool confirm)
+{
+    /** Get the instance of CSerialTermWidget */
+    auto serial = qobject_cast<CSerialTermWidget *>(widget(tabIndex));
+
+    /** Check only if we have to confirm */
+    if ( confirm ) {
+        /** Active connection or running process */
+        if ( isSafeToClose( tabIndex ) == false ) {
+            QString text( serial ? "has an active serial connection. The connection will be terminated." : "The process will be terminated." );
+            int reply = QMessageBox::question(
+                this,
+                "CoreTerminal | Close Running Process?",
+                "The tab you are about to close " + text + "<p>Proceed?</p>",
+                QMessageBox::Yes | QMessageBox::No, QMessageBox::No
+            );
+
+            /** The user does not want to close connect/kill the process. */
+            if ( reply == QMessageBox::No ) {
+                return;
+            }
+        }
+    }
+
+    // Disconnect the serial port
+	if (serial)
+	{
+        serial->disconnectPort();
+	}
+
+	auto tw = qobject_cast<CTermWidget *>(widget(tabIndex));
+
+	// Sending "exit\n" may work for a shell, but is unnecessary.
+	// Sending "exit\n" to any other process is useless.
+	// if (tw) {
+	// 	tw->sendText(QString::fromLocal8Bit("exit\n"));
+	// }
+
+	// This will send SIGHUP to the underlying process.
+	// If the process does not respond, it will be killed.
+	delete tw;
+
+	removeTab(tabIndex);
+
+	if (count() == 0) {
+		emit close();
+	}
 }
 
 void CTabWidget::closeTab()

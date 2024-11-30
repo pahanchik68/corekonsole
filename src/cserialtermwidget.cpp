@@ -55,7 +55,7 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 	/* Set mono font at input and output */
 	QFont font = QFontDatabase::systemFont(QFontDatabase::FixedFont);
 
-	if (font.family().count()) {
+	if (font.family().length()) {
 		font = QFont("monospace", 9);
 	}
 
@@ -73,9 +73,9 @@ CSerialTermWidget::CSerialTermWidget(QWidget *parent)
 
 	for (auto const &port : info) {
 		QString str =
-			(port.description().count() ? port.description() : "N/A") + "\n" +
-			(port.manufacturer().count() ? port.manufacturer() : "N/A") + "\n" +
-			(port.serialNumber().count() ? port.serialNumber() : "N/A") + "\n" +
+			(port.description().length() ? port.description() : "N/A") + "\n" +
+			(port.manufacturer().length() ? port.manufacturer() : "N/A") + "\n" +
+			(port.serialNumber().length() ? port.serialNumber() : "N/A") + "\n" +
 			port.systemLocation() + "\n" +
 			(port.vendorIdentifier() ? QString::number(port.vendorIdentifier(), 16) : "N/A") + "\n" +
 			(port.productIdentifier() ? QString::number(port.productIdentifier(), 16) : "N/A");
@@ -177,11 +177,18 @@ void CSerialTermWidget::connectPort()
 	if (m_serial->open(QIODevice::ReadWrite)) {
 		ui->gConnection->setVisible(false);
 		ui->gIO->setVisible(true);
+		mIsConnected = true;
 	} else {
 		QMessageBox::critical(this, tr("Error"), m_serial->errorString());
 		ui->toggleConnect->setChecked(false);
 		ui->toggleConnect->setText("Connect");
+		mIsConnected = false;
 	}
+}
+
+bool CSerialTermWidget::isConnected()
+{
+    return mIsConnected;
 }
 
 void CSerialTermWidget::disconnectPort()
@@ -191,6 +198,8 @@ void CSerialTermWidget::disconnectPort()
 	if (m_serial->isOpen()) {
 		m_serial->close();
 	}
+
+	mIsConnected = false;
 }
 
 void CSerialTermWidget::on_baudRate_currentIndexChanged(int index)

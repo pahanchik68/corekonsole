@@ -116,10 +116,10 @@ void CTermWidget::basicInit()
 
 	/* Shortcuts */
 	QShortcut *shortcut;
-	shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_Plus), this);
+	shortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Plus), this);
 	connect(shortcut, &QShortcut::activated, this, &CTermWidget::zoomIn);
 
-	shortcut = new QShortcut(QKeySequence(Qt::CTRL + Qt::Key_Minus), this);
+	shortcut = new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Minus), this);
 	connect(shortcut, &QShortcut::activated, this, &CTermWidget::zoomOut);
 }
 

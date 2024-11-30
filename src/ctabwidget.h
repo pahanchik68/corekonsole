@@ -43,6 +43,9 @@ public:
 	CTabWidget(settings *s, QWidget *parent);
 	~CTabWidget();
 
+	/** Check if there is an active connection or running process? */
+	bool isSafeToClose( int );
+
 private:
 	int uiMode;
     QSize toolsIconSize;
@@ -65,10 +68,16 @@ public slots:
 	void nextTerminal();
 	void closeTab();
 
+	/**
+     * Confirm that this tab should be closed.
+     * This confirmation is asked only if there is an active connection
+     * or a foreground process.
+     */
+	void closeTab(int,  bool confirm = true);
+
 	void toggleSearch();
 
 private slots:
-	void closeTab(int);
 	void printSelection(bool);
 	void renameTab(const QString &text, int idx);
 	void changeTitle(int index);
