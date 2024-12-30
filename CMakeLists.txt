@@ -50,6 +50,7 @@ set ( UIS
 )
 
 add_executable ( coreterminal ${SOURCES} ${UIS} )
+target_include_directories(coreterminal PRIVATE src)
 target_link_libraries ( coreterminal  Qt6::Core Qt6::Gui Qt6::Widgets Qt6::SerialPort qtermwidget6 cprime-widgets cprime-core )
 
 # Installation: Main Executable
