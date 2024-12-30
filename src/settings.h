@@ -1,25 +1,25 @@
 /*
- *
- * This file is a part of CoreTerminal. A terminal emulator for C Suite. Copyright 2019 CuboCore Group
- *
- *
- *
- * This program is free software; you can redistribute it and/or modify it under the terms of the GNU General
- * Public License as published by the Free Software Foundation; either version 3 of the License, or (at your
- * option) any later version.
- *
- *
- *
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
- * implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
- * License for more details.
- *
- *
- *
- * You should have received a copy of the GNU General Public License along with this program; if not, write to
- * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
- *
- */
+  *
+  * This file is a part of CoreTerminal. A terminal emulator for C Suite. Copyright 2019 CuboCore Group
+  *
+  *
+  *
+  * This program is free software; you can redistribute it and/or modify it under the terms of the GNU General
+  * Public License as published by the Free Software Foundation; either version 3 of the License, or (at your
+  * option) any later version.
+  *
+  *
+  *
+  * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+  * implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+  * License for more details.
+  *
+  *
+  *
+  * You should have received a copy of the GNU General Public License along with this program; if not, write to
+  * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+  *
+  */
 
 
 #pragma once
@@ -34,63 +34,63 @@
 
 class settings
 {
-  public:
-    explicit settings();
-    ~settings();
+public:
+	explicit settings();
+	~settings();
 
-    struct cProxy
-    {
-        QSettings *cSetting;
-        QString data;
-        QVariant defaultValue;
+	struct cProxy
+	{
+		QSettings *cSetting;
+		QString   data;
+		QVariant  defaultValue;
 
-        operator int() const
-        {
-            return cSetting->value(data, defaultValue).toInt();
-        }
+		operator int() const
+		{
+			return cSetting->value(data, defaultValue).toInt();
+		}
 
-        operator bool() const
-        {
-            return cSetting->value(data, defaultValue).toBool();
-        }
+		operator bool() const
+		{
+			return cSetting->value(data, defaultValue).toBool();
+		}
 
-        operator QString() const
-        {
-            return cSetting->value(data, defaultValue).toString();
-        }
+		operator QString() const
+		{
+			return cSetting->value(data, defaultValue).toString();
+		}
 
-        operator QStringList() const
-        {
-            return cSetting->value(data, defaultValue).value<QStringList>();
-        }
+		operator QStringList() const
+		{
+			return cSetting->value(data, defaultValue).value<QStringList>();
+		}
 
-        operator QSize() const
-        {
-            return cSetting->value(data, defaultValue).toSize();
-        }
+		operator QSize() const
+		{
+			return cSetting->value(data, defaultValue).toSize();
+		}
 
-        operator QFont() const
-        {
-            return cSetting->value(data, defaultValue).value<QFont>();
-        }
+		operator QFont() const
+		{
+			return cSetting->value(data, defaultValue).value<QFont>();
+		}
 
-        operator QRect() const
-        {
-            return cSetting->value(data, defaultValue).toRect();
-        }
-    };
+		operator QRect() const
+		{
+			return cSetting->value(data, defaultValue).toRect();
+		}
+	};
 
-    settings::cProxy getValue(const QString & appName, const QString & key,
-        const QVariant & defaultValue = QVariant());
-    void setValue(const QString & appName, const QString & key, const QVariant & value);
+	settings::cProxy getValue(const QString& appName, const QString& key,
+							  const QVariant& defaultValue = QVariant());
+	void setValue(const QString& appName, const QString& key, const QVariant& value);
 
-    QString defaultSettingsFilePath() const;
+	QString defaultSettingsFilePath() const;
 
-  private:
-    QSettings *cSetting;
+private:
+	QSettings *cSetting;
 
-    QString defaultSett;
-    static int autoUIMode();
-    void setAppDefaultSettings(QSettings & settings);
-    void checkAndSetCSuiteEntries(QSettings & settings);
+	QString defaultSett;
+	static int autoUIMode();
+	void setAppDefaultSettings(QSettings& settings);
+	void checkAndSetCSuiteEntries(QSettings& settings);
 };
