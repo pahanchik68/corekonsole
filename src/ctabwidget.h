@@ -27,56 +27,55 @@
 
 #include "settings.h"
 
-
 class QToolButton;
 
 class CTabWidget : public QTabWidget
 {
-	Q_OBJECT
+    Q_OBJECT
 
 public:
-	CTabWidget(settings *s, QWidget *parent);
-	~CTabWidget();
+    CTabWidget(settings *s, QWidget *parent);
+    ~CTabWidget();
 
-	/** Check if there is an active connection or running process? */
-	bool isSafeToClose(int);
+    /** Check if there is an active connection or running process? */
+    bool isSafeToClose(int);
 
 private:
-	int uiMode;
-	QSize toolsIconSize;
-	settings *smi;
+    int uiMode;
+    QSize toolsIconSize;
+    settings *smi;
 
-	void loadSettings();
+    void loadSettings();
 
 public slots:
-	bool newTerminalWindow();
-	int newTerminal();
-	int newTerminal(const QString&, const QString& cmd);
-	int newTerminalCWD();
+    bool newTerminalWindow();
+    int newTerminal();
+    int newTerminal(const QString &, const QString &cmd);
+    int newTerminalCWD();
 
-	int newSerialTerm();
+    int newSerialTerm();
 
-	void clearTerminal();
-	void copyToClipboard();
-	void pasteClipboard();
-	void prevTerminal();
-	void nextTerminal();
-	void closeTab();
+    void clearTerminal();
+    void copyToClipboard();
+    void pasteClipboard();
+    void prevTerminal();
+    void nextTerminal();
+    void closeTab();
 
-	/**
+    /**
 	  * Confirm that this tab should be closed. This confirmation is asked only if there is an active
 	  * connection or a foreground process.
 	  */
-	void closeTab(int, bool confirm = true);
+    void closeTab(int, bool confirm = true);
 
-	void toggleSearch();
+    void toggleSearch();
 
 private slots:
-	void printSelection(bool);
-	void renameTab(const QString& text, int idx);
-	void changeTitle(int index);
+    void printSelection(bool);
+    void renameTab(const QString &text, int idx);
+    void changeTitle(int index);
 
 Q_SIGNALS:
-	void close();
-	void changeWindowTitle(QString);
+    void close();
+    void changeWindowTitle(QString);
 };

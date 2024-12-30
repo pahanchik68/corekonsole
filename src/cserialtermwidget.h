@@ -23,67 +23,65 @@
 
 #pragma once
 
-#include <QWidget>
-#include <QSerialPort>
 #include <QPlainTextEdit>
-
+#include <QSerialPort>
+#include <QWidget>
 
 class ConsoleText;
 
-namespace Ui
-{
+namespace Ui {
 class CSerialTermWidget;
 }
 
 class CSerialTermWidget : public QWidget
 {
-	Q_OBJECT
+    Q_OBJECT
 
 public:
-	explicit CSerialTermWidget(QWidget *parent = nullptr);
-	~CSerialTermWidget();
+    explicit CSerialTermWidget(QWidget *parent = nullptr);
+    ~CSerialTermWidget();
 
-	QString title();
+    QString title();
 
-	bool isConnected();
-	void disconnectPort();
+    bool isConnected();
+    void disconnectPort();
 
 signals:
-	void titleChanged();
+    void titleChanged();
 
 private slots:
-	void on_serialPorts_currentIndexChanged(int index);
-	void on_baudRate_currentIndexChanged(int index);
-	void on_serialPorts_currentTextChanged(const QString& arg1);
-	void on_toggleConnect_clicked();
+    void on_serialPorts_currentIndexChanged(int index);
+    void on_baudRate_currentIndexChanged(int index);
+    void on_serialPorts_currentTextChanged(const QString &arg1);
+    void on_toggleConnect_clicked();
 
 protected:
-	void closeEvent(QCloseEvent *event) override;
+    void closeEvent(QCloseEvent *event) override;
 
 private:
-	Ui::CSerialTermWidget *ui;
-	QSerialPort *m_serial;
-	bool mIsConnected = false;
+    Ui::CSerialTermWidget *ui;
+    QSerialPort *m_serial;
+    bool mIsConnected = false;
 
-	void connectPort();
-	void handleError(QSerialPort::SerialPortError error);
-	void readData();
-	void writeData(const QByteArray& data);
+    void connectPort();
+    void handleError(QSerialPort::SerialPortError error);
+    void readData();
+    void writeData(const QByteArray &data);
 };
 
 class ConsoleText : public QPlainTextEdit
 {
-	Q_OBJECT
+    Q_OBJECT
 
 public:
-	explicit ConsoleText(QWidget *parent = nullptr);
+    explicit ConsoleText(QWidget *parent = nullptr);
 
 signals:
-	void inputData(const QByteArray& data);
+    void inputData(const QByteArray &data);
 
 protected:
-	void keyPressEvent(QKeyEvent *event) override;
-	void mousePressEvent(QMouseEvent *event) override;
-	void mouseDoubleClickEvent(QMouseEvent *event) override;
-	void contextMenuEvent(QContextMenuEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    void contextMenuEvent(QContextMenuEvent *event) override;
 };

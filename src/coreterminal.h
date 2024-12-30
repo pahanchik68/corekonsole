@@ -23,10 +23,9 @@
 
 #pragma once
 
-#include <QMainWindow>
 #include <QFont>
+#include <QMainWindow>
 #include <QRect>
-
 
 class QWidget;
 class QCloseEvent;
@@ -36,38 +35,38 @@ class settings;
 
 class CoreTerminal : public QMainWindow
 {
-	Q_OBJECT
+    Q_OBJECT
 
 public:
-	CoreTerminal(settings *s, QWidget *parent = nullptr);
-	~CoreTerminal();
+    CoreTerminal(settings *s, QWidget *parent = nullptr);
+    ~CoreTerminal();
 
 private:
-	int uiMode, mRows, mCols;
-	QSize windowSize;
-	settings *smi;
-	bool windowMaximized;
-	CTabWidget *TabWidget{};
-	QFontMetrics *fm{};
+    int uiMode, mRows, mCols;
+    QSize windowSize;
+    settings *smi;
+    bool windowMaximized;
+    CTabWidget *TabWidget{};
+    QFontMetrics *fm{};
 
-	void loadSettings();
-	void createGUI();
-	void startTerminal();
-	void setupActions();
-	void setWindowProperties();
+    void loadSettings();
+    void createGUI();
+    void startTerminal();
+    void setupActions();
+    void setWindowProperties();
 
-	int getHeightByRow(int row);
-	int getWidthByColumn(int column);
-	int getRowsCount();
-	int getColumnsCount();
+    int getHeightByRow(int row);
+    int getWidthByColumn(int column);
+    int getRowsCount();
+    int getColumnsCount();
 
 public slots:
-	void showHide();
+    void showHide();
 
 private slots:
-	void openFMgr();
-	void reloadSettings();
+    void openFMgr();
+    void reloadSettings();
 
 protected:
-	void closeEvent(QCloseEvent *cEVent) override;
+    void closeEvent(QCloseEvent *cEVent) override;
 };

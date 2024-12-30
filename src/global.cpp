@@ -27,17 +27,15 @@ static QFileSystemWatcher *m_watcher = nullptr;
 
 QFileSystemWatcher *globalObj::watcher()
 {
-	if (m_watcher)
-	{
-		return m_watcher;
-	}
+    if (m_watcher) {
+        return m_watcher;
+    }
 
-	m_watcher = new QFileSystemWatcher;
-	return m_watcher;
+    m_watcher = new QFileSystemWatcher;
+    return m_watcher;
 }
-
 
 globalObj::~globalObj()
 {
-	delete m_watcher;
+    delete m_watcher;
 }

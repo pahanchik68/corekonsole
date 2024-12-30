@@ -23,68 +23,66 @@
 
 #include <QApplication>
 
-#include <sys/utsname.h>
 #include <iostream>
+#include <sys/utsname.h>
 
 #include "coreterminal.h"
 #include "settings.h"
 
-
 const char *platform()
 {
-	struct utsname buffer {};
+    struct utsname buffer
+    {};
 
-	uname(&buffer);
+    uname(&buffer);
 
-	QString Qt4Version = QString("Powered by Qt ") + QT_VERSION_STR + " on Linux " + buffer.release;
-	QString GCCVersion = QString("Compiled with GCC ") + __VERSION__;
+    QString Qt4Version = QString("Powered by Qt ") + QT_VERSION_STR + " on Linux " + buffer.release;
+    QString GCCVersion = QString("Compiled with GCC ") + __VERSION__;
 
-	QString version = Qt4Version + '\n' + GCCVersion;
+    QString version = Qt4Version + '\n' + GCCVersion;
 
-	return qPrintable(version);
+    return qPrintable(version);
 }
-
 
 int main(int argc, char **argv)
 {
-	QApplication app(argc, argv);
+    QApplication app(argc, argv);
 
-	// Set application info
-	app.setOrganizationName("CuboCore");
-	app.setApplicationName("CoreTerminal");
-	app.setApplicationVersion(QStringLiteral(VERSION_TEXT));
-	app.setDesktopFileName("cc.cubocore.CoreTerminal.desktop");
-	app.setQuitOnLastWindowClosed(true);
+    // Set application info
+    app.setOrganizationName("CuboCore");
+    app.setApplicationName("CoreTerminal");
+    app.setApplicationVersion(QStringLiteral(VERSION_TEXT));
+    app.setDesktopFileName("cc.cubocore.CoreTerminal.desktop");
+    app.setQuitOnLastWindowClosed(true);
 
-	for (int i = 1; i < argc; i++)
-	{
-		if ((QString(argv[i]) == QString("--help")) or (QString(argv[i]) == QString("-h")))
-		{
-			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
-			std::cout << "Usage: CoreTerminal [options]" << std::endl;
-			std::cout << "Options:" << std::endl;
-			std::cout << "  -h|--help                         Print this help" << std::endl;
-			std::cout << "  -v|--version                      Prints application version and exits" <<
-				std::endl;
-			std::cout << "  -w|--working-directory <dir>      Start session with specified work directory" <<
-				std::endl;
-			std::cout << "  -e|--execute <command>            Execute command in the shell" << std::endl;
+    for (int i = 1; i < argc; i++) {
+        if ((QString(argv[i]) == QString("--help")) or (QString(argv[i]) == QString("-h"))) {
+            std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
+            std::cout << "Usage: CoreTerminal [options]" << std::endl;
+            std::cout << "Options:" << std::endl;
+            std::cout << "  -h|--help                         Print this help" << std::endl;
+            std::cout << "  -v|--version                      Prints application version and exits"
+                      << std::endl;
+            std::cout
+                << "  -w|--working-directory <dir>      Start session with specified work directory"
+                << std::endl;
+            std::cout << "  -e|--execute <command>            Execute command in the shell"
+                      << std::endl;
 
-			return 0;
-		}
+            return 0;
+        }
 
-		if ((QString(argv[i]) == QString("--version")) or (QString(argv[i]) == QString("-v")))
-		{
-			std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
-			std::cout << platform() << std::endl;
+        if ((QString(argv[i]) == QString("--version")) or (QString(argv[i]) == QString("-v"))) {
+            std::cout << "CoreTerminal v" << VERSION_TEXT << "\n" << std::endl;
+            std::cout << platform() << std::endl;
 
-			return 0;
-		}
-	}
+            return 0;
+        }
+    }
 
-	settings     smi;
-	CoreTerminal Gui(&smi);
-	Gui.show();
+    settings smi;
+    CoreTerminal Gui(&smi);
+    Gui.show();
 
-	return app.exec();
+    return app.exec();
 }
