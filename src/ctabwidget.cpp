@@ -27,6 +27,8 @@
 #include <QMessageBox>
 #include <QProcess>
 #include <QToolButton>
+#include <QTabBar>
+#include <QPalette>
 
 #include <cprime/filefunc.h>
 #include <cprime/themefunc.h>
@@ -62,6 +64,13 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
 
     setTabPosition(QTabWidget::North);
 
+    tabBar()->setDrawBase(false);
+    QPalette tabPal = palette();
+    tabPal.setColor(QPalette::Window, Qt::black);
+    tabPal.setColor(QPalette::Base, Qt::black);
+    setPalette(tabPal);
+    setAutoFillBackground(true);
+
     /* New tab button */
     QToolButton *newTabBtn = new QToolButton();
     newTabBtn->setIcon(CPrime::ThemeFunc::themeIcon("utilities-terminal-symbolic",
@@ -80,6 +89,22 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
     searchBtn->setFocusPolicy(Qt::NoFocus);
     searchBtn->setToolTip("Search here");
 
+    /* Copy button */
+    QToolButton *copyBtn = new QToolButton();
+    copyBtn->setIcon(CPrime::ThemeFunc::themeIcon("edit-copy-symbolic", "edit-copy", "edit-copy"));
+    copyBtn->setIconSize(toolsIconSize);
+    copyBtn->setAutoRaise(true);
+    copyBtn->setFocusPolicy(Qt::NoFocus);
+    copyBtn->setToolTip("Copy");
+
+    /* Paste button */
+    QToolButton *pasteBtn = new QToolButton();
+    pasteBtn->setIcon(CPrime::ThemeFunc::themeIcon("edit-paste-symbolic", "edit-paste", "edit-paste"));
+    pasteBtn->setIconSize(toolsIconSize);
+    pasteBtn->setAutoRaise(true);
+    pasteBtn->setFocusPolicy(Qt::NoFocus);
+    pasteBtn->setToolTip("Paste");
+
     /* New Serial terminal */
     QToolButton *serialTermBtn = new QToolButton();
     serialTermBtn->setIcon(
@@ -88,20 +113,24 @@ CTabWidget::CTabWidget(settings *s, QWidget *parent)
     serialTermBtn->setAutoRaise(true);
     serialTermBtn->setFocusPolicy(Qt::NoFocus);
     serialTermBtn->setToolTip("New Serial terminal connection");
+    delete serialTermBtn;
 
     QHBoxLayout *lyt = new QHBoxLayout();
     lyt->setContentsMargins(QMargins());
     lyt->setSpacing(0);
     lyt->addWidget(newTabBtn);
-    lyt->addWidget(serialTermBtn);
+    lyt->addWidget(copyBtn);
+    lyt->addWidget(pasteBtn);
     lyt->addWidget(searchBtn);
 
     QWidget *cornerWidget = new QWidget();
     cornerWidget->setLayout(lyt);
+    cornerWidget->setAutoFillBackground(true);
 
-    connect(serialTermBtn, &QToolButton::clicked, this, &CTabWidget::newSerialTerm);
     connect(newTabBtn, SIGNAL(clicked()), this, SLOT(newTerminal()));
     connect(searchBtn, SIGNAL(clicked()), this, SLOT(toggleSearch()));
+    connect(copyBtn, &QToolButton::clicked, this, &CTabWidget::copyToClipboard);
+    connect(pasteBtn, &QToolButton::clicked, this, &CTabWidget::pasteClipboard);
 
     setCornerWidget(cornerWidget, Qt::TopRightCorner);
 }

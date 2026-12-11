@@ -57,3 +57,8 @@ CTestTestfile.cmake
 
 .idea
 cmake-build-debug
+*.bak
+*.bak2
+*.bak3
+build/
+*.pkg

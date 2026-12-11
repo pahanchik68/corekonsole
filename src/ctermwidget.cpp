@@ -75,7 +75,10 @@ void CTermWidget::basicInit()
 
     setScrollBarPosition(QTermWidget::ScrollBarRight);
 
-    setTerminalFont(terminalFont);
+    QFont fixedTermFont("DejaVu Sans Mono", 9);
+    fixedTermFont.setStyleHint(QFont::TypeWriter);
+    fixedTermFont.setFixedPitch(true);
+    setTerminalFont(fixedTermFont);
     setHistorySize(terminalHistorySize);
 #ifndef OLD_QTERMWIDGET
     setKeyboardCursorShape(
