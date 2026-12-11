@@ -1,33 +1,50 @@
-# CoreTerminal
-A terminal emulator for C Suite.
-Based on [qtermwidget](https://github.com/lxqt/qtermwidget).
+# coreterminal-custom
 
-<img src="coreterminal.png" width="500">
+A modified version of [CoreTerminal](https://gitlab.com/cubocore/coreapps/coreterminal) from the CuboCore project: a simple Qt6 terminal emulator based on qtermwidget6.
 
-### Download
-You can download latest release.
-* [Source](https://gitlab.com/cubocore/coreapps/coreterminal/tags)
-* [ArchPackages](https://gitlab.com/cubocore/wiki/tree/master/ArchPackages)
-* [DebPackages](https://gitlab.com/cubocore/wiki/-/tree/master/DebPackages)
-* [Gentoo](https://gitweb.gentoo.org/repo/proj/guru.git/tree/gui-apps/coreterminal)
-* [AppImages](https://gitlab.com/cubocore/wiki/-/tree/master/AppImages)
+This is a personal fork, not an official CuboCore release. It is based on CoreTerminal v5.0.0 and was tested on FreeBSD.
 
-### Dependencies:
-* qt6-base
-* qt6-serialport
-* [libcprime](https://gitlab.com/cubocore/libcprime) 
-* [qtermwidget](https://github.com/lxqt/qtermwidget) 
+## Changes compared to upstream
 
-### Information
-Please see the [Wiki page](https://gitlab.com/cubocore/wiki) for this info.
-* Changes in latest release ([ChangeLog](https://gitlab.com/cubocore/wiki/-/blob/master/ChangeLog))
-* Build from the source ([BuildInfo](https://gitlab.com/cubocore/wiki/blob/master/BuildInfo.md))
-* Tested In ([Test System](https://gitlab.com/cubocore/wiki/blob/master/TestSystem))
-* Known Bugs ([Current list of issues](https://gitlab.com/groups/cubocore/coreapps/-/issues))
-* Help Us
+- Dark toolbar with white icons (via the `dark.qss` stylesheet)
+- Copy / Paste buttons on the toolbar instead of the serial terminal button
+- Default font size set to 9
 
-### Feedback
-* We need your feedback to improve the C Suite. Send us your feedback through GitLab [issues](https://gitlab.com/groups/cubocore/coreapps/-/issues).
-  
-  Or feel free to join and chat with us in IRC/Matrix #cubocore:matrix.org or [Element.io](https://app.element.io/#/room/#cubocore:matrix.org)
-s
+## Build instructions
+
+### Requirements
+
+- C++ compiler (clang or gcc)
+- CMake
+- Qt6 (base and widgets)
+- qtermwidget6
+- the CuboCore libraries required by upstream CoreTerminal (see `find_package` lines in `CMakeLists.txt`)
+
+On FreeBSD the dependencies are installed with pkg (exact package names may differ, check with `pkg search`):
+
+```
+doas pkg install cmake qt6-base qtermwidget6
+```
+
+### Build
+
+```
+git clone https://github.com/pahanchik68/coreterminal-custom.git
+cd coreterminal-custom
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+### Run
+
+```
+QT_QPA_PLATFORMTHEME=qt6ct ./build/coreterminal -stylesheet dark.qss
+```
+
+`qt6ct` is optional and only affects the overall Qt theme. The `-stylesheet dark.qss` option applies the dark toolbar.
+
+## License
+
+CoreTerminal is licensed under the GNU General Public License v3.0. This fork keeps the same license, see the `LICENSE` file.
+
+Original project: https://gitlab.com/cubocore/coreapps/coreterminal

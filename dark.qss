@@ -1,0 +1,19 @@
+QWidget { background: #000000; color: #ffffff; }
+QMainWindow { background: #000000; }
+QToolBar, QMenuBar, QStatusBar { background: #000000; color: #dddddd; border: 0; }
+QToolButton, QPushButton, QLabel, QCheckBox { color: #dddddd; background: transparent; border: 0; padding: 4px 8px; }
+QToolButton:hover, QPushButton:hover { background: #3a3a3a; }
+QTabBar { background: #000000; }
+QTabBar::tab { background: #111111; color: #dddddd; padding: 5px 12px; }
+QTabBar::tab:selected { background: #000000; color: #ffffff; }
+QMenu { background: #1e1e1e; color: #dddddd; }
+QMenu::item:selected { background: #3a3a3a; }
+QTabWidget { background: #000000; border: 0; }
+QTabWidget::pane { background: #000000; border: 0; border-top: 1px solid #333333; top: 0px; }
+QTabBar { background: #000000; qproperty-drawBase: 0; }
+QTabWidget::left-corner, QTabWidget::right-corner { background: #000000; }
+QScrollBar:vertical { background: #0a0a0a; width: 10px; margin: 0; }
+QScrollBar::handle:vertical { background: #3a3a3a; min-height: 24px; border-radius: 3px; margin: 1px; }
+QScrollBar::handle:vertical:hover { background: #555555; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; background: none; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: none; }
