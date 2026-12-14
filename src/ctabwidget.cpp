@@ -185,7 +185,7 @@ bool CTabWidget::newTerminalWindow()
 
 void CTabWidget::renameTab(const QString &text, int idx)
 {
-    emit changeWindowTitle("CoreTerminal - " + text);
+    emit changeWindowTitle("CoreKonsole - " + text);
 
     QString tabText = CPrime::FileUtils::baseName(text);
 
@@ -198,7 +198,7 @@ void CTabWidget::renameTab(const QString &text, int idx)
 
 void CTabWidget::changeTitle(int index)
 {
-    emit changeWindowTitle("CoreTerminal - " + tabText(index));
+    emit changeWindowTitle("CoreKonsole - " + tabText(index));
 }
 
 int CTabWidget::newTerminal()
@@ -306,7 +306,7 @@ void CTabWidget::prevTerminal()
         setCurrentIndex(idx - 1);
     }
 
-    emit changeWindowTitle("CoreTerminal - " + tabText(idx - 1));
+    emit changeWindowTitle("CoreKonsole - " + tabText(idx - 1));
 }
 
 void CTabWidget::nextTerminal()
@@ -319,7 +319,7 @@ void CTabWidget::nextTerminal()
         setCurrentIndex(idx + 1);
     }
 
-    emit changeWindowTitle("CoreTerminal - " + tabText(idx + 1));
+    emit changeWindowTitle("CoreKonsole - " + tabText(idx + 1));
 }
 
 void CTabWidget::closeTab(int tabIndex, bool confirm)
@@ -335,7 +335,7 @@ void CTabWidget::closeTab(int tabIndex, bool confirm)
                              ? "has an active serial connection. The connection will be terminated."
                              : "The process will be terminated.");
             int reply = QMessageBox::question(this,
-                                              "CoreTerminal | Close Running Process?",
+                                              "CoreKonsole | Close Running Process?",
                                               "The tab you are about to close " + text
                                                   + "<p>Proceed?</p>",
                                               QMessageBox::Yes | QMessageBox::No,

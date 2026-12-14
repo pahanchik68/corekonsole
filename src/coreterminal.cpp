@@ -255,7 +255,7 @@ void CoreTerminal::setupActions()
 
 void CoreTerminal::setWindowProperties()
 {
-    setWindowTitle("CoreTerminal");
+    setWindowTitle("CoreKonsole");
     setWindowIcon(QIcon::fromTheme("cc.cubocore.CoreTerminal"));
 
     setAttribute(Qt::WA_TranslucentBackground);
@@ -383,7 +383,7 @@ void CoreTerminal::closeEvent(QCloseEvent *cEvent)
     if (!isSafeToClose) {
         int reply = QMessageBox::question(
             this,
-            "CoreTerminal | Close Running Processes?",
+            "CoreKonsole | Close Running Processes?",
             "One or more of the tabs have a foreground process running in them or have an active "
             "serial connection open. Closing these tabs will kill the process and/or close the "
             "connection. "
