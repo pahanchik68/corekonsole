@@ -1,4 +1,4 @@
-# coreterminal-custom
+# corekonsole
 
 A modified version of [CoreTerminal](https://gitlab.com/cubocore/coreapps/coreterminal) from the CuboCore project: a simple Qt6 terminal emulator based on qtermwidget6.
 
@@ -29,7 +29,7 @@ doas pkg install cmake qt6-base qtermwidget6
 ### Build
 
 ```
-git clone https://github.com/pahanchik68/coreterminal-custom.git
+git clone https://github.com/pahanchik68/corekonsole.git
 cd coreterminal-custom
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
